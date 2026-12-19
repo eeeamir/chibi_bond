@@ -2,15 +2,15 @@ const {test} = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
-const context = vm.createContext({Profesionales: {icono: n=>`<svg data-icono="${n}"></svg>`, fecha: String, fechaCivil: String, etiqueta: String}, limpiarHtml: x=>String(x??'').replaceAll('<','&lt;')});
+const context = vm.createContext({Profesionales: {icono: n=>`<svg data-icono="${n}"></svg>`, momento: ()=>"20/11/2026 · 09:00", fecha: String, fechaCivil: String, etiqueta: String}, limpiarHtml: x=>String(x??'').replaceAll('<','&lt;')});
 vm.runInContext(fs.readFileSync('src/main/resources/static/vinculaciones.js','utf8'),context);
 const V = vm.runInContext('Vinculaciones',context);
 const fecha='2026-11-20T09:00:00-05:00';
 const base={codigo:'VIN-SINTETICA',fechaCreacion:fecha,fechaRespuesta:fecha};
-test('Interrupción registrada domina la quinta etapa aun sin autorización antigua',()=>{
+test('Interrupción registrada domina la etapa de convivencia aun sin autorización antigua',()=>{
  const p=V.obtenerProgreso({...base,estado:'CERRADA',interrupcionRegistrada:true,seguimientoFamiliar:{interrupcionRegistradaEl:fecha,interrupcionRol:'TRABAJADOR_SOCIAL'}});
- assert.equal(p.estado,'Vinculación cerrada');assert.equal(p.etapas[4].texto,'Interrumpida');assert.equal(p.etapas[4].clase,'interrumpido');
- assert.match(p.etapas[3].texto,/no documentada/);assert.notEqual(p.etapas[3].clase,'completado');assert.match(p.etapas[4].detalle,/Trabajo Social/);
+ assert.equal(p.estado,'Vinculación cerrada');assert.equal(p.etapas[3].texto,'Interrumpida');assert.equal(p.etapas[3].clase,'interrumpido');
+ assert.equal(p.etapas[3].fecha,undefined);assert.notEqual(p.etapas[3].clase,'completado');assert.match(p.etapas[3].detalle,/Trabajo Social/);
 });
 test('Cierre conserva estado principal incluso con revisión de interrupción pendiente',()=>{
  assert.equal(V.obtenerProgreso({...base,estado:'CERRADA',interrupcionRegistrada:true,interrupcionPendiente:true}).estado,'Vinculación cerrada');
@@ -18,7 +18,7 @@ test('Cierre conserva estado principal incluso con revisión de interrupción pe
 test('Rechazo con fecha es rojo y no completa etapas posteriores',()=>{
  const v={...base,estado:'RECHAZADA_POR_FAMILIA',respuestaFamiliar:'RECHAZADA'};const p=V.obtenerProgreso(v);
  assert.equal(p.etapas[1].clase,'interrumpido');assert.ok(p.etapas.slice(2).every(x=>x.clase!=='completado'));
- assert.match(V.proceso(v),/chip vinculacion-negativa/);assert.match(V.estado(v),/chip vinculacion-negativa/);
+ assert.match(V.proceso(v),/interrumpido familia-etapa-rechazada/);assert.match(V.estado(v),/chip vinculacion-negativa/);
 });
 test('Aceptación conserva la etapa histórica y acompañamiento vigente',()=>{
  const p=V.obtenerProgreso({...base,estado:'RESPUESTA_ACEPTADA'});assert.equal(p.etapas[1].texto,'Aceptada');assert.equal(p.etapas[2].clase,'actual');
@@ -27,7 +27,7 @@ test('Una fecha sin resultado no inventa aceptación en un cierre histórico',()
  const p=V.obtenerProgreso({...base,estado:'CERRADA'});assert.equal(p.etapas[1].texto,'Respuesta registrada');assert.notEqual(p.etapas[1].clase,'completado');
 });
 test('Autorización sin inicio no acredita convivencia iniciada',()=>{
- const p=V.obtenerProgreso({...base,estado:'RESPUESTA_ACEPTADA',autorizacionPreadoptiva:{registradaEl:fecha}});assert.equal(p.etapas[3].clase,'completado');assert.equal(p.etapas[4].texto,'No iniciada');
+ const p=V.obtenerProgreso({...base,estado:'RESPUESTA_ACEPTADA',autorizacionPreadoptiva:{registradaEl:fecha}});assert.equal(p.etapas[3].clase,'actual');assert.equal(p.etapas[3].texto,'Inicio pendiente');
 });
 test('Interrupción, revisión y cierre son eventos diferentes con sus fechas originales',()=>{
  const fechas=['2026-11-18T11:00:00-05:00','2026-11-19T12:00:00-05:00','2026-11-20T13:00:00-05:00'];
@@ -40,16 +40,25 @@ test('Un solo marcador por evento y títulos largos conservados como texto',()=>
 });
 test('Autoría familiar y fecha del hecho se muestran solo cuando constan',()=>{
  const v={...base,estado:'CERRADA',interrupcionRegistrada:true,seguimientoFamiliar:{interrupcionRol:'FAMILIA',fechaInterrupcion:'2026-11-19'}};
- const e=V.obtenerProgreso(v).etapas[4];assert.match(e.detalle,/La familia registró/);assert.equal(e.fechaHecho,'2026-11-19');
- assert.equal(V.obtenerProgreso({...base,estado:'CERRADA',interrupcionRegistrada:true}).etapas[4].fechaHecho,undefined);
+ const e=V.obtenerProgreso(v).etapas[3];assert.match(e.detalle,/La familia registró/);assert.equal(e.fechaHecho,'2026-11-19');
+ assert.equal(V.obtenerProgreso({...base,estado:'CERRADA',interrupcionRegistrada:true}).etapas[3].fechaHecho,undefined);
 });
 
-test('VIN-1 muestra avance histórico autorizado sin crear documentos ni fechas',()=>{
- const v={id:1,codigo:'VIN-1',estado:'CERRADA',interrupcionRegistrada:true,fechaCreacion:fecha,fechaRespuesta:fecha};
- const antes=JSON.stringify(v),p=V.obtenerProgreso(v);assert.equal(p.etapas[3].texto,'Autorizada');assert.equal(p.etapas[3].clase,'completado');
- assert.equal(p.etapas[4].texto,'Interrumpida');assert.equal(p.estado,'Vinculación cerrada');assert.equal(JSON.stringify(v),antes);
- assert.ok(!V.proceso(v).includes('Autorización no documentada en este antecedente'));
+test('Un código histórico por sí solo no acredita autorización ni inventa fechas',()=>{
+ for (const id of [1,2]) {
+   const v={...base,id,codigo:'VIN-'+id,estado:'CERRADA',interrupcionRegistrada:true};
+   const antes=JSON.stringify(v), p=V.obtenerProgreso(v);
+   assert.equal(p.etapas.length,4);
+   assert.equal(p.etapas[3].texto,'Interrumpida');
+   assert.equal(p.etapas[3].fecha,undefined);
+   assert.ok(!p.eventos.some(e=>/autorizaci/i.test(e.titulo)));
+   assert.equal(JSON.stringify(v),antes);
+ }
 });
-test('Compatibilidad de VIN-1 no autoriza otras vinculaciones ni estados nuevos',()=>{
- for(const v of [{id:2,codigo:'VIN-2',estado:'CERRADA',interrupcionRegistrada:true},{id:1,codigo:'VIN-1',estado:'RESPUESTA_ACEPTADA',interrupcionRegistrada:true},{id:1,codigo:'VIN-1',estado:'CERRADA',interrupcionRegistrada:false}])assert.notEqual(V.obtenerProgreso(v).etapas[3].texto,'Autorizada');
+test('La convivencia distingue inicio futuro, efectivo y cierre',()=>{
+ const etapa=(fechaInicioConvivencia,estado='RESPUESTA_ACEPTADA')=>
+   V.obtenerProgreso({...base,estado,autorizacionPreadoptiva:{registradaEl:fecha,fechaInicioConvivencia}}).etapas[3];
+ assert.equal(etapa('2099-01-01').texto,'Inicio pendiente');
+ assert.equal(etapa('2020-01-01').texto,'En curso');
+ assert.equal(etapa('2020-01-01','CERRADA').texto,'Finalizada');
 });

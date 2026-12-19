@@ -32,6 +32,12 @@ public final class AnalizadorTextoCompatibilidad {
     }
 
     private record Concepto(String id, String nombre, Dominio dominio, Pattern expresion) {}
+    private static final Pattern CONDICION_INICIAL = Pattern.compile("(?i)^si\\b.*");
+    private static final Pattern ANTECEDENTE_HISTORICO = Pattern.compile(".*\\b(?:antecedentes de|historia de|antes tuvo|antes tenia)\\b.*");
+    private static final Pattern NEGACION_EXPLICITA = Pattern.compile(".*\\b(?:no|nunca|jamas)\\b.*");
+    private static final Pattern PREFERENCIA_PERSONAL = Pattern.compile(".*\\b(?:le gusta|disfruta|prefiere|le gustaria|quisiera)\\b.*");
+    private static final Pattern ACCION_POTENCIAL = Pattern.compile(".*\\b(?:podria|podriamos|podre|podremos)\\b.*");
+    private static final Pattern NECESIDAD_NEGADA = Pattern.compile(".*\\b(?:no|nunca|jamas) (?:necesita|requiere|precisa)\\b.*");
     private static final Pattern MARCAS_DIACRITICAS = Pattern.compile("\\p{M}+");
     private static final Pattern ESPACIOS = Pattern.compile("\\s+");
     private static final Map<String, Concepto> VOCABULARIO = vocabulario();
@@ -349,7 +355,7 @@ public final class AnalizadorTextoCompatibilidad {
         for (String oracion : original.split("(?<=[.!?;\\n])")) {
             List<Concepto> anteriores = List.of();
             boolean antecedentePropio = false;
-            boolean condicionPrevia = oracion.stripLeading().matches("(?i)^si\\b.*");
+            boolean condicionPrevia = CONDICION_INICIAL.matcher(oracion.stripLeading()).matches();
             String oracionNormalizada = normalizar(oracion);
             boolean condicionIdentificada = CONDICION.matcher(oracionNormalizada).find()
                     && !CONDICION_NEGADA.matcher(oracionNormalizada).find();
@@ -413,7 +419,7 @@ public final class AnalizadorTextoCompatibilidad {
         return original.contains("¿") || original.contains("?")
                 || RECOMENDACION_HIPOTETICA.matcher(texto).find()
                 || RECOMENDACION_CONDICIONAL.matcher(original).find()
-                || texto.matches(".*\\b(?:antecedentes de|historia de|antes tuvo|antes tenia)\\b.*");
+                || ANTECEDENTE_HISTORICO.matcher(texto).matches();
     }
 
     private Declaracion interpretar(String texto, Concepto concepto, boolean necesidad, boolean tercero) {
@@ -428,12 +434,12 @@ public final class AnalizadorTextoCompatibilidad {
         int posicion = mencion.find() ? mencion.start() : texto.length();
         String anterior = texto.substring(0, posicion);
         if (EXCEPCION_CONCEPTO.matcher(anterior).find()
-                && !anterior.matches(".*\\b(?:no|nunca|jamas)\\b.*")
+                && !NEGACION_EXPLICITA.matcher(anterior).matches()
                 && (necesidad || CAPACIDAD.matcher(anterior).find())) {
             return Declaracion.NEGATIVA;
         }
         if (necesidad) {
-            if (tercero || texto.matches(".*\\b(?:le gusta|disfruta|prefiere|le gustaria|quisiera)\\b.*")) {
+            if (tercero || PREFERENCIA_PERSONAL.matcher(texto).matches()) {
                 return Declaracion.INSUFICIENTE;
             }
             if (NEGACION_DIRECTA.matcher(anterior).find()) return Declaracion.NEGATIVA;
@@ -497,7 +503,7 @@ public final class AnalizadorTextoCompatibilidad {
                 && PRESTACION_PSICOLOGICA.matcher(ambito).find()) return Declaracion.INSUFICIENTE;
         Declaracion condicion = interpretarCondicion(ambito, finAccion - inicioAmbito, concepto);
         if (condicion != Declaracion.ACTUAL) return condicion;
-        if (accion.group().matches(".*\\b(?:podria|podriamos|podre|podremos)\\b.*")) {
+        if (ACCION_POTENCIAL.matcher(accion.group()).matches()) {
             return Declaracion.AMBIGUA;
         }
         return Declaracion.ACTUAL;
@@ -546,7 +552,7 @@ public final class AnalizadorTextoCompatibilidad {
         boolean necesidadExpresa = NECESIDAD_EXPLICITA.matcher(texto).find()
                 || texto.matches("^\\s*" + concepto + "\\b.*");
         return necesidadExpresa && texto.matches(".*\\b" + concepto + "\\b.*")
-                && !texto.matches(".*\\b(?:no|nunca|jamas) (?:necesita|requiere|precisa)\\b.*");
+                && !NECESIDAD_NEGADA.matcher(texto).matches();
     }
 
     private static String normalizarSeparadores(String texto) {

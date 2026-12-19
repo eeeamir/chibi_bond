@@ -20,7 +20,9 @@ PostgreSQL se publica solo en `127.0.0.1:5432`. El volumen se conserva entre arr
 
 ## Esquema
 
-La configuración habitual usa `ddl-auto=validate`: comprueba el esquema, sin crearlo ni migrarlo automáticamente. Para una base **nueva y vacía**, el esquema SQL sin datos está en `deploy/azure/sql/001-esquema-inicial.sql`. Aplicar después, en orden, `005-cierre-adopcion.sql`, los cambios 006, 007 y 008 de `deploy/azure/sql/propuestas/`, y las migraciones 009 y 010 de `deploy/azure/sql/`, la ampliación 011 de unidad de edad, la migración 012 de vinculaciones y la 013 de interrupciones de convivencia, confirmando expresamente el destino en cada script. El nombre histórico de la carpeta `propuestas` no implica que sus cambios 006–008 estén pendientes en Azure: ya están aplicados allí.
+La configuración habitual usa `ddl-auto=validate`: comprueba el esquema, sin crearlo ni migrarlo automáticamente. Para una base **nueva y vacía**, el esquema SQL sin datos está en `deploy/azure/sql/001-esquema-inicial.sql`. Aplicar después, en orden, `005-cierre-adopcion.sql`, los cambios 006, 007 y 008 de `deploy/azure/sql/propuestas/`, y las migraciones 009 y 010 de `deploy/azure/sql/`, la ampliación 011 de unidad de edad, la migración 012 de vinculaciones y los cambios 013 a 027 en orden numérico, confirmando expresamente el destino en cada script. El nombre histórico de la carpeta `propuestas` no implica que sus cambios 006–008 estén pendientes en Azure: ya están aplicados allí.
+
+Consulta la secuencia y las confirmaciones en [preparar-postgres-ci.sh](src/test/scripts/preparar-postgres-ci.sh). Usa ese script como referencia para desarrollo, ya que crea roles exclusivos de pruebas. Los pasos documentados en [Integración local](docs/INTEGRACION_LOCAL_SPRINT10.md) cubren 022 y 023. Después se aplican 024 (cierre y reincorporación), 025 (revocación), 026 (fecha de autorización) y 027 (reintentos). Cada archivo SQL especifica su confirmación al inicio.
 
 Ejemplo de aplicación local sobre una base nueva:
 

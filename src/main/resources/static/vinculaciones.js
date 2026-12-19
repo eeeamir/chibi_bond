@@ -280,7 +280,7 @@ const Vinculaciones = {
         texto = autorizacion ? 'Completada' : detenida ? 'Iniciada' : 'En curso';
       } else if (indice === 3 && autorizacion) {
         clase = cerrada ? 'completado' : 'actual';
-        texto = cerrada ? 'Finalizada' : 'En curso';
+        texto = cerrada ? 'Finalizada' : iniciada ? 'En curso' : 'Inicio pendiente';
       } else if (!detenida && indice === actual) {
         clase = 'actual';
         texto = 'Pendiente de respuesta';

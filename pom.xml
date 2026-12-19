@@ -9,7 +9,7 @@
     <version>0.1.0</version>
     <packaging>jar</packaging>
     <name>senniaf-match</name>
-    <description>Sprint 6 - Validacion integral del motor de compatibilidad SENNIAF</description>
+    <description>Prototipo académico de compatibilidad y seguimiento de vinculaciones</description>
 
     <parent>
         <groupId>org.springframework.boot</groupId>
