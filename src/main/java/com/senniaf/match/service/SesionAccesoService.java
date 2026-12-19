@@ -11,10 +11,12 @@ import java.time.LocalDateTime;
 import java.util.Base64;
 import java.util.HexFormat;
 import java.util.Optional;
+import java.util.regex.Pattern;
 
 @Service
 public class SesionAccesoService {
     private static final SecureRandom ALEATORIO = new SecureRandom();
+    private static final Pattern BEARER = Pattern.compile("Bearer +([A-Za-z0-9_-]{43}) *", Pattern.CASE_INSENSITIVE);
     private final SesionAccesoRepository repository;
     public SesionAccesoService(SesionAccesoRepository repository) { this.repository = repository; }
 
@@ -31,10 +33,8 @@ public class SesionAccesoService {
     }
 
     public Optional<Usuario> autenticar(String authorization) {
-        if (authorization == null || !authorization.startsWith("Bearer ")) return Optional.empty();
-        String token = authorization.substring(7).trim();
-        if (!token.matches("[A-Za-z0-9_-]{43}")) return Optional.empty();
-        return repository.findByTokenHash(hash(token))
+        return hashAutorizacion(authorization)
+                .flatMap(repository::findByTokenHash)
                 .filter(s -> s.getExpira().isAfter(LocalDateTime.now()))
                 .map(SesionAcceso::getUsuario)
                 .filter(Usuario::isVerificado);
@@ -42,9 +42,13 @@ public class SesionAccesoService {
 
     @org.springframework.transaction.annotation.Transactional
     public void cerrar(String authorization) {
-        if (authorization != null && authorization.startsWith("Bearer ")
-                && authorization.substring(7).trim().matches("[A-Za-z0-9_-]{43}"))
-            repository.deleteByTokenHash(hash(authorization.substring(7).trim()));
+        hashAutorizacion(authorization).ifPresent(repository::deleteByTokenHash);
+    }
+
+    private Optional<String> hashAutorizacion(String authorization) {
+        if (authorization == null) return Optional.empty();
+        var coincidencia = BEARER.matcher(authorization);
+        return coincidencia.matches() ? Optional.of(hash(coincidencia.group(1))) : Optional.empty();
     }
 
     private String hash(String value) {

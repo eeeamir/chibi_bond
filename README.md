@@ -1,50 +1,75 @@
-# SENNIAF Match — Sprint 8
+# SENNIAF Match
 
-Prototipo académico para el análisis de compatibilidad en procesos de adopción. **No es un sistema oficial de SENNIAF ni decide adopciones.** Utilizar exclusivamente información sintética.
+Prototipo académico para estudiar la compatibilidad entre expedientes infantiles y familiares y dar seguimiento a una vinculación. El Comité revisa la evidencia, documenta sus decisiones y mantiene el historial del caso.
 
-Demostración: https://senniafmatch.westus2.cloudapp.azure.com/
+**Usar exclusivamente datos ficticios.** Este proyecto universitario no es un sistema oficial de SENNIAF. El puntaje orienta la revisión humana y no determina una adopción.
 
-## Refuerzos en esta rama
+[Seguridad](SECURITY.md) · [Guía de pruebas](docs/INFORME_Y_GUIA_PRUEBAS_SPRINT10.md) · [Motor de compatibilidad](docs/MATRIZ_COMPATIBILIDAD_SPRINT9.md) · [Base de datos](README-BASE-DATOS.md) · [Operación en Azure](deploy/azure/README.md)
 
-La programación de pesos y exclusión de pares rechazados están implementadas y verificadas localmente. Requieren la migración 015 y todavía no forman parte de la versión de Azure documentada abajo. Consulta [funcionalidad, API, pruebas y límites](docs/HU13_PROGRAMACION_Y_RECHAZOS.md).
+## Recorrido de un caso
 
-## Funciones
+| Participante | Acciones principales |
+| --- | --- |
+| Trabajo social | Registra expedientes, actualiza los casos a su cargo y solicita cambios de disponibilidad. |
+| Psicología | Consulta casos asignados y conserva versiones de las evaluaciones y del acompañamiento. |
+| Comité | Revisa la compatibilidad, justifica decisiones, ajusta ponderaciones y gestiona vinculaciones, cierres y solicitudes de reincorporación. |
+| Familia | Completa entrevistas y reevaluaciones, responde a propuestas y consulta el progreso de su vinculación. |
 
-- **Trabajo social:** registrar, consultar y editar expedientes propios; solicitar retiro o reactivación sin alterar automáticamente su participación en Match; registrar interrupciones de convivencia de vinculaciones asignadas.
-- **Psicología:** consultar casos asignados, registrar y actualizar evaluaciones mediante versiones, métodos, instrumentos, valoración, diagnóstico opcional y acompañamiento; registrar interrupciones de convivencia de vinculaciones asignadas.
-- **Comité:** consultar expedientes, analizar compatibilidad, registrar decisiones justificadas, consultar vinculaciones y respuestas familiares, revisar interrupciones y alertas por tres reevaluaciones completadas, resolver solicitudes y ajustar los cinco pesos con auditoría y control de versión.
-- **Familia adoptante:** registrar y actualizar su entrevista y sus apoyos culturales y comunitarios, completar reevaluaciones y consultar etapas, historial propio y Mi vinculación, con respuesta familiar única y actualización periódica.
+Una propuesta aceptada abre la etapa de acompañamiento. El Comité confirma la autorización y el servidor registra el inicio de convivencia en la misma actuación. Las fichas históricas pueden conservar una autorización sin fecha de inicio. Las citas, los seguimientos profesionales y las visitas domiciliarias documentan el proceso. Una interrupción, su revisión y el cierre son eventos distintos.
 
-La identidad y los permisos se validan en el servidor. Los informes y actuaciones anteriores se conservan; la exclusión del Match no elimina el seguimiento autorizado. Los hallazgos clínicos no se convierten automáticamente en diagnósticos ni modifican el algoritmo.
+### Cómo se interpreta la compatibilidad
 
-## Ejecutar y mantener
+El motor combina campos estructurados y reglas de texto en español. Por ejemplo, «puedo acompañar el tratamiento» y «puedo hacerlo si recibo apoyo» expresan capacidades distintas. El análisis conserva evidencia y señala incertidumbres para su revisión. Una coincidencia textual por sí sola no constituye un diagnóstico.
 
-Requiere Java 17 o 21, Maven y PostgreSQL 16. La entrega local del Sprint 8 se validó con Java 17 y PostgreSQL 16.15.
+- [Cobertura lingüística y límites](docs/COBERTURA_LINGUISTICA_SPRINT9.md)
+- [Ponderaciones programadas y pares excluidos](docs/HU13_PROGRAMACION_Y_RECHAZOS.md)
+- [Citas](docs/CITAS_SPRINT9.md) y [seguimiento temporal](docs/SEGUIMIENTO_TEMPORAL_SPRINT10.md)
 
-1. Consultar [configuración local de PostgreSQL](README-BASE-DATOS.md).
-2. Configurar las variables privadas a partir de `.env.example`; no versionar `.env`.
-3. Compilar sin pruebas cuando corresponda:
+## Arquitectura y seguridad
 
-   ```bash
-   mvn -B -Dmaven.test.skip=true package
-   ```
+La interfaz HTML, CSS y JavaScript consume una API de Spring Boot con Java 17. Los controladores reciben las solicitudes, los servicios aplican las reglas del proceso y PostgreSQL conserva expedientes, sesiones e historial.
 
-4. Con el esquema preparado y las variables exportadas: `mvn spring-boot:run`.
+| Control | Implementación y alcance |
+| --- | --- |
+| Identidad y acceso | [SesionFiltro](src/main/java/com/senniaf/match/security/SesionFiltro.java) obtiene la identidad desde la sesión del servidor. El acceso al expediente depende del rol y la asignación. |
+| Solicitudes HTTP | [ProteccionHttpFiltro](src/main/java/com/senniaf/match/security/ProteccionHttpFiltro.java) verifica el origen de escrituras de la API, limita intentos y establece CSP, protección contra marcos y restricciones de caché. |
+| Configuración | El [perfil predeterminado](src/main/resources/application.properties) desactiva el registro público y los modos de demostración. Las respuestas de error omiten trazas y detalles internos. |
+| Trazabilidad | Las versiones de evaluaciones y los registros de decisiones permiten reconstruir el historial sin sustituir la evidencia anterior. |
 
-No utilizar `clean` sobre el directorio de un servicio local en ejecución. No reemplazar volúmenes existentes ni copiar la base local sobre Azure.
+Mantén fuera de Git los archivos de entorno, credenciales, sesiones, respaldos y datos personales. Para informar de un problema de seguridad, comparte una reproducción mínima con datos sintéticos por un canal privado con el equipo. Estos controles no certifican la idoneidad para tratar datos reales.
 
-- [Resultados locales del Sprint 8](docs/SPRINT8_RESULTADOS.md) y [matriz de aceptación](docs/SPRINT8_MATRIZ_ACEPTACION.md)
-- [Guía de integración, acceso técnico y matriz de pruebas](docs/GUIA_INTEGRACION_SPRINT7_SENNIAF_MATCH.md)
-- [Estado y alcance del Sprint 7](docs/ACTA_CIERRE_SPRINT7.md)
-- [Reglas y correcciones de seguridad](docs/SPRINT7_CORRECCIONES_F01_F13.md)
-- [Operación, respaldo, actualización y HTTPS](deploy/azure/README.md)
-- [Guía histórica de validación del Sprint 6](docs/Sprint6_VALIDACION.md)
-- [Diseño anterior conservado como antecedente](docs/DISENO_INTERFAZ.md)
+## Ejecución local
 
-Las pruebas históricas y el aporte del equipo se conservan en `src/test`. La revisión de HU19 corrige contratos y mocks antiguos, adapta las pruebas HTTP y valida el proyecto con Java 17 y PostgreSQL 16.15. Para ejecutar la integración se requiere una base aislada preparada expresamente; no usar una base habitual ni la demostración. GitHub Actions sigue siendo un flujo de pruebas, sin despliegue automático.
+Necesitas JDK 17, Maven y PostgreSQL 16. Puedes iniciar PostgreSQL con Docker Compose. Desde la raíz del repositorio, en Bash, crea la configuración si aún no existe.
 
-Las cinco historias están integradas localmente: HU19, HU11, HU12, HU14 y HU13. La regresión completa aprobó 273 pruebas Java (234 unitarias y 39 de integración) y ocho del actualizador. Las fórmulas y los cinco factores se conservaron.
+```bash
+cp -n .env.example .env
+```
 
-La integración del Sprint 8 está publicada en Azure: Vinculaciones responde 200 y las migraciones 012, 013 y 014 están aplicadas en PostgreSQL persistente. Ver [evidencias y alcance de la verificación pública](docs/SPRINT8_INTEGRACION_DESPLIEGUE.md). La [verificación integral de HU19](docs/VERIFICACION_INTEGRAL_HU19.md) se conserva como antecedente; la petición posterior permitió desarrollar las otras historias localmente sin esperar al despliegue. La publicación posterior se realizó mediante PR y el actualizador existente, conservando datos y commits originales.
+Edita `.env` con credenciales locales y comprueba el destino antes de continuar. Si ya tienes PostgreSQL, omite el último comando del bloque.
 
-No hay contraseñas públicas de demostración. Los datos y respaldos de Azure, sesiones, secretos SMTP y claves SSH permanecen fuera del repositorio.
+```bash
+set -a
+source .env
+set +a
+docker compose up -d
+```
+
+**Prepara el esquema antes de ejecutar la aplicación.** Hibernate valida las tablas al iniciar. Una base vacía requiere el esquema inicial y las migraciones. Consulta la [guía de PostgreSQL](README-BASE-DATOS.md) y el [orden de preparación de una base aislada](src/test/scripts/preparar-postgres-ci.sh) hasta 027. El script de CI crea roles de ensayo y solo se debe ejecutar en un servidor desechable. Si la base ya existe, verifica el respaldo y aplica únicamente los cambios pendientes.
+
+```bash
+mvn spring-boot:run
+```
+
+Abre [localhost:8080](http://localhost:8080/). Para acceder con cuentas ficticias, sigue la sección de cuentas de la guía de PostgreSQL.
+
+## Pruebas y despliegue
+
+| Comando desde la raíz | Alcance |
+| --- | --- |
+| `mvn test` | Pruebas de Maven sin activar el perfil de integración. |
+| `node --test src/test/scripts/test_vistas_sprint9.cjs` | Progreso familiar, fechas, rechazo e interrupciones. |
+| `python3 src/test/scripts/test_compatibilidad_despliegue.py` | Compatibilidad del actualizador sin conectarse a Azure. |
+| `mvn -B verify -Pe2e` | Integración con PostgreSQL aislado y las variables del [flujo de CI](.github/workflows/maven.yml). |
+
+[GitHub Actions](.github/workflows/maven.yml) prepara una base temporal y conserva el JAR y los informes. La publicación en Azure es manual. Los [resultados del Sprint 10](src/test/sprint10-pruebas/RESULTADO-SP10.md) y las [evidencias de despliegue](docs/DESPLIEGUE_CONSOLIDADO_SPRINT9.md) corresponden a versiones concretas. Consulta la ejecución de CI del commit que vayas a utilizar.

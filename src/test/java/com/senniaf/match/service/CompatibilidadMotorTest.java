@@ -225,7 +225,7 @@ class CompatibilidadMotorTest {
         n.setNecesidadesApoyo("Es introvertido");
         n.setPersonalidadDetalle("Es una persona reservada");
         f.setNotaCondicionesSalud("Somos extrovertidos");
-        assertEquals("NO_APLICA", estado(resultado(), "salud"));
+        VerificacionSalud.sinNecesidades(resultado());
     }
 
     @ParameterizedTest

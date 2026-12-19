@@ -64,6 +64,6 @@ class ProporcionalidadCompatibilidadTest {
         var r = motor.candidato(n, f, new PesosScoring());
         assertEquals(28, salud(r));
         String razon = (String) ((List<?>) ((Map<?, ?>) r.get("f")).get("salud")).get(1);
-        assertTrue(razon.contains("Asma: sin capacidad correspondiente registrada"));
+        assertTrue(razon.contains("Para asma, la familia no declaró disponibilidad específica"));
     }
 }

@@ -115,7 +115,7 @@ class AcompanamientoSocialCompatibilidadTest {
     void describirUnaSituacionNoLaConvierteEnNecesidad(String concepto, String necesidad, String capacidad) {
         n.setNecesidadesApoyo(capacidad.replace("Podemos", "Tiene capacidad para"));
         f.setNotaCondicionesSalud(capacidad);
-        assertEquals(0, puntos("salud"));
+        VerificacionSalud.sinNecesidades(motor.candidato(n, f, p));
         assertEquals(Declaracion.INSUFICIENTE, analizador.necesidades(n).obtener(concepto).declaracion());
     }
 
@@ -134,7 +134,7 @@ class AcompanamientoSocialCompatibilidadTest {
         assertEquals(0, puntos("salud"));
         n.setNecesidadesApoyo("Es introvertido. Presenta dificultades de adaptación");
         f.setNotaCondicionesSalud("Somos extrovertidos. Podemos acompañarlo durante su adaptación");
-        assertEquals(0, puntos("salud"));
+        VerificacionSalud.sinNecesidades(motor.candidato(n, f, p));
     }
 
     @Test

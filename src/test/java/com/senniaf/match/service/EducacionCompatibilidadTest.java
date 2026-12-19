@@ -19,7 +19,7 @@ class EducacionCompatibilidadTest {
         "Requiere apoyo educativo individualizado|Podemos proporcionar apoyo con las tareas|0",
         "Requiere apoyo educativo individualizado|Podemos ofrecer apoyo educativo individualizado con apoyo|18",
         "Requiere apoyo educativo individualizado|No podemos ofrecer apoyo educativo individualizado|0",
-        "Tiene buen rendimiento académico|Podemos ofrecer apoyo educativo individualizado|0"
+        "Tiene buen rendimiento académico|Podemos ofrecer apoyo educativo individualizado|35"
     })
     void distingueNecesidadesEducativasSinPuntuarRendimiento(String necesidad, String capacidad, int esperado) {
         var n = PerfilesCompatibilidad.nino();
@@ -30,5 +30,6 @@ class EducacionCompatibilidadTest {
                 mock(DecisionComiteRepository.class), mock(PesosScoringRepository.class));
         var r = motor.candidato(n, f, new PesosScoring());
         assertEquals(esperado, ((List<?>) ((Map<?, ?>) r.get("f")).get("salud")).get(0));
+        if (necesidad.equals("Tiene buen rendimiento académico")) VerificacionSalud.sinNecesidades(r);
     }
 }

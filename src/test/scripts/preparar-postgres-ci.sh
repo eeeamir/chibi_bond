@@ -39,7 +39,11 @@ for archivo in \
     deploy/azure/sql/020-citas-vinculacion.sql \
     deploy/azure/sql/021-reingreso-revisado.sql \
     deploy/azure/sql/022-seguimientos-profesionales.sql \
-    deploy/azure/sql/023-visitas-domiciliarias.sql; do
+    deploy/azure/sql/023-visitas-domiciliarias.sql \
+    deploy/azure/sql/024-cierre-y-reincorporacion.sql \
+    deploy/azure/sql/025-revocacion-asignacion.sql \
+    deploy/azure/sql/026-autorizacion-con-fecha-del-servidor.sql \
+    deploy/azure/sql/027-reintentos-reincorporacion.sql; do
     confirmacion=AMPLIAR_SIN_BORRAR
     [[ $archivo != *010-* ]] || confirmacion=AGREGAR_DOCUMENTOS_SIN_REEMPLAZAR
     [[ $archivo != *012-* ]] || confirmacion=CREAR_VINCULACIONES_SIN_BORRAR
@@ -54,5 +58,9 @@ for archivo in \
     [[ $archivo != *021-* ]] || confirmacion=PERMITIR_REINGRESO_REVISADO_SIN_BORRAR
     [[ $archivo != *022-* ]] || confirmacion=CREAR_SEGUIMIENTOS_PROFESIONALES
     [[ $archivo != *023-* ]] || confirmacion=CREAR_VISITAS_DOMICILIARIAS
+    [[ $archivo != *024-* ]] || confirmacion=HABILITAR_CIERRE_Y_REINCORPORACION
+    [[ $archivo != *025-* ]] || confirmacion=HABILITAR_REVOCACION_ASIGNACION
+    [[ $archivo != *026-* ]] || confirmacion=REGISTRAR_AUTORIZACION_CON_FECHA_DEL_SERVIDOR
+    [[ $archivo != *027-* ]] || confirmacion=HABILITAR_REINTENTOS_REINCORPORACION
     psql -X -v ON_ERROR_STOP=1 -v base_autorizada="$PGDATABASE" -v confirmacion="$confirmacion" -f "$raiz/$archivo"
 done

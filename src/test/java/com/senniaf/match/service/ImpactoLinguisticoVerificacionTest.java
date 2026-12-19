@@ -25,7 +25,7 @@ class ImpactoLinguisticoVerificacionTest {
         "I04|true|Necesita que lo lleven a sus citas con el psicólogo|sin capacidad adicional|18",
         "I05|true|Requiere tratamiento especializado|sin capacidad adicional|18",
         "I06|true|Requiere hemodiálisis|sin capacidad adicional|18",
-        "I07|false|¿Requiere terapia psicológica?|Podemos acompañar terapia psicológica|0",
+        "I07|false|¿Requiere terapia psicológica?|Podemos acompañar terapia psicológica|35",
         "I08|true|Sin otra necesidad|No siempre podemos acompañar asma|0",
         "I09|true|Sin otra necesidad|Antes acompañamos a un niño con asma|0",
         "I10|true|Es introvertido|Podemos acompañar asma|35",
@@ -52,6 +52,7 @@ class ImpactoLinguisticoVerificacionTest {
         fila.put("razon", ((List<?>) ((Map<?, ?>) r.get("f")).get("salud")).get(1));
         RESULTADOS.add(fila);
         assertEquals(esperado, actual, id);
+        if (id.equals("I07")) VerificacionSalud.sinNecesidades(r);
     }
 
     @AfterAll
