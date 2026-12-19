@@ -4,7 +4,7 @@ Prototipo académico para estudiar la compatibilidad entre expedientes infantile
 
 **Usar exclusivamente datos ficticios.** Este proyecto universitario no es un sistema oficial de SENNIAF. El puntaje orienta la revisión humana y no determina una adopción.
 
-[Guía de pruebas](docs/INFORME_Y_GUIA_PRUEBAS_SPRINT10.md) · [Motor de compatibilidad](docs/MATRIZ_COMPATIBILIDAD_SPRINT9.md) · [Base de datos](README-BASE-DATOS.md) · [Operación en Azure](deploy/azure/README.md)
+[Seguridad](SECURITY.md) · [Guía de pruebas](docs/INFORME_Y_GUIA_PRUEBAS_SPRINT10.md) · [Motor de compatibilidad](docs/MATRIZ_COMPATIBILIDAD_SPRINT9.md) · [Base de datos](README-BASE-DATOS.md) · [Operación en Azure](deploy/azure/README.md)
 
 ## Recorrido de un caso
 
@@ -15,7 +15,7 @@ Prototipo académico para estudiar la compatibilidad entre expedientes infantile
 | Comité | Revisa la compatibilidad, justifica decisiones, ajusta ponderaciones y gestiona vinculaciones, cierres y solicitudes de reincorporación. |
 | Familia | Completa entrevistas y reevaluaciones, responde a propuestas y consulta el progreso de su vinculación. |
 
-Una propuesta aceptada abre la etapa de acompañamiento. El sistema distingue la autorización del inicio efectivo de la convivencia. Las citas, los seguimientos profesionales y las visitas domiciliarias documentan el proceso. Una interrupción, su revisión y el cierre son eventos distintos.
+Una propuesta aceptada abre la etapa de acompañamiento. El Comité confirma la autorización y el servidor registra el inicio de convivencia en la misma actuación. Las fichas históricas pueden conservar una autorización sin fecha de inicio. Las citas, los seguimientos profesionales y las visitas domiciliarias documentan el proceso. Una interrupción, su revisión y el cierre son eventos distintos.
 
 ### Cómo se interpreta la compatibilidad
 

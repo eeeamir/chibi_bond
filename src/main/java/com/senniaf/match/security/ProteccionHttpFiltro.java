@@ -44,6 +44,16 @@ public class ProteccionHttpFiltro extends OncePerRequestFilter {
         String ruta=req.getPathInfo()!=null?req.getPathInfo():req.getServletPath();
         boolean api=ruta.equals("/api") || ruta.startsWith("/api/");
         boolean escritura=!java.util.Set.of("GET","HEAD","OPTIONS").contains(req.getMethod());
+        if (api) {
+            var cabeceras = req.getHeaders("Authorization");
+            if (cabeceras != null && cabeceras.hasMoreElements()) {
+                String valor = cabeceras.nextElement();
+                if (cabeceras.hasMoreElements() || valor.contains(",")) {
+                    rechazar(res, 400, "Se admite una sola credencial de sesión");
+                    return;
+                }
+            }
+        }
         if(api && escritura) {
             String origen=req.getHeader("Origin");
             String esperado=origenPublico.isBlank()?req.getScheme()+"://"+req.getServerName()+

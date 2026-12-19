@@ -19,15 +19,20 @@ target/
 *.crt
 *.cer
 *.keystore
-*.jks
-*.p12
 *.p7b
 *.pgpass
-.pgpass
 .azure/
 .ssh/
-**/smtp-real.env
-**/remoto.env
+*.env
+*.env.local
+!*.env.example
+*.pgpass.conf
+*.backup
+*.har
+*.local.properties
+application-local.properties
+application-local.yml
+application-local.yaml
 **/cuentas-demo.json
 # Cargas privadas: no forman parte del esquema ni del procedimiento de actualización.
 deploy/azure/sql/003-cuentas-ficticias.sql.example
@@ -39,7 +44,7 @@ __pycache__/
 # Salidas locales regenerables; no ocultar fuentes ni migraciones.
 *.jfr
 *.hprof
-*.pyc
+*.py[cod]
 .pytest_cache/
 coverage/
 playwright-report/
