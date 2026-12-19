@@ -21,14 +21,18 @@ class HU11PostgresIT extends SoportePostgresIT {
         assertEquals("HU19-CM",datos(revision).path("interrupcion").path("revisadoPor").asText());
         assertTrue(vinculaciones.findById(id).orElseThrow().isReservaVigente());assertFalse(ninos.findById(c.n().getId()).orElseThrow().isBajaLogica());assertFalse(ninos.findById(c.n().getId()).orElseThrow().isCierrePorAdopcion());
         assertEquals(puntaje,scoring.candidato(c.n(),familias.findById(c.f().getId()).orElseThrow(),scoring.pesos()).get("puntaje"));
-        assertEquals(6,datos(req("/api/vinculaciones/"+id,HttpMethod.GET,psicologo,null)).path("historial").size());
+        var historial=datos(req("/api/vinculaciones/"+id,HttpMethod.GET,psicologo,null)).path("historial");
+        var acciones=new ArrayList<String>();
+        historial.forEach(evento -> acciones.add(evento.path("accion").asText()));
+        assertEquals(List.of("VINCULACION_CREADA","RESPUESTA_FAMILIAR","AUTORIZACION_PREADOPTIVA_REGISTRADA",
+                "INTERRUPCION_REGISTRADA","INTERRUPCION_REVISADA"),acciones);
         var propia=req("/api/vinculaciones/propias",HttpMethod.GET,c.token(),null);assertFalse(propia.getBody().contains("ACT-HU11-PRUEBA"));assertFalse(propia.getBody().contains("interrupción sintética"));
         assertEquals(409,req("/api/vinculaciones/"+id+"/interrupcion/revision",HttpMethod.POST,comite,Map.of("justificacion","No debe reemplazar la revisión original registrada")).getStatusCode().value());
     }
     @Test void rolesYAsignacionSeCompruebanEnServidor(){
         Caso c=caso();long id=aceptada(c);String ruta="/api/vinculaciones/"+id+"/interrupcion";
-        for(String token:List.of(comite,c.token(),otro))assertEquals(403,req(ruta,HttpMethod.POST,token,informe()).getStatusCode().value());
-        assertEquals(200,req(ruta,HttpMethod.POST,psicologo,informe()).getStatusCode().value());
+        for(String token:List.of(comite,c.token(),otro,psicologo))assertEquals(403,req(ruta,HttpMethod.POST,token,informe()).getStatusCode().value());
+        assertEquals(200,req(ruta,HttpMethod.POST,social,informe()).getStatusCode().value());
         assertEquals(403,req("/api/vinculaciones/"+id,HttpMethod.GET,otro,null).getStatusCode().value());
         for(String token:List.of(social,psicologo,c.token(),otro))assertEquals(403,req(ruta+"/revision",HttpMethod.POST,token,Map.of("justificacion","Revisión que este rol no puede registrar")).getStatusCode().value());
     }
@@ -47,7 +51,7 @@ class HU11PostgresIT extends SoportePostgresIT {
     }
     @Test void solicitudesSimultaneasNoDuplicanInterrupcion() throws Exception {
         Caso c=caso();long id=aceptada(c);String ruta="/api/vinculaciones/"+id+"/interrupcion";
-        assertEquals(List.of(200,409),simultaneas(()->req(ruta,HttpMethod.POST,social,informe()),()->req(ruta,HttpMethod.POST,psicologo,informe())));
+        assertEquals(List.of(200,409),simultaneas(()->req(ruta,HttpMethod.POST,social,informe()),()->req(ruta,HttpMethod.POST,social,informe())));
     }
     @Test void revisionesSimultaneasConservanUnaSolaActuacion() throws Exception {
         Caso c=caso();long id=aceptada(c);String ruta="/api/vinculaciones/"+id+"/interrupcion";
@@ -72,7 +76,7 @@ class HU11PostgresIT extends SoportePostgresIT {
         assertTrue(datos(req(ruta,HttpMethod.GET,social,null)).path("puedeReportarInterrupcion").asBoolean());
         var propia=datos(req("/api/vinculaciones/propias",HttpMethod.GET,c.token(),null)).get(0).path("autorizacionPreadoptiva");assertFalse(propia.has("referencia"));assertFalse(propia.has("responsable"));assertFalse(propia.path("fechaInicioConvivencia").isNull());
         assertEquals(409,req(ruta+"/autorizacion-preadoptiva",HttpMethod.POST,comite,a).getStatusCode().value());
-        int puntaje=(int)scoring.candidato(c.n(),c.f(),scoring.pesos()).get("puntaje");assertEquals(200,req(ruta+"/interrupcion",HttpMethod.POST,psicologo,informe()).getStatusCode().value());
+        int puntaje=(int)scoring.candidato(c.n(),c.f(),scoring.pesos()).get("puntaje");assertEquals(200,req(ruta+"/interrupcion",HttpMethod.POST,social,informe()).getStatusCode().value());
         assertFalse((boolean)scoring.antecedenteInterrupcion(c.f().getCodigoCaso()).get("revisada"));
         assertEquals(200,req(ruta+"/interrupcion/revision",HttpMethod.POST,comite,Map.of("justificacion","Revisión local de la interrupción con acompañamiento institucional")).getStatusCode().value());
         assertTrue((boolean)scoring.antecedenteInterrupcion(c.f().getCodigoCaso()).get("revisada"));assertTrue((boolean)scoring.antecedenteInterrupcion(c.f().getCodigoCaso()).get("cierrePendiente"));
