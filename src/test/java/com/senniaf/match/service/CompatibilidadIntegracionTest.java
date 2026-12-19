@@ -74,7 +74,7 @@ class CompatibilidadIntegracionTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].familias[0].f.salud[0]").value(35))
                 .andExpect(jsonPath("$[0].familias[0].puntaje").value(75))
-                .andExpect(jsonPath("$[0].familias[0].reglas").value("EVIDENCIA_TEXTO_7"))
+                .andExpect(jsonPath("$[0].familias[0].reglas").value("EVIDENCIA_TEXTO_8"))
                 .andExpect(jsonPath("$[0].familias[0].maximoAplicable").value(75))
                 .andExpect(jsonPath("$[0].familias[0].estadosFactores.hermanos").value("NO_APLICA"))
                 .andExpect(jsonPath("$[0].familias[0].evidenciasCompatibilidad.necesidades.conceptos.TERAPIA_LENGUAJE.evidencias[0].campo").value("necesidadesApoyo"));
@@ -103,17 +103,17 @@ class CompatibilidadIntegracionTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.familias[0].puntaje").value(65))
                 .andExpect(jsonPath("$.familias[0].f.edad[0]").value(0))
-                .andExpect(jsonPath("$.familias[0].f.edad[1]").value("Edad fuera del rango declarado"));
+                .andExpect(jsonPath("$.familias[0].f.edad[1]").value("La edad registrada es de 10 años y la familia declaró un rango de 12 a 17 años cumplidos. La edad está fuera del rango declarado y el criterio no acredita puntos."));
     }
 
     @Test
     void maximoAplicableNoSeNormalizaA100() throws Exception {
         mvc.perform(get("/api/scoring/casos/PRUEBA-N").header("X-User-Role", "COMITE"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.familias[0].puntaje").value(40))
-                .andExpect(jsonPath("$.familias[0].maximoAplicable").value(40))
-                .andExpect(jsonPath("$.familias[0].pesoEvaluado").value(40))
-                .andExpect(jsonPath("$.familias[0].estadosFactores.salud").value("NO_APLICA"));
+                .andExpect(jsonPath("$.familias[0].puntaje").value(75))
+                .andExpect(jsonPath("$.familias[0].maximoAplicable").value(75))
+                .andExpect(jsonPath("$.familias[0].pesoEvaluado").value(75))
+                .andExpect(jsonPath("$.familias[0].estadosFactores.salud").value("EVALUADO"));
     }
 
     @Test

@@ -68,7 +68,7 @@ class RecomendacionesCompatibilidadTest {
         var corregida = informe(2, "No requiere acompañamiento psicológico");
         corregida.setRevisionDe(anterior);
         corregida.setNumeroVersion(2);
-        assertEquals(0, salud(calcular(corregida, anterior)));
+        VerificacionSalud.sinNecesidades(calcular(corregida, anterior));
         var independiente = informe(3, "Requiere horarios consistentes");
         assertEquals(35, salud(calcular(independiente, corregida, anterior)));
     }
@@ -91,7 +91,7 @@ class RecomendacionesCompatibilidadTest {
             "Se recomienda valorar si necesita terapia psicológica", "Antecedentes de terapia psicológica",
             "Su hermana requiere terapia psicológica", "Es introvertido", "Posiblemente necesita terapia psicológica"})
     void noActivaHipotesisDescartesPersonalidadNiNecesidadesDeTerceros(String texto) {
-        assertEquals(0, salud(calcular(informe(1, texto))));
+        VerificacionSalud.sinNecesidades(calcular(informe(1, texto)));
     }
 
     @Test
@@ -125,7 +125,7 @@ class RecomendacionesCompatibilidadTest {
         b.setRevisionDe(a);
         var c = informe(3, "");
         c.setRevisionDe(b);
-        assertEquals(0, salud(calcular(c, b, a)));
+        VerificacionSalud.sinNecesidades(calcular(c, b, a));
     }
 
     @Test
@@ -143,7 +143,7 @@ class RecomendacionesCompatibilidadTest {
 
     @Test
     void recomendacionCondicionalNoSeConvierteEnUnaNecesidadConfirmada() {
-        assertEquals(0, salud(calcular(informe(1, "Requiere terapia psicológica si presenta dificultades"))));
+        VerificacionSalud.sinNecesidades(calcular(informe(1, "Requiere terapia psicológica si presenta dificultades")));
     }
 
     @Test
@@ -154,6 +154,6 @@ class RecomendacionesCompatibilidadTest {
 
     @Test
     void unaPreguntaNoConfirmaUnaNecesidadProfesional() {
-        assertEquals(0, salud(calcular(informe(1, "¿Requiere terapia psicológica?"))));
+        VerificacionSalud.sinNecesidades(calcular(informe(1, "¿Requiere terapia psicológica?")));
     }
 }
