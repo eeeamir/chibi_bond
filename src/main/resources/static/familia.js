@@ -50,7 +50,8 @@ const Familia = {
       const ultima = Vinculaciones.seleccionarVinculacion(vinculaciones);
       const disponibleDeNuevo = (ultima?.estado === 'CERRADA' && ultima.familiaDisponible)
         || (ultima?.resultadoCierre === 'ADOPCION_FORMALIZADA' && ultima.reincorporacion?.disponible);
-      const vigente = disponibleDeNuevo ? null : ultima;
+      // Mantén el rechazo en el historial sin ocultar la situación actual de la entrevista.
+      const vigente = disponibleDeNuevo || ultima?.estado === 'RECHAZADA_POR_FAMILIA' ? null : ultima;
       const progreso = Vinculaciones.obtenerProgreso(vigente);
       const eventosVinculacion = vinculaciones.flatMap((v) => Vinculaciones.obtenerProgreso(v).eventos);
       const eventos = [
@@ -81,8 +82,7 @@ const Familia = {
       if (progreso) {
         ({estado, mensaje, accion} = progreso);
         if (vigente.estado === 'CERRADA' && vigente.interrupcionRegistrada) {
-          estado = 'Vinculación cerrada';
-          mensaje = 'Cierre por interrupción de convivencia.';
+          if (!vigente.resultadoCierre) mensaje = 'Cierre por interrupción de convivencia.';
           if (vigente.estadoDisponibilidadFamiliar === 'PENDIENTE_REVISION') accion = 'Esperar la revisión del Comité.';
         }
       }
@@ -152,7 +152,7 @@ const Familia = {
         ],
         historial: [
           'Historial de mi proceso',
-          'Consulta las actualizaciones registradas durante tu proceso de adopción',
+          'Consulta las actualizaciones registradas durante tu proceso de adopción.',
           'reloj',
         ],
       };
@@ -254,6 +254,7 @@ const Familia = {
     d.oncancel=e=>{if(confirmar.disabled)e.preventDefault();};
     cancelar.onclick=()=>d.close();
     confirmar.onclick=async()=>{
+      if(confirmar.disabled)return;
       confirmar.disabled=cancelar.disabled=true;
       try {
         await Vinculaciones.api(`/api/reincorporaciones/vinculaciones/${encodeURIComponent(v.id)}`,{method:'POST',body:JSON.stringify({confirmacion:true})});

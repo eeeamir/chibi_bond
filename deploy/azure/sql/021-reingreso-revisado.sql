@@ -6,7 +6,7 @@ SET LOCAL lock_timeout='5s';
 DO $$ BEGIN
  IF to_regclass('public.citas_historial') IS NULL OR NOT EXISTS(SELECT 1 FROM pg_trigger WHERE tgrelid=to_regclass('public.decisiones_comite') AND tgname='combinacion_interrumpida_insert' AND tgenabled='O')
  THEN RAISE EXCEPTION 'Se requiere el esquema anterior completo antes de ajustar el reingreso'; END IF;
- IF obj_description('public.validar_combinacion_interrumpida()'::regprocedure,'pg_proc')='senniaf-reingreso-revisado-021'
+ IF obj_description('public.validar_combinacion_interrumpida()'::regprocedure,'pg_proc')='chibibond-reingreso-revisado-021'
  THEN RAISE EXCEPTION '021 ya está aplicada; no se repite la migración'; END IF;
 END $$;
 CREATE OR REPLACE FUNCTION public.validar_combinacion_interrumpida() RETURNS trigger LANGUAGE plpgsql AS $$
@@ -19,7 +19,7 @@ BEGIN
  THEN RAISE EXCEPTION 'La combinación interrumpida requiere cierre y revisión independiente de ambos expedientes' USING ERRCODE='23514'; END IF;
  RETURN NEW;
 END $$;
-COMMENT ON FUNCTION public.validar_combinacion_interrumpida() IS 'senniaf-reingreso-revisado-021';
+COMMENT ON FUNCTION public.validar_combinacion_interrumpida() IS 'chibibond-reingreso-revisado-021';
 COMMIT;
 \else
 DO $$ BEGIN RAISE EXCEPTION 'Destino o confirmación incorrectos; no se modificó el esquema'; END $$;

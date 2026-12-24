@@ -1,16 +1,25 @@
+name: chibibond
 services:
   postgres:
     image: postgres:16
-    container_name: senniaf-postgres
+    container_name: chibibond-postgres
     restart: unless-stopped
     environment:
-      POSTGRES_DB: senniaf_match
+      POSTGRES_DB: chibibond
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: ${DB_PASSWORD:?Configura DB_PASSWORD para la base local}
+      POSTGRES_PASSWORD: ${CHIBIBOND_DB_PASSWORD:?Configura CHIBIBOND_DB_PASSWORD para la base local}
     ports:
       - "127.0.0.1:5432:5432"
     volumes:
-      - senniaf_pgdata:/var/lib/postgresql/data
+      - chibibond_pgdata:/var/lib/postgresql/data
+      - ./deploy/local/inicializar.sh:/docker-entrypoint-initdb.d/01-chibibond.sh:ro
+      - ./deploy/azure/sql:/opt/chibibond/deploy/azure/sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d chibibond && psql -U postgres -d chibibond -Atc \"SELECT to_regclass('public.reincorporacion_unica_no_denegada') IS NOT NULL\" | grep -qx t"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
 
 volumes:
-  senniaf_pgdata:
+  chibibond_pgdata:
+    name: chibibond_pgdata

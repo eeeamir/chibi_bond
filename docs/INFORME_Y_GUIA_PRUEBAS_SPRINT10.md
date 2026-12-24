@@ -1,9 +1,9 @@
-# SENNIAF Match — Informe de desarrollo y guía de pruebas del Sprint 10
+# ChibiBond — Informe de desarrollo y guía de pruebas del Sprint 10
 
 **Periodo:** 23–28 de noviembre de 2026 (hora de Panamá).  
-**Versión funcional de referencia:** [c52414b](https://github.com/eeeamir/senniaf_match/commit/c52414b2361225bcad78374096cfcbd3954a5bcf).  
+**Versión funcional de referencia:** c52414b.  
 **Estado:** desarrollo funcional cerrado por el equipo; pruebas finales pendientes.  
-**Propósito:** explicar el trabajo realizado y orientar a la integrante responsable de las pruebas para el Review Final.
+**Propósito:** documentar el alcance de las pruebas y los criterios de aceptación.
 
 Este informe distingue funcionalidades desarrolladas, comprobaciones puntuales reportadas y pruebas propuestas. No certifica la calidad final del producto. Los resultados esperados son criterios de aceptación, no resultados obtenidos.
 
@@ -123,13 +123,13 @@ La integración utiliza Java/Spring, JavaScript y PostgreSQL. Consultar `INTEGRA
 
 Se verificó mediante GitHub que `main` y `sprint-10` estaban sincronizadas en c52414b. El reporte de despliegue indica Azure operativo con HTTP 200, respaldo privado previo a 027 y huellas coincidentes de 28 tablas ajenas a sesiones antes y después. Estas últimas son comprobaciones reportadas por el equipo, no una auditoría independiente de Azure o PostgreSQL.
 
-Aplicación: https://senniafmatch.westus2.cloudapp.azure.com/ . Repositorio: https://github.com/eeeamir/senniaf_match . No realizar pruebas destructivas en el entorno de demostración. Publicar este Markdown no requiere despliegue ni migración adicional.
+Aplicación: https://chibibond.example.invalid/ . Repositorio: repositorio del proyecto . No realizar pruebas destructivas en el entorno de demostración. Publicar este Markdown no requiere despliegue ni migración adicional.
 
 ## 4. Estado de calidad previo a las pruebas finales
 
 Se realizaron comprobaciones visuales e integraciones puntuales. El último reporte indica que en una copia aislada se comprobó el nuevo envío tras denegación, la actualización de entrevista, el rechazo del duplicado (HTTP 409) y la conservación de dos denegaciones con sus motivos. También se reportó que una reincorporación ya aprobada seguía vigente en Azure. Esto no constituye una suite final ni permite calcular un porcentaje global de aprobación.
 
-**GitHub Actions:** la ejecución [46110180064](https://github.com/eeeamir/senniaf_match/actions/runs/46110180064), asociada a c52414b, falló en la comprobación de recursos web. Se revisaron los registros: seis fallos en `src/test/scripts/test_vistas_sprint9.cjs`.
+**GitHub Actions:** la ejecución 46110180064, asociada a c52414b, falló en la comprobación de recursos web. Se revisaron los registros: seis fallos en `src/test/scripts/test_vistas_sprint9.cjs`.
 
 | Caso | Fallo observado |
 |---|---|
@@ -234,7 +234,7 @@ Plantilla para completar tras la ejecución:
 
 Estados: aprobado, fallido, bloqueado, no ejecutado. Distinguir casos únicos de ejecuciones y reejecuciones. Para defectos: severidad, pasos, resultado esperado y observado, corrección y repetición.
 
-| Dimensión solicitada por la profesora | Medición propuesta | Resultado final |
+| Dimensión de calidad | Medición propuesta | Resultado final |
 |---|---|---|
 | Adecuación funcional | Casos aprobados/ejecutados y reglas críticas | Pendiente |
 | Seguridad | Controles aprobados/ejecutados y hallazgos por severidad | Pendiente |
@@ -253,10 +253,10 @@ Antes de entregar: concluir las pruebas, documentar métricas reales y defectos,
 
 ## 8. Fuentes y límites
 
-- [Historial de commits de sprint-10](https://github.com/eeeamir/senniaf_match/commits/sprint-10/).
-- [Versión funcional de referencia](https://github.com/eeeamir/senniaf_match/commit/c52414b2361225bcad78374096cfcbd3954a5bcf).
-- [Ejecución CI revisada](https://github.com/eeeamir/senniaf_match/actions/runs/46110180064).
+- Historial de commits de sprint-10.
+- Versión funcional de referencia.
+- Ejecución CI revisada.
 - Documentos existentes `docs/INTEGRACION_LOCAL_SPRINT10.md` y `docs/SEGUIMIENTO_TEMPORAL_SPRINT10.md`.
-- Decisiones y reportes del equipo durante el Sprint 10 e indicaciones académicas del Review Final.
+- Decisiones y reportes del equipo durante el Sprint 10.
 
 Se consultaron el historial Git, cambios seleccionados y el servicio de reincorporación. No se ejecutaron suites nuevas ni se modificó la base de datos o el código para redactar esta guía. Los casos propuestos deben ajustarse a los permisos y configuración vigentes. El historial de conversaciones recuperado no constituye una bitácora exhaustiva de cada hora o actuación.

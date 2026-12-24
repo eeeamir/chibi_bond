@@ -3,7 +3,7 @@ body {
     display: grid;
     place-items: center;
     padding: 24px;
-    background: linear-gradient(160deg, #c5e7ff, #6bc0f8);
+    background: linear-gradient(160deg, #ded5eb, #795eaa);
 }
 
 .escena {
@@ -14,7 +14,7 @@ body {
     background: var(--blanco);
     border-radius: 24px;
     overflow: hidden;
-    box-shadow: 0 24px 60px rgba(0, 59, 111, .18);
+    box-shadow: 0 24px 60px rgba(75,48,113, .18);
 }
 
 /* Panel de marca: misma gradiente que el hero de las demás pantallas */
@@ -36,10 +36,10 @@ body {
 .marca > *:not(svg) { position: relative; }
 
 .placa {
-    background: #a7c5d6;
+    background: #a696bc;
     border-radius: var(--r-tarjeta);
     padding: 14px 20px;
-    box-shadow: 0 10px 30px rgba(0, 40, 90, .25);
+    box-shadow: 0 10px 30px rgba(75,48,113, .25);
 }
 
 .placa img { display: block; width: 210px; max-width: 60vw; height: auto; }

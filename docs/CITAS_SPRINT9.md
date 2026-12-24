@@ -17,16 +17,16 @@ La vinculación debe tener respuesta familiar aceptada, reserva activa y expedie
 
 ## Horario y validaciones
 
-Zona horaria `America/Panama`; comunicación interna de horas en formato de 24 horas y presentación de 12 horas. El perfil **`citas-demo`** configura exclusivamente el prototipo: lunes a viernes de 08:00 a 16:00, intervalos de 30 minutos. **No es un horario oficial de SENNIAF.** Una cita de dos horas puede comenzar a las 14:00, pero no a las 15:00.
+Zona horaria `America/Panama`; comunicación interna de horas en formato de 24 horas y presentación de 12 horas. El perfil **`citas-demo`** configura exclusivamente el sistema: lunes a viernes de 08:00 a 16:00, intervalos de 30 minutos. **No es un horario oficial de la autoridad competente.** Una cita de dos horas puede comenzar a las 14:00, pero no a las 15:00.
 
 Configuración sin nueva pantalla administrativa:
 
 ```properties
-senniaf.citas.franjas=1@08:00-16:00,2@08:00-16:00,3@08:00-16:00,4@08:00-16:00,5@08:00-16:00
-senniaf.citas.intervalo-minutos=30
+chibibond.citas.franjas=1@08:00-16:00,2@08:00-16:00,3@08:00-16:00,4@08:00-16:00,5@08:00-16:00
+chibibond.citas.intervalo-minutos=30
 ```
 
-Días ISO: 1 lunes, 7 domingo. Puede utilizarse `SENNIAF_CITAS_FRANJAS` o la configuración externa de Spring. El perfil normal no define horas; con configuración ausente no se puede reservar ni confirmar. Una configuración explícita mal formada impide iniciar la aplicación.
+Días ISO: 1 lunes, 7 domingo. Puede utilizarse `CHIBIBOND_CITAS_FRANJAS` o la configuración externa de Spring. El perfil normal no define horas; con configuración ausente no se puede reservar ni confirmar. Una configuración explícita mal formada impide iniciar la aplicación.
 
 Frontend y backend validan fechas reales, formato estricto, instantes futuros, días habilitados, intervalos y finalización dentro del horario. El backend determina permisos e identidad mediante la sesión existente, no mediante datos de familia/profesional suministrados por el navegador. Mensajes limitados y escapados; sin marcadores literales de fecha/hora ni controles invisibles.
 
@@ -50,7 +50,7 @@ Se verificaron escritorio, 390 px y 320 px: sin desbordamiento horizontal, campo
 
 ## Pruebas
 
-Java 17, PostgreSQL 16.4 aislado en `127.0.0.1:55439`, base nueva `hu19_citas_sprint_nueve`, exclusivamente datos sintéticos. Pruebas de integración y aplicación de navegador ejecutadas como **`senniaf_app`**, con permisos reales de aplicación; no como propietario de las tablas.
+Java 17, PostgreSQL 16.4 aislado en `127.0.0.1:55439`, base nueva `hu19_citas_sprint_nueve`, exclusivamente datos sintéticos. Pruebas de integración y aplicación de navegador ejecutadas como **`chibibond_app`**, con permisos reales de aplicación; no como propietario de las tablas.
 
 | Suite | Ejecutadas | Satisfactorias | Fallidas | Errores | Omitidas |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -74,4 +74,4 @@ Modificados: `profesionales.js` (dos entradas de menú), preparación PostgreSQL
 
 Sin cambios en la página pública, CSS de Inicio, autenticación/registro, motor EVIDENCIA_TEXTO_7, fórmulas, ponderaciones, módulo del Comité ni diseño de vinculaciones. No se modificaron expedientes ni históricos reales. Los únicos registros creados/modificados son sintéticos dentro de la base aislada. El archivo de referencia del usuario `docs/image.png` se conserva fuera de los commits.
 
-Los cambios previos de Inicio y mediciones se conservaron en los commits locales `c40b08c` y `9461de5`. El backend quedó en `ffc2759`; el commit de interfaz y evidencias se indica en la entrega final; su detalle se puede consultar con `git log --oneline mejora/sprint9`. No se modificaron otras ramas.
+Los cambios previos de Inicio y mediciones se conservaron en los commits locales `c40b08c` y `9461de5`. El backend quedó en `ffc2759`; el commit de interfaz y evidencias se indica en el informe de cambios; su detalle se puede consultar con `git log --oneline mejora/sprint9`. No se modificaron otras ramas.

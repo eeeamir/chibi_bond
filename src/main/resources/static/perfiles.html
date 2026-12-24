@@ -1,19 +1,23 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<link rel="preload" as="image" href="img/logo.png">
+<link rel="preload" as="image" href="img/chibibond.svg">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SENNIAF Match · Mis expedientes</title>
-<link rel="stylesheet" href="senniaf.css">
+<title>ChibiBond · Mis expedientes</title>
+<link rel="preload" href="fonts/Chillax-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="perfiles.css">
 <link rel="stylesheet" href="calendly-theme.css">
 <link rel="stylesheet" href="profesionales.css">
 <link rel="stylesheet" href="sprint8-acabados.css">
+<link rel="icon" type="image/svg+xml" href="img/chibibond-icon.svg">
+<link rel="stylesheet" href="chibibond.css">
+<script defer src="chibibond.js"></script>
 </head>
 <body>
 <header class="topbar"><div class="topbar-in">
-  <a class="topbar-marca" href="#"><img fetchpriority="high" decoding="sync" width="235" height="49" src="img/logo.png" alt="SENNIAF"><span></span></a>
+  <a class="topbar-marca" href="#"><img fetchpriority="high" decoding="sync" width="207" height="51" src="img/chibibond.svg" alt="ChibiBond"><span></span></a>
   <div class="usuario" id="usuario"></div>
 </div></header>
 <main>
@@ -30,7 +34,7 @@
   </div>
   <div id="resumenExpediente" class="pro-resumen" hidden></div>
   <nav id="pestanasExpediente" class="pro-pestanas" aria-label="Secciones del expediente" role="tablist" hidden></nav>
-  <div id="estado" class="tarjeta estado">Cargando perfiles…</div>
+  <div id="estado" class="tarjeta estado"><div class="cb-carga" role="status"><span>Cargando perfiles…</span><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></div></div>
   <div id="lista" class="lista"></div><div id="paginacion" class="pro-paginacion" hidden></div>
   <section id="panelDetalle" class="tarjeta pro-panel-profesional" hidden><div class="pro-fila-titulo" id="cabeceraInformacionSocial"><div><h2 id="tituloDetalle">Expediente completo</h2><p>Consulta los datos registrados en el expediente.</p></div></div><div id="datosDetalle"></div></section>
   <section id="panelEvaluaciones" class="tarjeta pro-panel-profesional" hidden>
@@ -86,9 +90,9 @@
 
   <section id="panelAuditoria" class="tarjeta" hidden><h2>Historial de cambios</h2><ul id="historialCaso"></ul></section>
 </main>
-<footer class="pie-pagina">© 2026 SENNIAF Match · Proyecto académico</footer>
+<footer class="pie-pagina">© 2026 ChibiBond</footer>
 
-<script src="senniaf.js"></script>
+<script src="sesion.js"></script>
 <script src="profesionales.js"></script>
 <script src="contexto-evaluacion.js"></script>
 <script src="ejemplos-demo.js"></script>
@@ -135,7 +139,7 @@ if (sesion) {
   }
   if (codigoEvaluacion || codigoFamilia) {
     document.getElementById('lista').hidden = true;
-    document.getElementById('estado').hidden = true;
+    document.getElementById('estado').hidden = false;
     document.getElementById('filtroInactivos').hidden = true;
     document.getElementById('tituloExpedientes').textContent = codigoEvaluacion ? (sesion.rol==='COMITE'?'Expediente infantil · ':'Expediente ')+codigoEvaluacion : 'Expediente familiar · '+codigoFamilia;
     document.querySelector('.hero p').textContent = codigoFamilia?'Consulta la entrevista y las condiciones registradas por la familia.':sesion.rol==='PSICOLOGO'?'Consulta la información social y registra tu evaluación psicológica.':'Consulta la información de este expediente y las acciones realizadas.';
@@ -155,7 +159,7 @@ if (sesion) {
     }else document.querySelector('.volver').textContent='← Volver a Mis expedientes';
   } else { cargar(); Sesion.cargarPendientes('avisosPendientes'); }
   if (codigoEvaluacion) cargarCaso();
-  if (codigoFamilia) cargarFamilia();
+  if (codigoFamilia) cargarFamilia().finally(()=>{document.getElementById('estado').hidden=true;});
 }
 async function cargar() {
   const estado = document.getElementById('estado');
@@ -181,7 +185,7 @@ function pintarExpedientes() {
     <div class="pro-caso-cabecera"><span class="pro-carpeta">${Profesionales.icono('carpeta')}</span><h2>${limpiarHtml(p.codigoCaso)}</h2></div>
     <div><span class="chip ${p.cierrePorAdopcion?'cerrado':p.bajaLogica?'retirado':''}">${Profesionales.estado(p)}</span></div>
     <div class="datos"><span>Edad<strong>${limpiarHtml(Profesionales.edad(p))}</strong></span><span>Escolaridad<strong>${limpiarHtml(Profesionales.etiqueta(p.nivelEscolar))}</strong></span></div>
-    <p>Psicología: <strong>${limpiarHtml(p.psicologoAsignado || 'Pendiente de vinculación')}</strong></p>
+    <p>Psicología: <strong>${limpiarHtml(p.psicologoAsignado || 'Sin asignar')}</strong></p>
     ${p.solicitudesPendientes?(p.solicitudesPendientesDetalle?.length?p.solicitudesPendientesDetalle.map(s=>`<p>Solicitud de ${s.categoria==='ADOPCION_FORMALIZADA'?'cierre por adopción':s.tipo==='REACTIVACION'?'reactivación':'desactivación'} pendiente</p>`).join(''):'<p>Consulta la solicitud pendiente del expediente.</p>'):''}
     ${vistaSolicitudes?p.solicitudes.map(s=>`<p>${s.categoria==='ADOPCION_FORMALIZADA'?'Cierre por adopción':limpiarHtml(Profesionales.etiqueta(s.tipo))} · <strong>${limpiarHtml(Profesionales.etiqueta(s.estado))}</strong></p>`).join(''):''}
     <a class="boton" href="perfiles.html?caso=${encodeURIComponent(p.codigoCaso)}${vistaSolicitudes?'#panelSolicitudes':''}">Abrir expediente ${Profesionales.icono('carpeta')}</a></article>`).join('');
@@ -205,13 +209,14 @@ async function cargarEvaluaciones() {
     document.getElementById('evaluacionesVigentes').innerHTML=datos.filter(e=>e.vigente).map(e=>Profesionales.informe(e)).join('');
     Profesionales.mensaje(estado,datos.length?'':'Todavía no hay evaluaciones psicológicas registradas.','aviso');
     pintarDatosEvaluacion();
-    document.getElementById('formEvaluacion').hidden = sesion.rol !== 'PSICOLOGO' || datos.some(e=>e.vigente);
-    document.getElementById('descripcionPsicologia').textContent=sesion.rol==='PSICOLOGO'?'Registra tus observaciones y orientaciones para este caso.':'Consulta los informes registrados en el expediente.';
+    const cerrado = expedienteSeleccionado.cierrePorAdopcion;
+    document.getElementById('formEvaluacion').hidden = cerrado || sesion.rol !== 'PSICOLOGO' || datos.some(e=>e.vigente && e.profesional===sesion.id);
+    document.getElementById('descripcionPsicologia').textContent=cerrado?'Adopción formalizada. Los informes se conservan para consulta.':sesion.rol==='PSICOLOGO'?'Registra tus observaciones y orientaciones para este caso.':'Consulta los informes registrados en el expediente.';
     const contexto=document.getElementById('contextoPsicologia');contexto.hidden=true;document.getElementById('casoAsignadoPsicologia').hidden=true;
     contexto.replaceChildren();
     document.getElementById('editarPsicologia')?.remove();
-    const vigente=datos.find(e=>e.vigente);
-    if(sesion.rol==='PSICOLOGO'&&vigente?.profesional===sesion.id)document.getElementById('cabeceraInformacionPsicologica').insertAdjacentHTML('beforeend',`<button id="editarPsicologia" class="boton secundario chico" type="button" data-corregir="${vigente.id}">${Profesionales.icono('informe')}Editar información psicológica</button>`);
+    const vigente=datos.find(e=>e.vigente && e.profesional===expedienteSeleccionado.psicologoAsignado);
+    if(!cerrado&&sesion.rol==='PSICOLOGO'&&vigente?.profesional===sesion.id)document.getElementById('cabeceraInformacionPsicologica').insertAdjacentHTML('beforeend',`<button id="editarPsicologia" class="boton secundario chico" type="button" data-corregir="${vigente.id}">${Profesionales.icono('informe')}Editar información psicológica</button>`);
 
 
   } catch (e) { Profesionales.mensaje(estado,e.message,'error'); }
@@ -225,6 +230,7 @@ document.getElementById('cargarEjemploPsicologico').addEventListener('click',()=
 });
 document.getElementById('formEvaluacion').addEventListener('submit', async e => {
   e.preventDefault();
+  if(document.getElementById('guardarEvaluacion').disabled)return;
   ContextoPsicologico.actualizar();
   if(!Profesionales.validarFormulario(e.currentTarget))return;
   const boton = document.getElementById('guardarEvaluacion');
@@ -246,6 +252,9 @@ document.getElementById('formEvaluacion').addEventListener('submit', async e => 
     if (!r.ok) throw new Error(datos.mensaje || 'No se pudo guardar la evaluación.');
     const sinCambios=corrigiendoInforme!=null&&String(datos.id)===String(corrigiendoInforme);
     terminarCorreccion();
+    expedienteSeleccionado.evaluacionRegistrada=true;
+    document.getElementById("estadoGestion").textContent=Profesionales.estado(expedienteSeleccionado);
+    pintarResumen(expedienteSeleccionado);
     await cargarEvaluaciones();
     await cargarHistoria();
     Profesionales.mensaje(estado,sinCambios?'La evaluación ya contiene esta información; no se registró una nueva versión.':'Evaluación guardada correctamente',sinCambios?'aviso':'exito');
@@ -280,7 +289,7 @@ function detalleCampos(datos, campos) {
     if(k==='edad')valor=Profesionales.edad(datos);
     if(k==='tieneHermanos'&&valor==='NO_SABE')valor='Aún no se ha confirmado';
     if(k==='cantidadHermanos'&&datos.tieneHermanos!=='SI')valor=datos.tieneHermanos==='NO'?0:'Aún no se ha confirmado';
-    if (['trabajadorSocialAsignado','psicologoAsignado'].includes(k) && !valor) valor = 'Pendiente de vinculación';
+    if (['trabajadorSocialAsignado','psicologoAsignado'].includes(k) && !valor) valor = 'Sin asignar';
     if (typeof valor === 'boolean') valor = valor ? 'Sí' : 'No';
     if (Array.isArray(valor)) valor = valor.length?valor.map(v=>Profesionales.etiqueta(v)).join(', '):['condicionesPuedeAcompanarHoy','condicionesConApoyo'].includes(k)?'Sin condiciones específicas declaradas':'Sin opciones registradas';
     if (k==='fechaRegistro' && valor) valor=Profesionales.fecha(valor);
@@ -301,6 +310,26 @@ function mostrarErrorExpediente(contenedor) {
   mensaje.textContent = 'No se pudo consultar este expediente. Puede que ya no esté disponible o que no tengas acceso.';
   contenedor.append(mensaje);
 }
+function asignacionPendiente(p) {
+  document.getElementById('asignarPsicologo')?.remove();
+  if(sesion.rol!=='TRABAJADOR_SOCIAL'||p.psicologoAsignado||p.bajaLogica||p.cierrePorAdopcion)return;
+  const form=document.createElement('form');
+  form.id='asignarPsicologo';
+  form.className='campo';
+  form.innerHTML='<label for="responsablePendiente">Asignar psicólogo al expediente</label><select id="responsablePendiente" required aria-describedby="ayudaAsignacion"></select><p id="ayudaAsignacion" role="status"></p><div class="pro-acciones"><button type="button" class="boton secundario chico" hidden>Reintentar</button><button class="boton chico" type="submit">Asignar psicólogo</button></div>';
+  document.getElementById('datosDetalle').before(form);
+  const selector=form.querySelector('select'), aviso=form.querySelector('p'), guardar=form.querySelector('[type=submit]');
+  Profesionales.cargarPsicologos(selector,aviso,form.querySelector('[type=button]'));
+  form.onsubmit=async e=>{
+    e.preventDefault();
+    if(guardar.disabled||!selector.value)return;
+    guardar.disabled=selector.disabled=true;
+    try {
+      await leerApi('/api/ninos/'+encodeURIComponent(p.codigoCaso)+'/psicologo',{method:'POST',body:JSON.stringify({psicologoAsignado:selector.value})});
+      location.reload();
+    } catch(error) { aviso.textContent=error.message; guardar.disabled=selector.disabled=false; }
+  };
+}
 async function cargarCaso() {
   document.getElementById('panelEvaluaciones').hidden = false;
   document.getElementById('formEvaluacion').hidden = true;
@@ -311,6 +340,7 @@ async function cargarCaso() {
       document.getElementById('tituloDetalle').innerHTML = Profesionales.icono('informe')+'Información social';
       document.getElementById('datosDetalle').innerHTML = detalleSecciones(expedienteSeleccionado,CAMPOS_NINO,GRUPOS_NINO);
       pintarResumen(expedienteSeleccionado);
+      asignacionPendiente(expedienteSeleccionado);
       if(sesion.rol==='COMITE')document.getElementById('datosDetalle').classList.add('pro-expedientes-completos');
       document.getElementById('panelAuditoria').hidden = false;
     }
@@ -319,11 +349,11 @@ async function cargarCaso() {
     configurarPestanas();
   } catch (e) {
     mostrarErrorExpediente(document.getElementById('estadoEvaluaciones'));
-  }
+  } finally { document.getElementById('estado').hidden = true; }
 }
 async function cargarHistoria(){
  const eventos=await leerApi(`/api/ninos/${encodeURIComponent(codigoEvaluacion)}/auditoria`);
- const acciones={CONTENIDO_ACADEMICO_ACTUALIZADO:['Información del expediente actualizada','informe'],CREACION:['Registro del expediente','carpeta'],EDICION:['Información social actualizada','informe'],EVALUACION_PSICOLOGICA:['Evaluación psicológica registrada','psicologia'],CORRECCION_PSICOLOGICA:['Evaluación psicológica actualizada','psicologia'],SOLICITUD_DESACTIVACION:['Solicitud de desactivación presentada','solicitudes'],SOLICITUD_REACTIVACION:['Solicitud de reactivación presentada','solicitudes'],DESACTIVACION_APROBADA:['Desactivación aprobada','comprobar'],DESACTIVACION_RECHAZADA:['Desactivación rechazada','cerrar'],REACTIVACION_APROBADA:['Reactivación aprobada','comprobar'],REACTIVACION_RECHAZADA:['Reactivación rechazada','cerrar'],DECISION_ACEPTADA:['Propuesta aceptada','personas'],DECISION_DESCARTADA:['Propuesta descartada','cerrar'],DECISION_REEVALUACION:['Reevaluación solicitada','informe'],ASIGNACION_AUTOMATICA_PROFESIONALES:['Profesionales asignados al expediente','personas'],VINCULACION_INSTITUCIONAL_FICTICIA:['Profesionales asignados al expediente','personas']};
+ const acciones={ASIGNACION_PSICOLOGO:['Psicólogo asignado','personas'],CONTENIDO_ACADEMICO_ACTUALIZADO:['Información del expediente actualizada','informe'],CREACION:['Registro del expediente','carpeta'],EDICION:['Información social actualizada','informe'],EVALUACION_PSICOLOGICA:['Evaluación psicológica registrada','psicologia'],CORRECCION_PSICOLOGICA:['Evaluación psicológica actualizada','psicologia'],SOLICITUD_DESACTIVACION:['Solicitud de desactivación presentada','solicitudes'],SOLICITUD_REACTIVACION:['Solicitud de reactivación presentada','solicitudes'],DESACTIVACION_APROBADA:['Desactivación aprobada','comprobar'],DESACTIVACION_RECHAZADA:['Desactivación rechazada','cerrar'],REACTIVACION_APROBADA:['Reactivación aprobada','comprobar'],REACTIVACION_RECHAZADA:['Reactivación rechazada','cerrar'],DECISION_ACEPTADA:['Propuesta aceptada','personas'],DECISION_DESCARTADA:['Propuesta descartada','cerrar'],DECISION_REEVALUACION:['Reevaluación solicitada','informe'],ASIGNACION_AUTOMATICA_PROFESIONALES:['Profesionales asignados al expediente','personas'],VINCULACION_INSTITUCIONAL_FICTICIA:['Profesionales asignados al expediente','personas']};
  const valor=v=>v==='ANIOS'?'Años':v==='MESES'?'Meses':v==='NO_SABE'?'Aún no se ha confirmado':v==null?'Sin información':Array.isArray(v)?v.map(x=>Profesionales.etiqueta(x)).join(', '):typeof v==='boolean'?(v?'Sí':'No'):String(v);
  document.getElementById('historialCaso').innerHTML=eventos.map(e=>{
    const [titulo,icono]=e.titulo?[e.titulo,acciones[e.accion]?.[1]||'solicitudes']:acciones[e.accion]||['Actuación registrada','reloj'],m=Profesionales.momento(e.fecha),d=e.detalles||{};
@@ -430,7 +460,7 @@ async function cargarSolicitudes() {
   prepararMotivos();
 }
 document.getElementById('formSolicitud').addEventListener('submit', async e => {
-  e.preventDefault(); const boton = document.getElementById('enviarSolicitud'); boton.disabled = true;
+  e.preventDefault(); const boton = document.getElementById('enviarSolicitud'); if(boton.disabled)return; boton.disabled = true;
   try {
     await leerApi(`/api/ninos/${encodeURIComponent(codigoEvaluacion)}/solicitudes-estado`, {method:'POST', body:JSON.stringify({
       categoria: document.querySelector('[name="categoriaSolicitud"]:checked')?.value, tipo: document.getElementById('tipoSolicitud').value, motivo: document.getElementById('motivoSolicitud').value})});
@@ -679,7 +709,7 @@ function configurarPestanas(){
  nav.innerHTML=tabs.map(([id,icono,titulo])=>`<button type="button" role="tab" id="tab-${id}" aria-controls="${id}" aria-selected="false" data-panel="${id}">${Profesionales.icono(icono)}${titulo}</button>`).join('');
  tabs.forEach(([id])=>{const p=document.getElementById(id);p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby','tab-'+id);});
  nav.querySelectorAll('button').forEach((b,i)=>{b.addEventListener('click',()=>mostrarPanel(b.dataset.panel));b.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const botones=[...nav.querySelectorAll('button')];const j=e.key==='Home'?0:e.key==='End'?botones.length-1:(i+(e.key==='ArrowRight'?1:-1)+botones.length)%botones.length;botones[j].focus();mostrarPanel(botones[j].dataset.panel);});});
- if(sesion.rol==='TRABAJADOR_SOCIAL'&&!document.getElementById('editarSocial'))document.getElementById('cabeceraInformacionSocial').insertAdjacentHTML('beforeend',`<a id="editarSocial" class="boton secundario chico" href="perfil.html?editar=${encodeURIComponent(codigoEvaluacion)}">${Profesionales.icono('informe')}Editar información social</a>`);
+ if(!expedienteSeleccionado.cierrePorAdopcion&&sesion.rol==='TRABAJADOR_SOCIAL'&&!document.getElementById('editarSocial'))document.getElementById('cabeceraInformacionSocial').insertAdjacentHTML('beforeend',`<a id="editarSocial" class="boton secundario chico" href="perfil.html?editar=${encodeURIComponent(codigoEvaluacion)}">${Profesionales.icono('informe')}Editar información social</a>`);
  mostrarPanel(tabs.some(([id])=>id===location.hash.slice(1))?location.hash.slice(1):(sesion.rol==='PSICOLOGO'?'panelEvaluaciones':'panelDetalle'));
  if(abrirCultura){mostrarPanel('panelDetalle');const apartado=document.getElementById('identidadCultural');if(apartado){apartado.open=true;apartado.scrollIntoView({block:'start'});}}
 }

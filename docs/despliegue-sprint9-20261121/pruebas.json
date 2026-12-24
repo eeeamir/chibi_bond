@@ -2,210 +2,210 @@
   "unitarias": {
     "clases": [
       {
-        "name": "com.senniaf.match.controller.PerfilFamiliaControllerTest",
+        "name": "com.chibibond.controller.PerfilFamiliaControllerTest",
         "tests": "6",
         "failures": "0",
         "errors": "0",
         "skipped": "0"
       },
       {
-        "name": "com.senniaf.match.controller.PerfilNinoControllerTest",
+        "name": "com.chibibond.controller.PerfilNinoControllerTest",
         "tests": "6",
         "failures": "0",
         "errors": "0",
         "skipped": "0"
       },
       {
-        "name": "com.senniaf.match.controller.VinculacionControllerTest",
+        "name": "com.chibibond.controller.VinculacionControllerTest",
         "tests": "2",
         "failures": "0",
         "errors": "0",
         "skipped": "0"
       },
       {
-        "name": "com.senniaf.match.iso25010.eficiencia.ScoringEficienciaIsoTest",
+        "name": "com.chibibond.iso25010.eficiencia.ScoringEficienciaIsoTest",
         "tests": "10",
         "failures": "0",
         "errors": "0",
         "skipped": "0"
       },
       {
-        "name": "com.senniaf.match.iso25010.fiabilidad.ScoringFiabilidadIsoTest",
+        "name": "com.chibibond.iso25010.fiabilidad.ScoringFiabilidadIsoTest",
         "tests": "15",
         "failures": "0",
         "errors": "0",
         "skipped": "0"
       },
       {
-        "name": "com.senniaf.match.iso25010.funcional.ScoringFuncionalIsoTest",
+        "name": "com.chibibond.iso25010.funcional.ScoringFuncionalIsoTest",
         "tests": "42",
         "failures": "0",
         "errors": "0",
         "skipped": "0"
       },
       {
-        "name": "com.senniaf.match.iso25010.seguridad.FamiliaExpedienteIsoTest",
+        "name": "com.chibibond.iso25010.seguridad.FamiliaExpedienteIsoTest",
         "tests": "2",
         "failures": "0",
         "errors": "0",
         "skipped": "0"
       },
       {
-        "name": "com.senniaf.match.iso25010.seguridad.NinosAccesoIsoTest",
+        "name": "com.chibibond.iso25010.seguridad.NinosAccesoIsoTest",
         "tests": "52",
         "failures": "0",
         "errors": "0",
         "skipped": "0"
       },
       {
-        "name": "com.senniaf.match.iso25010.seguridad.SeguridadIsoTest",
+        "name": "com.chibibond.iso25010.seguridad.SeguridadIsoTest",
         "tests": "65",
         "failures": "0",
         "errors": "0",
         "skipped": "0"
       },
       {
-        "name": "com.senniaf.match.service.AcompanamientoSocialCompatibilidadTest",
+        "name": "com.chibibond.service.AcompanamientoSocialCompatibilidadTest",
         "tests": "132",
         "failures": "0",
         "errors": "0",
         "skipped": "0"
       },
       {
-        "name": "com.senniaf.match.service.AnalizadorTextoCompatibilidadTest",
+        "name": "com.chibibond.service.AnalizadorTextoCompatibilidadTest",
         "tests": "38",
         "failures": "0",
         "errors": "0",
         "skipped": "0"
       },
       {
-        "name": "com.senniaf.match.service.ApoyoCotidianoDeclaradoTest",
+        "name": "com.chibibond.service.ApoyoCotidianoDeclaradoTest",
         "tests": "3",
         "failures": "0",
         "errors": "0",
         "skipped": "0"
       },
       {
-        "name": "com.senniaf.match.service.CitaServiceTest",
+        "name": "com.chibibond.service.CitaServiceTest",
         "tests": "26",
         "failures": "0",
         "errors": "0",
         "skipped": "0"
       },
       {
-        "name": "com.senniaf.match.service.CoberturaLinguisticaVerificacionTest",
+        "name": "com.chibibond.service.CoberturaLinguisticaVerificacionTest",
         "tests": "145",
         "failures": "0",
         "errors": "0",
         "skipped": "0"
       },
       {
-        "name": "com.senniaf.match.service.CompatibilidadIntegracionTest",
+        "name": "com.chibibond.service.CompatibilidadIntegracionTest",
         "tests": "8",
         "failures": "0",
         "errors": "0",
         "skipped": "0"
       },
       {
-        "name": "com.senniaf.match.service.CompatibilidadMotorTest",
+        "name": "com.chibibond.service.CompatibilidadMotorTest",
         "tests": "286",
         "failures": "0",
         "errors": "0",
         "skipped": "0"
       },
       {
-        "name": "com.senniaf.match.service.ContextoLinguisticoCorreccionTest",
+        "name": "com.chibibond.service.ContextoLinguisticoCorreccionTest",
         "tests": "29",
         "failures": "0",
         "errors": "0",
         "skipped": "0"
       },
       {
-        "name": "com.senniaf.match.service.ContextoProfesionalCompatibilidadTest",
+        "name": "com.chibibond.service.ContextoProfesionalCompatibilidadTest",
         "tests": "1",
         "failures": "0",
         "errors": "0",
         "skipped": "0"
       },
       {
-        "name": "com.senniaf.match.service.CorpusCompatibilidadTest",
+        "name": "com.chibibond.service.CorpusCompatibilidadTest",
         "tests": "68",
         "failures": "0",
         "errors": "0",
         "skipped": "0"
       },
       {
-        "name": "com.senniaf.match.service.EducacionCompatibilidadTest",
+        "name": "com.chibibond.service.EducacionCompatibilidadTest",
         "tests": "9",
         "failures": "0",
         "errors": "0",
         "skipped": "0"
       },
       {
-        "name": "com.senniaf.match.service.HorarioCitasTest",
+        "name": "com.chibibond.service.HorarioCitasTest",
         "tests": "29",
         "failures": "0",
         "errors": "0",
         "skipped": "0"
       },
       {
-        "name": "com.senniaf.match.service.ImpactoLinguisticoVerificacionTest",
+        "name": "com.chibibond.service.ImpactoLinguisticoVerificacionTest",
         "tests": "12",
         "failures": "0",
         "errors": "0",
         "skipped": "0"
       },
       {
-        "name": "com.senniaf.match.service.PerfilFamiliaServiceTest",
+        "name": "com.chibibond.service.PerfilFamiliaServiceTest",
         "tests": "9",
         "failures": "0",
         "errors": "0",
         "skipped": "0"
       },
       {
-        "name": "com.senniaf.match.service.PerfilNinoServiceTest",
+        "name": "com.chibibond.service.PerfilNinoServiceTest",
         "tests": "6",
         "failures": "0",
         "errors": "0",
         "skipped": "0"
       },
       {
-        "name": "com.senniaf.match.service.ProgramacionFechaTest",
+        "name": "com.chibibond.service.ProgramacionFechaTest",
         "tests": "1",
         "failures": "0",
         "errors": "0",
         "skipped": "0"
       },
       {
-        "name": "com.senniaf.match.service.ProporcionalidadCompatibilidadTest",
+        "name": "com.chibibond.service.ProporcionalidadCompatibilidadTest",
         "tests": "10",
         "failures": "0",
         "errors": "0",
         "skipped": "0"
       },
       {
-        "name": "com.senniaf.match.service.RecomendacionesCompatibilidadTest",
+        "name": "com.chibibond.service.RecomendacionesCompatibilidadTest",
         "tests": "19",
         "failures": "0",
         "errors": "0",
         "skipped": "0"
       },
       {
-        "name": "com.senniaf.match.service.ScoringReevaluacionServiceTest",
+        "name": "com.chibibond.service.ScoringReevaluacionServiceTest",
         "tests": "1",
         "failures": "0",
         "errors": "0",
         "skipped": "0"
       },
       {
-        "name": "com.senniaf.match.service.VinculacionDecisionTest",
+        "name": "com.chibibond.service.VinculacionDecisionTest",
         "tests": "6",
         "failures": "0",
         "errors": "0",
         "skipped": "0"
       },
       {
-        "name": "com.senniaf.match.service.VinculacionServiceTest",
+        "name": "com.chibibond.service.VinculacionServiceTest",
         "tests": "13",
         "failures": "0",
         "errors": "0",
@@ -222,63 +222,63 @@
   "integracion": {
     "clases": [
       {
-        "name": "com.senniaf.match.CierreInstitucionalPostgresIT",
+        "name": "com.chibibond.CierreInstitucionalPostgresIT",
         "tests": "7",
         "failures": "0",
         "errors": "0",
         "skipped": "0"
       },
       {
-        "name": "com.senniaf.match.CitasPostgresIT",
+        "name": "com.chibibond.CitasPostgresIT",
         "tests": "18",
         "failures": "0",
         "errors": "0",
         "skipped": "0"
       },
       {
-        "name": "com.senniaf.match.CombinacionesRechazadasPostgresIT",
+        "name": "com.chibibond.CombinacionesRechazadasPostgresIT",
         "tests": "6",
         "failures": "0",
         "errors": "0",
         "skipped": "0"
       },
       {
-        "name": "com.senniaf.match.HU11PostgresIT",
+        "name": "com.chibibond.HU11PostgresIT",
         "tests": "9",
         "failures": "0",
         "errors": "0",
         "skipped": "0"
       },
       {
-        "name": "com.senniaf.match.HU12PostgresIT",
+        "name": "com.chibibond.HU12PostgresIT",
         "tests": "5",
         "failures": "0",
         "errors": "0",
         "skipped": "0"
       },
       {
-        "name": "com.senniaf.match.HU13PostgresIT",
+        "name": "com.chibibond.HU13PostgresIT",
         "tests": "8",
         "failures": "0",
         "errors": "0",
         "skipped": "0"
       },
       {
-        "name": "com.senniaf.match.HU14PostgresIT",
+        "name": "com.chibibond.HU14PostgresIT",
         "tests": "6",
         "failures": "0",
         "errors": "0",
         "skipped": "0"
       },
       {
-        "name": "com.senniaf.match.HU19PostgresIT",
+        "name": "com.chibibond.HU19PostgresIT",
         "tests": "8",
         "failures": "0",
         "errors": "0",
         "skipped": "0"
       },
       {
-        "name": "com.senniaf.match.Sprint6E2EIT",
+        "name": "com.chibibond.Sprint6E2EIT",
         "tests": "10",
         "failures": "0",
         "errors": "0",

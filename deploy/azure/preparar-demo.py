@@ -2,7 +2,7 @@
 """Carga aditiva y explícita de la demostración autorizada, sin desplegar la aplicación.
 
 Vista previa (solo lectura): python3 deploy/azure/preparar-demo.py
-Aplicar: python3 deploy/azure/preparar-demo.py --aplicar --confirmar SENNIAF_DEMO_AUTORIZADA --familias-nuevas
+Aplicar: python3 deploy/azure/preparar-demo.py --aplicar --confirmar CHIBIBOND_DEMO_AUTORIZADA --familias-nuevas
 Las claves se solicitan con getpass. Para un consumidor privado en memoria, añadir
 --generar-credenciales: devuelve las claves nuevas por stdout SOLO si es una tubería.
 Nunca redirigir esa salida a archivos, registros ni evidencias del repositorio.
@@ -17,11 +17,11 @@ import subprocess
 import sys
 from pathlib import Path
 
-BASE = 'senniaf_demo'
-SSH = ['ssh', '-i', '/home/anyel/.local/state/senniaf-azure-pbi27/ssh_ed25519',
-       '-o', 'UserKnownHostsFile=/home/anyel/.local/state/senniaf-azure-pbi27/known_hosts',
+BASE = 'chibibond_demo'
+SSH = ['ssh', '-i', '/home/anyel/.local/state/chibibond-azure-pbi27/ssh_ed25519',
+       '-o', 'UserKnownHostsFile=/home/anyel/.local/state/chibibond-azure-pbi27/known_hosts',
        '-o', 'StrictHostKeyChecking=yes', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=10',
-       'senniafops@20.94.242.158']
+       'chibibondops@20.94.242.158']
 TABLAS = ['usuarios', 'perfiles_nino', 'perfiles_familia', 'decisiones_comite',
           'solicitudes_estado_caso', 'evaluaciones_psicologicas', 'auditoria_casos', 'pesos_scoring',
           'nino_habilidades', 'nino_gustos', 'nino_personalidad', 'nino_alergias',
@@ -62,7 +62,7 @@ def cuenta(identificador, rol, hash_clave, solo_si_falta_rol=False):
     condicion = f"AND (SELECT count(*) FROM usuarios WHERE rol={sql(rol)} AND verificado)<2" if solo_si_falta_rol else ''
     return f"""WITH nuevo AS (
       INSERT INTO usuarios(identificador,nombre,apellido,correo,password_hash,rol,verificado,intentos_verificacion,fecha_creacion)
-      SELECT {sql(identificador)},'Demostración',{sql(identificador)},{sql(identificador.lower()+'@demo.senniaf.invalid')},
+      SELECT {sql(identificador)},'Demostración',{sql(identificador)},{sql(identificador.lower()+'@demo.chibibond.invalid')},
              {sql(hash_clave)},{sql(rol)},TRUE,0,localtimestamp
       WHERE NOT EXISTS(SELECT 1 FROM usuarios WHERE identificador={sql(identificador)}) {condicion}
       RETURNING identificador)
@@ -199,8 +199,8 @@ def main():
     if not args.aplicar:
         print(json.dumps(estado, ensure_ascii=False))
         return
-    if args.confirmar != 'SENNIAF_DEMO_AUTORIZADA':
-        raise ValueError('Se requiere --confirmar SENNIAF_DEMO_AUTORIZADA; no se modificó la base')
+    if args.confirmar != 'CHIBIBOND_DEMO_AUTORIZADA':
+        raise ValueError('Se requiere --confirmar CHIBIBOND_DEMO_AUTORIZADA; no se modificó la base')
     if args.generar_credenciales and sys.stdout.isatty():
         raise ValueError('La salida de credenciales exige un consumidor privado por tubería')
     import bcrypt
@@ -220,7 +220,7 @@ def main():
             else:
                 requeridas.append((identificador, 'FAMILIA', False))
     sentencias = ["BEGIN; SET LOCAL lock_timeout='5s'; SET LOCAL statement_timeout='30s';",
-                  "DO $destino$ BEGIN IF current_database()<>'senniaf_demo' THEN RAISE EXCEPTION 'Destino no autorizado'; END IF; END $destino$;",
+                  "DO $destino$ BEGIN IF current_database()<>'chibibond_demo' THEN RAISE EXCEPTION 'Destino no autorizado'; END IF; END $destino$;",
                   "SELECT pg_advisory_xact_lock(7362112201); SELECT pg_advisory_xact_lock(7362112202);",
                   'LOCK TABLE '+','.join('public.'+t for t in TABLAS)+' IN SHARE ROW EXCLUSIVE MODE;',
                   'CREATE TEMP TABLE _antes(tabla text,huella text,cantidad bigint) ON COMMIT DROP;',

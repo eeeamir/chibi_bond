@@ -2,21 +2,21 @@
 :root {
   /* Valores propios para que el acceso no pierda colores si falla
      la carga de calendly-theme.css o existe caché de estilos antiguos. */
-  --color-cloud: #f8f9fb;
+  --color-cloud: #faf8fd;
   --color-paper: #ffffff;
-  --color-ink-navy: #0b3558;
-  --color-signal-blue: #006bff;
-  --color-deep-cobalt: #004eba;
-  --color-slate-gray: #476788;
-  --color-mist-gray: #a6bbd1;
-  --color-pebble: #f0f3f8;
-  --color-hairline: #d4e0ed;
-  --azul: #006bff;
-  --azul-oscuro: #0b3558;
-  --suave: #476788;
-  --sombra: 0 4px 5px rgba(71,103,136,.04),
-            0 8px 15px rgba(71,103,136,.03),
-            0 30px 50px rgba(71,103,136,.08);
+  --color-ink-navy: #40324c;
+  --color-signal-blue: #675098;
+  --color-deep-cobalt: #675098;
+  --color-slate-gray: #655974;
+  --color-mist-gray: #a696bc;
+  --color-pebble: #f0eafa;
+  --color-hairline: #ded5eb;
+  --azul: #675098;
+  --azul-oscuro: #40324c;
+  --suave: #655974;
+  --sombra: 0 4px 5px rgba(75,48,113,.04),
+            0 8px 15px rgba(75,48,113,.03),
+            0 30px 50px rgba(75,48,113,.08);
 }
 body {
   position: relative;
@@ -113,21 +113,8 @@ body {
   border: 1px solid var(--color-hairline);
   border-radius: 16px;
   background: white;
-  box-shadow: 0 4px 5px rgba(71,103,136,.04), 0 8px 15px rgba(71,103,136,.03), 0 30px 50px rgba(71,103,136,.08);
+  box-shadow: 0 4px 5px rgba(75,48,113,.04), 0 8px 15px rgba(75,48,113,.03), 0 30px 50px rgba(75,48,113,.08);
 }
-.proceso-vista::before, .proceso-vista::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  pointer-events: none;
-  width: 155px;
-  height: 155px;
-  border-radius: 45% 55% 62% 38%;
-  filter: blur(22px);
-  opacity: .30;
-}
-.proceso-vista::before { top: -26px; right: -23px; background: #0099ff; }
-.proceso-vista::after { bottom: -29px; left: -17px; background: #e55cff; }
 .proceso-top {
   display: flex;
   align-items: center;
@@ -144,14 +131,14 @@ body {
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  background: #e6f0ff;
+  background: #f0eafa;
   color: var(--color-signal-blue);
   font-size: 18px;
 }
 .proceso-badge {
   border-radius: 9999px;
   padding: 4px 9px;
-  background: #e6f0ff;
+  background: #f0eafa;
   color: var(--color-deep-cobalt);
   font-size: 11px;
   font-weight: 700;
@@ -162,7 +149,7 @@ body {
   align-items: center;
   gap: 13px;
   padding: 12px 2px;
-  border-bottom: 1px solid #edf1f7;
+  border-bottom: 1px solid #f0eafa;
 }
 .proceso-paso:last-child { border-bottom: 0; }
 .paso-numero {
@@ -218,7 +205,7 @@ body {
 .vista form input:focus {
   background: var(--color-paper);
   border-color: var(--color-signal-blue);
-  box-shadow: 0 0 0 4px rgba(0,107,255,.1);
+  box-shadow: 0 0 0 4px rgba(75,48,113,.1);
 }
 .vista .boton.bloque {
   display: flex;
@@ -232,7 +219,7 @@ body {
   font-size: 16px;
   font-weight: 700;
 }
-.vista .boton.bloque:hover { background: #0059d9; border-color: #0059d9; }
+.vista .boton.bloque:hover { background: #675098; border-color: #675098; }
 .vista .dos { gap: 12px; }
 .vista .pie { margin-top: 25px; color: var(--color-slate-gray); }
 #codigo { letter-spacing: .4em; }

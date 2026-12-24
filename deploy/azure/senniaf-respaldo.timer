@@ -1,8 +1,0 @@
-[Unit]
-Description=Respaldo diario SENNIAF
-[Timer]
-OnCalendar=*-*-* 06:15:00 UTC
-Persistent=true
-RandomizedDelaySec=300
-[Install]
-WantedBy=timers.target

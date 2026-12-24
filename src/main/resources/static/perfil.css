@@ -38,10 +38,10 @@ form { display: flex; flex-direction: column; gap: 20px; }
     background: var(--blanco);
     text-align: left;
     cursor: pointer;
-    transition: border-color .15s ease, background .15s ease;
+    transition: border-color 100ms ease, background 100ms ease;
 }
 
-.tarjeta-rol:hover { border-color: #8A9AA5; }
+.tarjeta-rol:hover { border-color: #766789; }
 .tarjeta-rol.activa { border-color: var(--azul); background: var(--azul-tenue); }
 .tarjeta-rol strong { color: var(--azul-oscuro); font-size: 15px; }
 .tarjeta-rol span { color: var(--suave); font-size: 13px; }
@@ -69,7 +69,7 @@ section.grupo {
 section.grupo h2 {
     margin: 0;
     padding: 15px 22px;
-    background: #F7F9FA;
+    background: #faf8fd;
     border-bottom: 1px solid var(--borde);
     color: var(--azul-oscuro);
     font-size: 16px;
@@ -196,7 +196,7 @@ section.grupo h2::before {
 .grupo-checks label.opcion-check { white-space: normal; align-items: flex-start; line-height: 1.5; padding: 6px 0; }
 .grupo-checks input[type="checkbox"] { flex-shrink: 0; margin-top: 3px; }
 .campo [hidden], .campo[hidden] { display: none !important; }
-input:disabled,select:disabled { background: #f1f5f9; color: #53677d; opacity: 1; }
+input:disabled,select:disabled { background: #faf8fd; color: #655974; opacity: 1; }
 @media(max-width:700px) { #formularioFamilia .fila { grid-template-columns: minmax(0,1fr); gap: 20px; } }
 
 /* Un valor y su unidad, dentro del mismo campo de edad. */

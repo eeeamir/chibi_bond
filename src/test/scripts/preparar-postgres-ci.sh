@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Prepara exclusivamente una base nueva de pruebas; nunca restaura ni migra la demostración.
 set -euo pipefail
-[[ ${SENNIAF_PRUEBAS_AISLADAS:-} == SI && ${PGHOST:-} == 127.0.0.1 && ${PGDATABASE:-} =~ ^hu19_[a-z_]+$ ]] || {
-    echo 'Usa una base local hu19_ nueva y confirma SENNIAF_PRUEBAS_AISLADAS=SI.' >&2; exit 1;
+[[ ${CHIBIBOND_PRUEBAS_AISLADAS:-} == SI && ${PGHOST:-} == 127.0.0.1 && ${PGDATABASE:-} =~ ^hu19_[a-z_]+$ ]] || {
+    echo 'Usa una base local hu19_ nueva y confirma CHIBIBOND_PRUEBAS_AISLADAS=SI.' >&2; exit 1;
 }
 : "${HU19_TEST_DB_PASSWORD:?Configura una clave exclusiva para las cuentas de pruebas}"
 raiz=$(cd -- "$(dirname -- "$0")/../../.." && pwd)
@@ -13,7 +13,7 @@ raiz=$(cd -- "$(dirname -- "$0")/../../.." && pwd)
 psql -X -v ON_ERROR_STOP=1 -v clave_pruebas="$HU19_TEST_DB_PASSWORD" -v base_pruebas="$PGDATABASE" <<'SQL'
 BEGIN;
 CREATE ROLE hu19_test LOGIN PASSWORD :'clave_pruebas';
-CREATE ROLE senniaf_app LOGIN PASSWORD :'clave_pruebas';
+CREATE ROLE chibibond_app LOGIN PASSWORD :'clave_pruebas';
 ALTER DATABASE :"base_pruebas" OWNER TO hu19_test;
 COMMIT;
 SQL

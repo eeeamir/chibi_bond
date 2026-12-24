@@ -24,7 +24,7 @@ def main():
     assert not subprocess.check_output(['git', 'diff', 'HEAD', '--', 'src/main']).strip(), 'Cambios productivos sin commit'
     commits = dict(v6=subprocess.check_output(['git', 'rev-parse', '78a2ee0']).decode().strip(),
                    v7=subprocess.check_output(['git', 'rev-parse', 'HEAD']).decode().strip())
-    permitted = {'src/main/java/com/senniaf/match/service/'+x+'.java'
+    permitted = {'src/main/java/com/chibibond/service/'+x+'.java'
                  for x in ['ScoringService', 'AnalizadorTextoCompatibilidad']}
     changed = set(subprocess.check_output(['git', 'diff', '--name-only', commits['v6'], commits['v7'], '--', 'src/main/java']).decode().splitlines())
     assert changed <= permitted, 'La comparación requiere compilar otras diferencias productivas'
@@ -35,7 +35,7 @@ def main():
     for v, commit in commits.items():
         d = out/v; d.mkdir()
         for cls in ['ScoringService', 'AnalizadorTextoCompatibilidad']:
-            (d/(cls+'.java')).write_bytes(subprocess.check_output(['git', 'show', commit+':src/main/java/com/senniaf/match/service/'+cls+'.java']))
+            (d/(cls+'.java')).write_bytes(subprocess.check_output(['git', 'show', commit+':src/main/java/com/chibibond/service/'+cls+'.java']))
         subprocess.run([str(java/'javac'), '-cp', cp, '-d', str(d), *map(str,d.glob('*.java')),
                         'tools/rendimiento/MedirRanking.java', 'tools/rendimiento/DiagnosticarRanking.java'], check=True)
     meta = dict(commits=commits, inicio=time.strftime('%Y-%m-%dT%H:%M:%S%z'), sistema=platform.platform(),
@@ -49,11 +49,11 @@ def main():
             for n in (10, 50, 100, 500):
                 for v in (('v6','v7') if fork == 1 else ('v7','v6')):
                     subprocess.run([str(java/'java'), *meta['opcionesJvm'], '-cp', str(out/v)+':'+cp,
-                                    'com.senniaf.match.service.MedirRanking', str(n), v, str(out), str(fork)],
+                                    'com.chibibond.service.MedirRanking', str(n), v, str(out), str(fork)],
                                    stdout=log, stderr=log, check=True)
                     print('FIN', v, n, fork, flush=True)
         subprocess.run([str(java/'java'), *meta['opcionesJvm'], '-cp', str(out/'v7')+':'+cp,
-                        'com.senniaf.match.service.DiagnosticarRanking', str(out)], stdout=log, stderr=log, check=True)
+                        'com.chibibond.service.DiagnosticarRanking', str(out)], stdout=log, stderr=log, check=True)
     if args.chromium:
         subprocess.run(['python3', 'tools/rendimiento/medir_interfaz.py', str(out), '--chromium', args.chromium], check=True)
 

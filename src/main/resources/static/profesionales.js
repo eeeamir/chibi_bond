@@ -1,6 +1,25 @@
 /* Las vistas institucionales reutilizan navegación, iconos y controles de formulario. */
 /* Componentes compartidos por las interfaces institucionales. Los permisos se verifican en el servidor. */
 const Profesionales = {
+  async cargarPsicologos(selector, aviso, reintento) {
+    selector.replaceChildren(new Option('Cargando profesionales…',''));
+    reintento.hidden = true;
+    selector.setAttribute('aria-busy','true');
+    try {
+      const respuesta = await fetch('/api/ninos/psicologos',{headers:Sesion.encabezados(),cache:'no-store'});
+      if (!respuesta.ok) throw new Error();
+      const lista = await respuesta.json();
+      selector.replaceChildren(new Option('Selecciona un psicólogo',''));
+      for (const persona of lista) selector.add(new Option([persona.nombre,persona.id].filter(Boolean).join(' · '),persona.id));
+      aviso.textContent = lista.length ? 'El psicólogo debe registrar su evaluación antes del análisis de compatibilidad.' : 'No hay psicólogos verificados. Solicita al administrador que habilite una cuenta.';
+      reintento.hidden = lista.length > 0;
+    } catch {
+      selector.replaceChildren(new Option('Lista no disponible',''));
+      aviso.textContent = 'No se pudo consultar la lista de psicólogos.';
+      reintento.hidden = false;
+    } finally { selector.removeAttribute('aria-busy'); }
+    reintento.onclick = () => this.cargarPsicologos(selector,aviso,reintento);
+  },
   culturaFamilia: [["apoyoIdiomas", "Apoyo con idiomas y comunicación", "¿Qué idiomas habla tu familia y cómo acompañaría a un niño que utiliza otro idioma?"], ["respetoTradiciones", "Respeto por costumbres y tradiciones", "¿Cómo respetaría las costumbres, celebraciones y tradiciones importantes para el niño?"], ["recursosComunitarios", "Recursos y apoyos comunitarios", "¿Con qué actividades, personas de apoyo o recursos comunitarios cuenta para acompañarlo?"], ["respetoPreferencias", "Respeto por las preferencias del niño", "¿Cómo escucharía y tendría en cuenta sus preferencias culturales y sus vínculos importantes?"], ["compromisoCultural", "Compromiso de acompañamiento cultural", "¿Qué acciones concretas realizaría para preservar su identidad y facilitar su adaptación?"]],
   icono(nombre) {
     const trazos = {
@@ -126,7 +145,15 @@ const Profesionales = {
   },
   etiqueta(valor) {
     if (valor == null || valor === '') return 'Sin información';
-    const etiquetas={NO_APLICA:'No aplica',NO_EVALUADO:'No evaluado',AUN_NO_EVALUADO:'Aún no evaluado',INFORMACION_INSUFICIENTE:'Información insuficiente',INFORMACION_NO_DISPONIBLE:'Información no disponible',NINGUNA_DE_LAS_ANTERIORES:'Ninguna de las anteriores',SI:'Sí',NO:'No',NO_SABE:'No se sabe',NINGUNA_CONOCIDA:'Ninguna conocida',NINGUNA_IDENTIFICADA:'Ninguna identificada',NINGUNO_IDENTIFICADO:'Ninguno identificado',TEA:'TEA (autismo)',TDAH:'TDAH',DESACTIVACION:'Desactivación',REACTIVACION:'Reactivación',PENDIENTE:'Pendiente',APROBADA:'Aprobada',RECHAZADA:'Rechazada',ACEPTADA:'Propuesta aceptada',DESCARTADA:'Propuesta descartada',REEVALUACION:'Reevaluación solicitada'};
+    const etiquetas={
+      INTERRUPCION_REGISTRADA:'Interrupción registrada',INTERRUPCION_REVISADA:'Interrupción revisada',
+      INCIDENCIA_ASIGNACION_REGISTRADA:'Incidencia de asignación registrada',
+      INCIDENCIA_ASIGNACION_REVISADA:'Incidencia de asignación revisada',
+      CITA_SOLICITAR:'Cita solicitada',CITA_ACEPTAR:'Cita confirmada',CITA_RECHAZAR:'Cita rechazada',
+      CITA_PROPONER:'Cambio de horario propuesto',CITA_ACEPTAR_PROPUESTA:'Nuevo horario aceptado',
+      CITA_OTRO_HORARIO:'Nuevo horario solicitado',CITA_CANCELAR:'Cita cancelada',
+      CITA_REALIZADA:'Cita realizada',CITA_INASISTENCIA:'Inasistencia registrada',
+      VINCULACION_CREADA:'Vinculación creada',RESPUESTA_FAMILIAR:'Respuesta familiar',AUTORIZACION_PREADOPTIVA_REGISTRADA:'Autorización preadoptiva registrada',CIERRE_INSTITUCIONAL:'Cierre institucional',NO_APLICA:'No aplica',NO_EVALUADO:'No evaluado',AUN_NO_EVALUADO:'Aún no evaluado',INFORMACION_INSUFICIENTE:'Información insuficiente',INFORMACION_NO_DISPONIBLE:'Información no disponible',NINGUNA_DE_LAS_ANTERIORES:'Ninguna de las anteriores',SI:'Sí',NO:'No',NO_SABE:'No se sabe',NINGUNA_CONOCIDA:'Ninguna conocida',NINGUNA_IDENTIFICADA:'Ninguna identificada',NINGUNO_IDENTIFICADO:'Ninguno identificado',TEA:'TEA (autismo)',TDAH:'TDAH',DESACTIVACION:'Desactivación',REACTIVACION:'Reactivación',PENDIENTE:'Pendiente',APROBADA:'Aprobada',RECHAZADA:'Rechazada',ACEPTADA:'Propuesta aceptada',DESCARTADA:'Propuesta descartada',REEVALUACION:'Reevaluación solicitada'};
     return etiquetas[valor] || String(valor).toLocaleLowerCase('es').replaceAll('_',' ').replace(/^./,c=>c.toLocaleUpperCase('es'));
   },
   edad(p) {
@@ -135,7 +162,7 @@ const Profesionales = {
     const unidad=p.unidadEdad==='MESES'?(Number(p.edad)===1?'mes':'meses'):(Number(p.edad)===1?'año':'años');
     return `${p.edad} ${unidad}`;
   },
-  estado(p) { return p.cierrePorAdopcion?'Retiro definitivo por adopción':p.bajaLogica?'Fuera del Match':p.reservaMatch?'Reservado':p.perfilCompleto?'Disponible para análisis':'Pendiente de información'; },
+  estado(p) { return p.cierrePorAdopcion?'Retiro definitivo por adopción':p.bajaLogica?'Fuera del Match':p.reservaMatch?'Reservado':!p.psicologoAsignado?'Falta asignar psicólogo':!p.evaluacionRegistrada?'Evaluación psicológica pendiente':p.perfilCompleto?'Disponible para análisis':'Pendiente de información'; },
   encabezado(titulo,texto,icono='carpeta') {
     return `<section class="hero"><h1>${limpiarHtml(titulo)}</h1><p>${limpiarHtml(texto)}</p><span class="pro-hero-icono" aria-hidden="true">${this.icono(icono)}</span></section>`;
   },
@@ -154,7 +181,7 @@ const Profesionales = {
     const nav=document.createElement('aside');nav.className='pro-sidebar';nav.id='navegacionProfesional';
     nav.innerHTML=`<nav aria-label="Navegación principal">${opciones.map(([clave,href,icono,texto])=>`<a href="${href}" ${seleccionado===clave?'aria-current="page"':''}>${this.icono(icono)}<span>${texto}</span></a>`).join('')}</nav><div class="pro-sidebar-pie"><button type="button" id="proSalir">${this.icono('salir')}Cerrar sesión</button></div>`;
     document.body.prepend(nav);
-    const marca=document.querySelector('.topbar-marca');marca.href=['COMITE','FAMILIA'].includes(s.rol)?'match.html':'funcionario.html';marca.querySelector('img').alt='SENNIAF Match';
+    const marca=document.querySelector('.topbar-marca');marca.href=['COMITE','FAMILIA'].includes(s.rol)?'match.html':'funcionario.html';marca.querySelector('img').alt='ChibiBond';
     const rol=s.rol==='FAMILIA'?'Familia adoptante':s.rol==='COMITE'?'Comité de asignación familiar':ROLES[s.rol];
     document.getElementById('usuario').innerHTML=`<span class="chip">${this.icono('persona')}<span class="pro-rol-texto">${limpiarHtml(rol)}<small class="pro-id-sesion">ID: ${limpiarHtml(s.id)}</small></span></span>`;
     const abrir=document.createElement('button');abrir.type='button';abrir.className='pro-menu';abrir.setAttribute('aria-label','Abrir navegación');abrir.setAttribute('aria-controls',nav.id);abrir.setAttribute('aria-expanded','false');abrir.innerHTML=this.icono('menu');
@@ -319,6 +346,7 @@ const Profesionales = {
       confirmar.addEventListener('close',()=>{confirmar.remove();if(!guardando)boton.disabled=false;},{once:true});
       confirmar.querySelector('[data-volver]').onclick=()=>confirmar.close();
       confirmar.querySelector('[data-confirmar]').onclick=async()=>{
+        if(guardando)return;
         guardando=true;confirmar.close();boton.disabled=true;d.querySelector('[data-cancelar]').disabled=true;
         let resultado;
         try{resultado=await alConfirmar(justificacion,{apartados,categoria:motivo[0]});}

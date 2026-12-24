@@ -75,3 +75,8 @@ Thumbs.db
 /docs/rendimiento-sprint9/muestras.jsonl.gz
 /docs/rendimiento-sprint9/interfaz.json
 /docs/rendimiento-sprint9/SHA256SUMS
+
+# Chillax se obtiene directamente de Fontshare para cada instalación privada.
+/src/main/resources/static/fonts/Chillax-Variable.woff2
+
+/src/main/resources/static/img/corazon.svg

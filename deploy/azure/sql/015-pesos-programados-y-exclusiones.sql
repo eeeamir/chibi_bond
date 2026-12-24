@@ -38,11 +38,11 @@ ALTER TABLE vinculaciones ADD CONSTRAINT vinculaciones_estado_check CHECK(estado
 ALTER TABLE vinculaciones ADD CONSTRAINT vinculaciones_respuesta_check CHECK(estado='CERRADA' OR (estado='PENDIENTE_RESPUESTA' AND fecha_respuesta IS NULL AND respondido_por IS NULL) OR (estado IN ('RESPUESTA_ACEPTADA','RESPUESTA_RECHAZADA_PENDIENTE_CIERRE','RECHAZADA_POR_FAMILIA') AND fecha_respuesta IS NOT NULL AND respondido_por IS NOT NULL));
 -- No se altera el estado ni la respuesta histórica. Solo se levanta la reserva de propuestas sin actuaciones de convivencia/cierre.
 UPDATE vinculaciones v SET reserva_vigente=false WHERE estado='RESPUESTA_RECHAZADA_PENDIENTE_CIERRE' AND fecha_cierre IS NULL AND NOT EXISTS(SELECT 1 FROM interrupciones_convivencia i WHERE i.vinculacion_id=v.id);
-DO $$ BEGIN IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='senniaf_app') THEN
- GRANT SELECT,INSERT ON combinaciones_excluidas TO senniaf_app;
- GRANT SELECT,INSERT ON programaciones_pesos TO senniaf_app;
- GRANT UPDATE(estado,activada_el) ON programaciones_pesos TO senniaf_app;
- GRANT USAGE,SELECT ON SEQUENCE programaciones_pesos_id_seq,combinaciones_excluidas_id_seq TO senniaf_app;
+DO $$ BEGIN IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='chibibond_app') THEN
+ GRANT SELECT,INSERT ON combinaciones_excluidas TO chibibond_app;
+ GRANT SELECT,INSERT ON programaciones_pesos TO chibibond_app;
+ GRANT UPDATE(estado,activada_el) ON programaciones_pesos TO chibibond_app;
+ GRANT USAGE,SELECT ON SEQUENCE programaciones_pesos_id_seq,combinaciones_excluidas_id_seq TO chibibond_app;
 END IF;END $$;
 COMMIT;
 \else

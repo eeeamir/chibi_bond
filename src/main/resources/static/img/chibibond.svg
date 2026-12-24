@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="46 103 2070 510" role="img"><title>ChibiBond</title>
+<g>
+<circle cx="223" cy="222" r="64" fill="#8065aa"/>
+<circle cx="341" cy="301" r="49" fill="#ef776a"/>
+<path fill="#8065aa" d="M248 591C166 509 70 472 70 378C70 288 148 246 222 296L283 347C302 367 266 389 212 362C174 343 164 389 200 415Q237 447 299 441C376 431 248 506 248 591Z"/>
+<path fill="#ef776a" d="M248 591C253 526 374 417 316 425Q236 440 202 384C201 372 236 401 279 382C315 366 332 329 382 345C457 368 439 453 371 496Z"/>
+</g><g fill="none" stroke-width="69" stroke-linecap="round" stroke-linejoin="round" stroke="#8065aa">
+<path d="M666 303A112 112 0 1 0 670 468M755 276V496M755 421C755 332 854 336 854 418V496M934 355V496M1015 276V431M1229 355V496"/>
+<ellipse cx="1086" cy="426" rx="70" ry="71"/>
+</g>
+<circle cx="934" cy="290" r="33" fill="#ef776a"/>
+<rect x="1166" y="178" width="66" height="114" rx="33" transform="rotate(15 1199 235)" fill="#ef776a"/>
+<rect x="1243" y="125" width="65" height="120" rx="33" transform="rotate(25 1275 185)" fill="#6176b2"/>
+<g fill="none" stroke="#40324c" stroke-width="69" stroke-linecap="round" stroke-linejoin="round">
+<path d="M1320 392H1385C1477 392 1472 286 1389 286H1320V495H1390C1481 495 1481 392 1385 392"/>
+<circle cx="1598" cy="426" r="71"/>
+<path d="M1743 355V496M1743 422C1743 332 1850 332 1850 416V496M2056 276V496"/>
+<ellipse cx="1985" cy="426" rx="71" ry="71"/>
+</g>
+</svg>

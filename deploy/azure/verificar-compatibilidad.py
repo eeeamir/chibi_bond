@@ -9,16 +9,16 @@ def compatible(archivo, esquema_vinculaciones, esquema_interrupciones="f", esque
         return False, "No se pudo confirmar el esquema. Se conserva el servicio sin sustituir el JAR."
     try:
         with zipfile.ZipFile(archivo) as jar:
-            tiene_reingreso = any(n.endswith("META-INF/senniaf-reingreso-revisado.properties") for n in jar.namelist())
-            tiene_citas = "BOOT-INF/classes/com/senniaf/match/model/CitaVinculacion.class" in jar.namelist()
-            tiene_autorizacion = "BOOT-INF/classes/com/senniaf/match/dto/AutorizacionPreadoptivaRequest.class" in jar.namelist()
-            tiene_apoyos = "BOOT-INF/classes/com/senniaf/match/model/enums/MotivoInterrupcion.class" in jar.namelist()
-            tiene_cultura = "BOOT-INF/classes/com/senniaf/match/dto/ContinuidadCulturalRequest.class" in jar.namelist()
-            tiene_cierre_servidor = any(ruta in jar.namelist() for ruta in ("META-INF/senniaf-cierre-servidor.properties", "BOOT-INF/classes/META-INF/senniaf-cierre-servidor.properties"))
-            tiene_refuerzos = "BOOT-INF/classes/com/senniaf/match/service/PesosProgramadosService.class" in jar.namelist()
-            tiene_hu19 = "BOOT-INF/classes/com/senniaf/match/model/Vinculacion.class" in jar.namelist()
-            tiene_cierre = "BOOT-INF/classes/com/senniaf/match/dto/CierreInstitucionalRequest.class" in jar.namelist()
-            tiene_hu11 = "BOOT-INF/classes/com/senniaf/match/model/InterrupcionConvivencia.class" in jar.namelist()
+            tiene_reingreso = any(n.endswith("META-INF/chibibond-reingreso-revisado.properties") for n in jar.namelist())
+            tiene_citas = "BOOT-INF/classes/com/chibibond/model/CitaVinculacion.class" in jar.namelist()
+            tiene_autorizacion = "BOOT-INF/classes/com/chibibond/dto/AutorizacionPreadoptivaRequest.class" in jar.namelist()
+            tiene_apoyos = "BOOT-INF/classes/com/chibibond/model/enums/MotivoInterrupcion.class" in jar.namelist()
+            tiene_cultura = "BOOT-INF/classes/com/chibibond/dto/ContinuidadCulturalRequest.class" in jar.namelist()
+            tiene_cierre_servidor = any(ruta in jar.namelist() for ruta in ("META-INF/chibibond-cierre-servidor.properties", "BOOT-INF/classes/META-INF/chibibond-cierre-servidor.properties"))
+            tiene_refuerzos = "BOOT-INF/classes/com/chibibond/service/PesosProgramadosService.class" in jar.namelist()
+            tiene_hu19 = "BOOT-INF/classes/com/chibibond/model/Vinculacion.class" in jar.namelist()
+            tiene_cierre = "BOOT-INF/classes/com/chibibond/dto/CierreInstitucionalRequest.class" in jar.namelist()
+            tiene_hu11 = "BOOT-INF/classes/com/chibibond/model/InterrupcionConvivencia.class" in jar.namelist()
     except (OSError, zipfile.BadZipFile):
         return False, "El archivo no es un JAR legible. No se sustituirá la versión actual."
     if tiene_hu19 and esquema_vinculaciones == "f":

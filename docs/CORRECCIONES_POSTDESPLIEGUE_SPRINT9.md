@@ -12,7 +12,7 @@ Trabajo exclusivamente local sobre `mejora/sprint9`, desde `789da77` (aplicació
 
 **Corrección:** se trasladó la sección a `/conocer-sistema.html`, con los mismos cuatro artículos, textos, iconos y estilos. La portada permanece idéntica salvo el destino del botón. Las cuatro vistas comparten el encabezado Inicio / Conocer el sistema / Iniciar sesión / Registrarse, con estado activo, foco visible y disposición de dos columnas en móviles. El encabezado de login/registro permanece mientras cambian sus vistas; ambos siguen utilizando los formularios y lógica originales. No aparece en paneles privados. Se aumentó el contraste de los placeholders del acceso.
 
-**Archivos:** `inicio.html`, nuevo `conocer-sistema.html`, `index.html`, `inicio.css`, nuevos `publico.css` y `publico.js`; se trasladó a este último la entrada pública al registro que antes estaba al final de `senniaf.js`.
+**Archivos:** `inicio.html`, nuevo `conocer-sistema.html`, `index.html`, `inicio.css`, nuevos `publico.css` y `publico.js`; se trasladó a este último la entrada pública al registro que antes estaba al final de `sesion.js`.
 
 **Pruebas y resultado:** navegación entre cuatro vistas y regreso a Inicio en 1440×1000, 1280×800, 768×1024, 390×844 y 320×844; alternancia interna y mediante encabezado; login desde formulario real; registro completo cubierto por Sprint6 E2E aislado. Sin duplicar formularios ni errores JavaScript observados. Comparación de código confirma portada, cuatro tarjetas, formularios e instrucciones originales de autenticación conservados.
 
@@ -86,7 +86,7 @@ Trabajo exclusivamente local sobre `mejora/sprint9`, desde `789da77` (aplicació
 
 **Archivos:** `citas.js`, `citas.css`.
 
-**Pruebas y resultado:** recorrido completo en Chromium contra PostgreSQL como `senniaf_app`: solicitud, revisión de aceptación sin guardar, propuesta, contrapropuesta, aceptación de una hora, aceptación familiar de otra propuesta, rechazo y cancelación. Mensajes editables conservados, restablecimiento explícito, contenido HTML tratado como texto, historial de cuatro eventos y móvil de 390/320 px. Teclado, Escape, retorno de foco y botones alcanzables mediante desplazamiento interno. Las 18 pruebas PostgreSQL previas de citas y las unitarias de horario/servicio siguen pasando. Horario, duraciones, disponibilidad, permisos y transacciones no se modificaron.
+**Pruebas y resultado:** recorrido completo en Chromium contra PostgreSQL como `chibibond_app`: solicitud, revisión de aceptación sin guardar, propuesta, contrapropuesta, aceptación de una hora, aceptación familiar de otra propuesta, rechazo y cancelación. Mensajes editables conservados, restablecimiento explícito, contenido HTML tratado como texto, historial de cuatro eventos y móvil de 390/320 px. Teclado, Escape, retorno de foco y botones alcanzables mediante desplazamiento interno. Las 18 pruebas PostgreSQL previas de citas y las unitarias de horario/servicio siguen pasando. Horario, duraciones, disponibilidad, permisos y transacciones no se modificaron.
 
 ## 9. Cierre institucional: revisión independiente y reingreso — Verificado; comunicación corregida
 
@@ -108,7 +108,7 @@ Trabajo exclusivamente local sobre `mejora/sprint9`, desde `789da77` (aplicació
 
 **Corrección de Reevaluar:** botón discreto dentro del desglose existente. Realiza un GET nuevo sin caché, sustituye el caso en memoria y vuelve a presentar el resultado, con estado de carga y prevención de acciones simultáneas. Conserva «Solicitar reevaluación» como acción diferente. Consume los perfiles actuales, sujetos a las mismas reglas de completitud y reevaluación pendiente. No añade un nuevo proceso de autorización. Los cálculos anteriores guardados en decisiones permanecen inmutables; una consulta no los reemplaza ni finge crear una decisión nueva.
 
-**Archivos:** `InterrupcionConvivenciaRepository.java`, exclusión de pares en `ScoringService.java`, `comite.js`, `021-reingreso-revisado.sql`, marca `META-INF/senniaf-reingreso-revisado.properties`, preparación PostgreSQL de CI y verificador/actualizador. Fórmulas, pesos, analizador y `EVIDENCIA_TEXTO_7` permanecen intactos.
+**Archivos:** `InterrupcionConvivenciaRepository.java`, exclusión de pares en `ScoringService.java`, `comite.js`, `021-reingreso-revisado.sql`, marca `META-INF/chibibond-reingreso-revisado.properties`, preparación PostgreSQL de CI y verificador/actualizador. Fórmulas, pesos, analizador y `EVIDENCIA_TEXTO_7` permanecen intactos.
 
 **Pruebas y resultado:** seis pruebas nuevas PostgreSQL cubren ambas revisiones, impedimento con una pendiente, salvaguarda SQL, exclusión expresa vigente, conservación de decisiones y recálculo después de PUT familiar. En una prueba se modifica capacidad médica y el ranking aumenta usando datos nuevos; en navegador se modifica el rango de edad y el resultado disminuye tras pulsar Reevaluar. Ningún puntaje se modifica manualmente. Tres pruebas nuevas del auxiliar impiden publicar/recuperar JAR incompatible con 021.
 
@@ -128,9 +128,9 @@ Se actualizaron explícitamente dos expectativas de HU11/cierre que codificaban 
 | JavaScript, estados históricos | 9 | 9 | 0 | 0 | 0 |
 | **Total** | **1159** | **1159** | **0** | **0** | **0** |
 
-Java 17: `mvn -B verify -Pe2e`, con variables `HU19_TEST_DB_*` apuntando exclusivamente a la base aislada y contraseña sintética explícita para los escenarios demo. Integración como `senniaf_app`, sin ampliar privilegios. Python: `python3 -m unittest discover -s src/test/scripts -p test_compatibilidad_despliegue.py -q`. JavaScript: `node --test src/test/scripts/test_vistas_sprint9.cjs`. Sintaxis de seis archivos JavaScript, scripts Bash y `git diff --check` correctos. Los reintentos no se suman al total.
+Java 17: `mvn -B verify -Pe2e`, con variables `HU19_TEST_DB_*` apuntando exclusivamente a la base aislada y contraseña sintética explícita para los escenarios demo. Integración como `chibibond_app`, sin ampliar privilegios. Python: `python3 -m unittest discover -s src/test/scripts -p test_compatibilidad_despliegue.py -q`. JavaScript: `node --test src/test/scripts/test_vistas_sprint9.cjs`. Sintaxis de seis archivos JavaScript, scripts Bash y `git diff --check` correctos. Los reintentos no se suman al total.
 
-PostgreSQL 16.4 local: una base para la suite y otra pequeña para navegador. Para reproducir un antecedente anterior a 019 sin inventarle autorización se insertó una fixture sintética con excepción del disparador limitada a esa transacción local. La aplicación de navegador continuó usando el rol restringido `senniaf_app`; nunca se relajó un disparador en producción.
+PostgreSQL 16.4 local: una base para la suite y otra pequeña para navegador. Para reproducir un antecedente anterior a 019 sin inventarle autorización se insertó una fixture sintética con excepción del disparador limitada a esa transacción local. La aplicación de navegador continuó usando el rol restringido `chibibond_app`; nunca se relajó un disparador en producción.
 
 Navegador real en cinco resoluciones, teclado y muestra de contraste computado. Se corrigieron tres textos secundarios con contraste inferior a 4,5:1. La muestra final revisa encabezado, estados, explicación familiar, cierre, aviso y tarjetas de citas; mínimos y colores constaban en la evidencia histórica de accesibilidad. No constituye una certificación completa con lector de pantalla.
 
@@ -140,6 +140,6 @@ La comprobación histórica de integridad confirmó conservación byte a byte de
 
 Creados: `conocer-sistema.html`, `publico.css`, `publico.js`, migración 021 y marca de compatibilidad; `CorreccionesSprint9PostgresIT.java`, `test_vistas_sprint9.cjs`; revisión previa del esquema, este informe y evidencias.
 
-Modificados: `inicio.html`, `inicio.css`, `index.html`, `senniaf.js`, `familia.js`, `vinculaciones.js`, `comite.js`, `citas.js`, `citas.css`, `profesionales.css`, `sprint8-acabados.css`; `VinculacionService.java`, `CitaService.java`, filtro de `ScoringService.java`, `InterrupcionConvivenciaRepository.java`; actualizador, auxiliar y README de Azure (solo archivos locales), preparación PostgreSQL y workflow; dos pruebas PostgreSQL de regla revisada y pruebas de compatibilidad.
+Modificados: `inicio.html`, `inicio.css`, `index.html`, `sesion.js`, `familia.js`, `vinculaciones.js`, `comite.js`, `citas.js`, `citas.css`, `profesionales.css`, `sprint8-acabados.css`; `VinculacionService.java`, `CitaService.java`, filtro de `ScoringService.java`, `InterrupcionConvivenciaRepository.java`; actualizador, auxiliar y README de Azure (solo archivos locales), preparación PostgreSQL y workflow; dos pruebas PostgreSQL de regla revisada y pruebas de compatibilidad.
 
-Backend y reglas revisadas: commit local `7d7fc1f`. El commit de interfaz y evidencias se detalla en la entrega final. No hubo push, merge ni despliegue. `main` y las demás ramas se mantienen intactas. El único archivo ajeno pendiente se conserva como `?? docs/image.png`.
+Backend y reglas revisadas: commit local `7d7fc1f`. El commit de interfaz y evidencias se detalla en el informe de cambios. No hubo push, merge ni despliegue. `main` y las demás ramas se mantienen intactas. El único archivo ajeno pendiente se conserva como `?? docs/image.png`.

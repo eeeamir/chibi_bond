@@ -69,7 +69,7 @@ const Citas = {
       </select></label><div class="pro-acciones">${this.familia ? '<button type="button" class="boton" id="solicitarCita" aria-describedby="contextoCitas" disabled>Solicitar cita</button>' : ''}
       <button type="button" class="boton secundario" id="actualizarCitas">Actualizar</button></div></div>
       <aside id="contextoCitas" class="citas-contexto" role="status"></aside>
-      <section aria-labelledby="tituloSolicitudes"><h2 class="pro-subtitulo" id="tituloSolicitudes">${this.familia ? 'Mis solicitudes' : 'Solicitudes de las familias'}</h2><div id="listaCitas" class="citas-lista"></div></section>`;
+      <section aria-labelledby="tituloSolicitudes"><h2 class="pro-subtitulo" id="tituloSolicitudes">${this.familia ? 'Mis solicitudes' : 'Solicitudes de las familias'}</h2><div id="listaCitas" class="citas-lista"><div class="cb-carga" role="status"><span>Cargando citas…</span><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></div></div></section>`;
     this.filtro = document.getElementById('filtroCitas');
     this.filtro.value = 'TODAS';
     this.filtro.addEventListener('change', () => this.pintar());
@@ -94,7 +94,7 @@ const Citas = {
       if (solicitar) solicitar.disabled = !this.opciones.configurada || !this.disponibles.length;
       this.pintar();
     } catch (e) { this.aviso(e.message, true); }
-    finally { this.cargando = false; boton.disabled = false; }
+    finally { document.querySelector('#listaCitas .cb-carga')?.remove(); this.cargando = false; boton.disabled = false; }
   },
   aviso(texto, error = false) { Profesionales.mensaje(document.getElementById('estadoCitas'), texto, error ? 'error' : 'exito'); },
   fecha(valor) { return new Intl.DateTimeFormat('es-PA', { timeZone: 'America/Panama', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(valor)); },

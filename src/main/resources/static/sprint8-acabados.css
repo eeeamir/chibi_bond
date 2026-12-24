@@ -1,30 +1,30 @@
 /* Estos estilos completan la presentación de los portales sobre la identidad visual compartida. */
 /* Alcance explícito: Inicio e información social/psicológica infantil no reciben esta clase. */
-body.s8-acabado{background:#f4f7fc;color:#173b5c}
-.s8-acabado :is(.tarjeta,.grupo,.pro-dialogo){border-color:#d9e4f1;box-shadow:0 5px 20px #173b5c06}
-.s8-acabado :is(h1,h2,h3){color:#0b3558}
-.s8-acabado .boton:not(.secundario){background:#1265f2;border-color:#1265f2;color:#fff}
-.s8-acabado .boton.secundario{background:#fff;border-color:#c4d6eb;color:#174b7d}
+body.s8-acabado{background:#faf8fd;color:#40324c}
+.s8-acabado :is(.tarjeta,.grupo,.pro-dialogo){border-color:#ded5eb;box-shadow:0 5px 20px #40324c06}
+.s8-acabado :is(h1,h2,h3){color:#40324c}
+.s8-acabado .boton:not(.secundario){background:#675098;border-color:#675098;color:#fff}
+.s8-acabado .boton.secundario{background:#fff;border-color:#ded5eb;color:#40324c}
 .s8-acabado .boton:hover{filter:brightness(.97)}
-.s8-acabado .hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(110deg,#fff 10%,#edf3ff 65%,#f0e9ff);border:1px solid #dce5f1}
+.s8-acabado .hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(110deg,#fff 10%,#faf8fd 65%,#f0e9ff);border:1px solid #ded5eb}
 .s8-acabado .hero::before{content:'';position:absolute;pointer-events:none;z-index:-1;width:160px;height:160px;border-radius:50%;right:-55px;top:-85px;background:#c9eee4;opacity:.6}
 .s8-acabado .hero::after{pointer-events:none}
-.s8-acabado .pro-simbolo{background:#ddeBff;color:#1265f2;flex-shrink:0}
-.s8-acabado .pro-expediente-tarjeta>header{background:#edf4ff;border-radius:12px;padding:16px}
+.s8-acabado .pro-simbolo{background:#f0eafa;color:#675098;flex-shrink:0}
+.s8-acabado .pro-expediente-tarjeta>header{background:#faf8fd;border-radius:12px;padding:16px}
 .s8-acabado .pro-expediente-tarjeta.verde>header{background:#e7f8f1}
 .s8-acabado .pro-expediente-tarjeta.verde>header>.pro-icono{color:#00846c}
 .s8-acabado .pro-compatibilidad-familia{background:linear-gradient(135deg,#fff 80%,#f3f9f7);border-radius:16px}
-.s8-acabado .pro-analisis-resumen{background:linear-gradient(115deg,#fff,#edf4ff)}
+.s8-acabado .pro-analisis-resumen{background:linear-gradient(115deg,#fff,#faf8fd)}
 .s8-acabado :is(.pro-aviso-programacion,.pro-aviso-reevaluaciones){background:#fff8e6;border-color:#ead3a0}
 .s8-acabado .pro-aviso-interrupcion{display:flex;align-items:flex-start;gap:14px;grid-column:1/-1;width:100%;padding:18px 20px;margin:0 0 20px;background:#fff9ee;border:1px solid #efd39f;border-radius:16px;box-sizing:border-box}
 .s8-acabado .pro-aviso-interrupcion .pro-simbolo{width:40px;height:40px;background:#fff0d1;color:#a36a11}
 .s8-acabado .pro-aviso-interrupcion h3{font-size:16px;margin:0 0 8px;font-weight:650}
-.s8-acabado .pro-aviso-interrupcion p{margin:0 0 6px;line-height:1.6;color:#526c89}
+.s8-acabado .pro-aviso-interrupcion p{margin:0 0 6px;line-height:1.6;color:#655974}
 .s8-acabado .pro-aviso-interrupcion small{color:#92601e;line-height:1.5}
 .s8-acabado #datosDetalle>:is(.pro-aviso-reevaluaciones,.pro-aviso-interrupcion){grid-column:1/-1;margin:0 0 20px}
-.s8-acabado .pro-dialogo{border-radius:22px;padding:28px;color:#173b5c}
+.s8-acabado .pro-dialogo{border-radius:22px;padding:28px;color:#40324c}
 .s8-acabado .pro-modal-cabecera{gap:14px;align-items:center}
-.s8-acabado .pro-dialogo :is(input:not([type=checkbox]):not([type=radio]),textarea,select){border:1px solid #cfdded;border-radius:11px;background:#fbfdff}
+.s8-acabado .pro-dialogo :is(input:not([type=checkbox]):not([type=radio]),textarea,select){border:1px solid #ded5eb;border-radius:11px;background:#fefcff}
 .s8-acabado .pro-dialogo textarea{resize:vertical;min-height:100px}
 .s8-acabado .pro-dialogo .pro-acciones{gap:10px;margin-top:16px}
 .s8-acabado .pro-dialogo-reevaluacion{width:min(880px,calc(100vw - 32px))}
@@ -33,22 +33,22 @@ body.s8-acabado{background:#f4f7fc;color:#173b5c}
 .s8-acabado .pro-dialogo-reevaluacion .pro-apartados-reevaluacion{padding:0;border:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .s8-acabado .pro-instruccion-apartados{grid-column:1/-1;line-height:1.5;margin:4px 0 6px!important}
 .s8-acabado .pro-dialogo-reevaluacion .pro-apartados-reevaluacion legend{font-weight:650;margin-bottom:6px}
-.s8-acabado .pro-dialogo-reevaluacion .pro-apartados-reevaluacion label{display:flex;align-items:center;gap:10px;min-height:76px;padding:12px;background:#f5f8fd;border:1px solid #d9e4f1;border-radius:13px;font-size:13px;line-height:1.45;cursor:pointer}
-.s8-acabado .pro-dialogo-reevaluacion .pro-apartados-reevaluacion label:has(:checked){background:#edf4ff;border-color:#1265f2;box-shadow:inset 0 0 0 1px #1265f2}
+.s8-acabado .pro-dialogo-reevaluacion .pro-apartados-reevaluacion label{display:flex;align-items:center;gap:10px;min-height:76px;padding:12px;background:#faf8fd;border:1px solid #ded5eb;border-radius:13px;font-size:13px;line-height:1.45;cursor:pointer}
+.s8-acabado .pro-dialogo-reevaluacion .pro-apartados-reevaluacion label:has(:checked){background:#faf8fd;border-color:#675098;box-shadow:inset 0 0 0 1px #675098}
 .s8-acabado .pro-dialogo-reevaluacion .pro-apartados-reevaluacion .pro-icono{width:32px;height:32px;box-sizing:content-box;padding:7px;border-radius:10px;background:#e7f8f1;color:#008268;flex-shrink:0}
 .s8-acabado .pro-dialogo-reevaluacion .pro-apartados-reevaluacion label:nth-of-type(2n) .pro-icono{background:#f0e9ff;color:#7145ad}
 .s8-acabado .pro-dialogo-reevaluacion .pro-motivos{gap:8px;padding:0;border:0}
-.s8-acabado .pro-dialogo-reevaluacion .pro-motivo{padding:9px 12px;background:#fbfcff;border:1px solid #dfe6f1;border-radius:10px}
+.s8-acabado .pro-dialogo-reevaluacion .pro-motivo{padding:9px 12px;background:#fefcff;border:1px solid #ded5eb;border-radius:10px}
 .s8-acabado .pro-dialogo-reevaluacion form>label{display:grid;gap:8px}
-.s8-acabado .pro-dialogo-reevaluacion .pro-motivo:has(:checked){background:#edf4ff;border-color:#a6c6ff}
+.s8-acabado .pro-dialogo-reevaluacion .pro-motivo:has(:checked){background:#faf8fd;border-color:#a696bc}
 .s8-acabado .pro-dialogo-decision .pro-modal-cabecera>.pro-simbolo{background:#f0e9ff;color:#7145ad}
 .s8-acabado .pro-circulo{background:#e7f8f1;border-color:#c1e6d5;color:#125b4f}
 .s8-acabado .chip{border-color:transparent}
-.s8-acabado .chip.vinculacion-pendiente{background:#ddeBff;color:#185195}
+.s8-acabado .chip.vinculacion-pendiente{background:#f0eafa;color:#675098}
 .s8-acabado .familia-confirmacion .menta{background:#dff5e8;color:#087044}
 .s8-acabado .familia-seguimiento>header>.vinculacion-emblema{background:#f0e9ff;color:#7145ad}
-.s8-acabado .familia-siguiente{background:#edf4ff}
-.s8-acabado .vinculacion-general{background:linear-gradient(115deg,#fff 65%,#f1f7ff)}
+.s8-acabado .familia-siguiente{background:#faf8fd}
+.s8-acabado .vinculacion-general{background:linear-gradient(115deg,#fff 65%,#faf8fd)}
 .s8-acabado .vinculacion-acceso.menta{background:linear-gradient(120deg,#fff,#e7f8f1)}
 .s8-acabado .vinculacion-reporte.menta>summary{background:#fff}
 .s8-acabado .vinculacion-reporte.lavanda>summary{background:#fff}
@@ -68,8 +68,8 @@ body.s8-acabado{background:#f4f7fc;color:#173b5c}
 .s8-acabado #seccionApoyosCulturales>p.ayuda{padding:0 24px;margin:0 0 20px;line-height:1.6}
 .s8-acabado #seccionApoyosCulturales .apoyo-cultural-campo{display:grid;grid-template-columns:minmax(180px,1fr) minmax(0,2fr);gap:8px 22px;margin:20px 24px;padding:0}
 .s8-acabado #seccionApoyosCulturales .apoyo-cultural-campo label{align-self:start;line-height:1.5;padding-top:8px}
-.s8-acabado #seccionApoyosCulturales .apoyo-cultural-campo textarea{width:100%;min-height:84px;height:96px;border:1px solid #d0ddec;border-radius:11px;background:#fff;resize:vertical;font-size:14px;line-height:1.55;padding:12px}
-.s8-acabado #seccionApoyosCulturales .apoyo-cultural-campo .ayuda{grid-column:2;line-height:1.5;font-size:12px;color:#56708d}
+.s8-acabado #seccionApoyosCulturales .apoyo-cultural-campo textarea{width:100%;min-height:84px;height:96px;border:1px solid #ded5eb;border-radius:11px;background:#fff;resize:vertical;font-size:14px;line-height:1.55;padding:12px}
+.s8-acabado #seccionApoyosCulturales .apoyo-cultural-campo .ayuda{grid-column:2;line-height:1.5;font-size:12px;color:#655974}
 .s8-acabado :is(.pro-acciones,.vinculacion-cabecera h2,.pro-fila-titulo h2){gap:10px}
 @media(max-width:700px){
  .s8-acabado .hero::before{width:100px;height:100px;right:-50px;top:-65px}
@@ -86,7 +86,7 @@ body.s8-acabado{background:#f4f7fc;color:#173b5c}
 }
 
 .s8-acabado :is(h2,h3):has(>.pro-icono){display:flex;align-items:center;gap:10px}.s8-acabado :is(h2,h3,.chip)>.pro-icono{flex-shrink:0;margin:0}
-.s8-acabado .pro-pesos-vigentes>div{background:#edf4ff;border:1px solid #d7e5f5;border-radius:13px;padding:16px}
+.s8-acabado .pro-pesos-vigentes>div{background:#faf8fd;border:1px solid #ded5eb;border-radius:13px;padding:16px}
 .s8-acabado .pro-pesos-vigentes>div:nth-child(2n){background:#e7f8f1;border-color:#d1eade}
 .s8-acabado .pro-pesos-vigentes>div:nth-child(3){background:#f0e9ff;border-color:#e1d7f6}
 .s8-acabado .pro-ajuste-fila:nth-child(2n)>.pro-simbolo{background:#e7f8f1;color:#087d65}
@@ -98,16 +98,16 @@ body.s8-acabado{background:#f4f7fc;color:#173b5c}
 
 /* Los apartados familiares comparten proporciones; el color identifica cada sección. */
 .s8-acabado .pro-expedientes-completos{gap:14px 16px;align-items:start}
-.s8-acabado .pro-expedientes-completos>.detalle-grupo{padding:0;margin:0!important;border-radius:16px;box-shadow:0 3px 12px #173b5c04}
+.s8-acabado .pro-expedientes-completos>.detalle-grupo{padding:0;margin:0!important;border-radius:16px;box-shadow:0 3px 12px #40324c04}
 .s8-acabado .pro-expedientes-completos>.detalle-grupo>summary{min-height:76px;padding:16px 18px;gap:12px;font-size:15px;line-height:1.45;background:#fff}
 .s8-acabado .pro-expedientes-completos>.detalle-grupo:last-of-type{grid-column:1/-1}
 .s8-acabado .pro-expedientes-completos>.detalle-grupo>summary>.pro-icono{width:22px;height:22px;padding:0;background:transparent;color:#17806d;border-radius:0}
 .s8-acabado .pro-expedientes-completos>.detalle-grupo:nth-of-type(2)>summary>.pro-icono{color:#7951ad}
-.s8-acabado .pro-expedientes-completos>.detalle-grupo:nth-of-type(3)>summary>.pro-icono{color:#2673c8}
+.s8-acabado .pro-expedientes-completos>.detalle-grupo:nth-of-type(3)>summary>.pro-icono{color:#675098}
 .s8-acabado .pro-expedientes-completos>#apoyosCulturales>summary>.pro-icono{color:#ac631f}
-.s8-acabado .pro-expedientes-completos>.detalle-grupo:last-of-type>summary>.pro-icono{color:#5267b1}
-.s8-acabado .pro-expedientes-completos>.detalle-grupo>summary::after{align-self:center;line-height:1;font-size:18px;color:#56708d}
-.s8-acabado .pro-expedientes-completos>.detalle-grupo[open]>summary{border-bottom:1px solid #e0e8f0}
+.s8-acabado .pro-expedientes-completos>.detalle-grupo:last-of-type>summary>.pro-icono{color:#655974}
+.s8-acabado .pro-expedientes-completos>.detalle-grupo>summary::after{align-self:center;line-height:1;font-size:18px;color:#655974}
+.s8-acabado .pro-expedientes-completos>.detalle-grupo[open]>summary{border-bottom:1px solid #ded5eb}
 .s8-acabado .pro-expedientes-completos>.detalle-grupo .detalle-datos{padding-top:4px}
 .s8-acabado .pro-aviso-interrupcion{gap:10px;padding:12px 16px;margin:0;border-radius:14px;background:#fff9ee}
 .s8-acabado .pro-aviso-interrupcion .pro-simbolo{width:24px;height:24px;background:transparent;border-radius:0}
@@ -135,15 +135,15 @@ body.s8-acabado{background:#f4f7fc;color:#173b5c}
 .s8-acabado .pro-dialogo-decision>form{grid-column:1/-1;min-width:0}
 .s8-acabado .pro-dialogo-reevaluacion{width:920px;max-width:calc(100vw - 32px)}
 .s8-acabado .pro-dialogo-reevaluacion .pro-apartados-reevaluacion{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-.s8-acabado .pro-dialogo-reevaluacion .pro-apartados-reevaluacion label{position:relative;display:grid;grid-template-columns:1fr auto;gap:8px;padding:12px;align-content:start;min-height:120px;background:#f2f7ff}
+.s8-acabado .pro-dialogo-reevaluacion .pro-apartados-reevaluacion label{position:relative;display:grid;grid-template-columns:1fr auto;gap:8px;padding:12px;align-content:start;min-height:120px;background:#faf8fd}
 .s8-acabado .pro-dialogo-reevaluacion .pro-apartados-reevaluacion label:nth-of-type(2){background:#fff6eb}
 .s8-acabado .pro-dialogo-reevaluacion .pro-apartados-reevaluacion label:nth-of-type(3){background:#f5f0ff}
-.s8-acabado .pro-dialogo-reevaluacion .pro-apartados-reevaluacion label:nth-of-type(4){background:#edf7fc}
+.s8-acabado .pro-dialogo-reevaluacion .pro-apartados-reevaluacion label:nth-of-type(4){background:#f0eafa}
 .s8-acabado .pro-dialogo-reevaluacion .pro-apartados-reevaluacion label:nth-of-type(5){background:#eef9f3}
 .s8-acabado .pro-dialogo-reevaluacion .pro-apartados-reevaluacion input{grid-column:2;grid-row:1;margin:0;align-self:center}
 .s8-acabado .pro-dialogo-reevaluacion .pro-apartados-reevaluacion .pro-icono{grid-column:1;grid-row:1;width:26px;height:26px;padding:6px}
 .s8-acabado .pro-dialogo-reevaluacion .pro-apartados-reevaluacion span{grid-column:1/-1;line-height:1.4}
-.s8-acabado .pro-dialogo-reevaluacion .pro-apartados-reevaluacion label:has(:checked){background:#e8f2ff;border-color:#1265f2}
+.s8-acabado .pro-dialogo-reevaluacion .pro-apartados-reevaluacion label:has(:checked){background:#f0eafa;border-color:#675098}
 .s8-acabado .pro-dialogo-reevaluacion textarea{min-height:110px;font-weight:400;line-height:1.6}
 .s8-acabado .pro-dialogo .pro-acciones{justify-content:flex-end;align-items:center;gap:10px;margin-top:16px}
 .s8-acabado #seccionApoyosCulturales>p.ayuda:last-child{margin-bottom:0}
@@ -172,13 +172,13 @@ body.s8-acabado{background:#f4f7fc;color:#173b5c}
 .s8-acabado .hero::before{left:auto}
 .s8-acabado .pro-dialogo-reevaluacion textarea{font-weight:400!important}
 /* Cada icono conserva un acento intenso sobre un fondo de su misma familia cromática. */
-.s8-acabado .pro-dialogo-reevaluacion .pro-apartados-reevaluacion label:nth-of-type(1) .pro-icono{color:#1763c2;background:#ddeBff}
+.s8-acabado .pro-dialogo-reevaluacion .pro-apartados-reevaluacion label:nth-of-type(1) .pro-icono{color:#675098;background:#f0eafa}
 .s8-acabado .pro-dialogo-reevaluacion .pro-apartados-reevaluacion label:nth-of-type(2) .pro-icono{color:#a75a12;background:#ffead5}
 .s8-acabado .pro-dialogo-reevaluacion .pro-apartados-reevaluacion label:nth-of-type(3) .pro-icono{color:#7145ad;background:#ece2ff}
-.s8-acabado .pro-dialogo-reevaluacion .pro-apartados-reevaluacion label:nth-of-type(4) .pro-icono{color:#176ba4;background:#dceffa}
+.s8-acabado .pro-dialogo-reevaluacion .pro-apartados-reevaluacion label:nth-of-type(4) .pro-icono{color:#675098;background:#f0eafa}
 .s8-acabado .pro-dialogo-reevaluacion .pro-apartados-reevaluacion label:nth-of-type(5) .pro-icono{color:#087a59;background:#dff5e8}
-.s8-acabado .familia-interrupcion{padding:14px 16px;border:1px solid #d8e4f1;border-radius:14px;background:#f4f7fc;gap:12px}
-.s8-acabado .familia-interrupcion .vinculacion-emblema{width:36px;height:36px;background:#ddeBff;color:#2365aa;flex-shrink:0}
+.s8-acabado .familia-interrupcion{padding:14px 16px;border:1px solid #ded5eb;border-radius:14px;background:#faf8fd;gap:12px}
+.s8-acabado .familia-interrupcion .vinculacion-emblema{width:36px;height:36px;background:#f0eafa;color:#675098;flex-shrink:0}
 .s8-acabado .familia-interrupcion h3{font-size:16px}
 .s8-acabado #contenido>.mensaje.exito{display:flex;align-items:flex-start;gap:10px;padding:12px 16px;border:1px solid #c4e5d0;border-radius:12px;background:#dff5e8;color:#22623d}
 .s8-acabado .familia-entrevista-seccion > summary {
@@ -186,11 +186,11 @@ body.s8-acabado{background:#f4f7fc;color:#173b5c}
 }
 .s8-acabado .familia-entrevista-seccion:nth-of-type(1) .pro-simbolo{background:#e7f8f1;color:#087a59}
 .s8-acabado .familia-entrevista-seccion:nth-of-type(2) .pro-simbolo{background:#f0e9ff;color:#7145ad}
-.s8-acabado .familia-entrevista-seccion:nth-of-type(3) .pro-simbolo{background:#ddeBff;color:#1763c2}
+.s8-acabado .familia-entrevista-seccion:nth-of-type(3) .pro-simbolo{background:#f0eafa;color:#675098}
 .s8-acabado .familia-entrevista-seccion:nth-of-type(4) .pro-simbolo{background:#e7f8f1;color:#087a59}
 .s8-acabado .familia-entrevista-seccion:nth-of-type(5) .pro-simbolo{background:#ffe8db;color:#a75a12}
 .s8-acabado .pro-pesos-vigentes>div{background:#fff!important;display:grid;gap:8px;align-content:start}
-.peso-icono{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#ddeBff;color:#1763c2}
+.peso-icono{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#f0eafa;color:#675098}
 .peso-hermanos,.peso-apoyo{background:#e7f8f1;color:#087a59}.peso-salud{background:#f0e9ff;color:#7145ad}.peso-logistica{background:#ffe8db;color:#a75a12}
 .s8-acabado #seccionApoyosCulturales>h2{background:#fff}
 .s8-acabado:has(#buscarCompatibilidad) .hero::before{display:none}
@@ -199,24 +199,24 @@ body.s8-acabado{background:#f4f7fc;color:#173b5c}
 .s8-acabado #compatibilidadRegistrada .detalle-datos>div{padding-block:10px}
 
 /* Cierre visual: consultas y seguimiento sobre los mismos registros. */
-.s8-acabado .vinculacion-reporte { background:#fff; border:1px solid #dce7f5; }
+.s8-acabado .vinculacion-reporte { background:#fff; border:1px solid #ded5eb; }
 .s8-acabado .vinculacion-reporte>summary { display:flex; align-items:center; gap:12px; }
-.s8-acabado .vinculacion-reporte>summary .vinculacion-emblema { color:#0064ff; background:#edf4ff; }
+.s8-acabado .vinculacion-reporte>summary .vinculacion-emblema { color:#675098; background:#faf8fd; }
 .pro-familias-reevaluacion { margin-top:28px; padding:24px; }
 .pro-familias-reevaluacion>h2 { display:flex; align-items:center; gap:12px; margin:0 0 20px; }
-.pro-reevaluacion-fila { display:flex; align-items:center; gap:20px; flex-wrap:wrap; padding:20px; border:1px solid #dce7f5; border-radius:14px; margin-top:14px; }
+.pro-reevaluacion-fila { display:flex; align-items:center; gap:20px; flex-wrap:wrap; padding:20px; border:1px solid #ded5eb; border-radius:14px; margin-top:14px; }
 .pro-reevaluacion-fila h3,.pro-reevaluacion-fila p { margin:0; }
 .pro-reevaluacion-fila p { flex:1 1 220px; }
 .pro-reevaluacion-fila .chip { display:inline-flex; align-items:center; gap:8px; background:#fff4d6; color:#805600; }
 #propuestasComite>.pro-compatibilidad-caso { margin-top:24px; padding:24px; }
-.pro-cambio { background:#fff; border:1px solid #e1eaf5; border-radius:14px; padding:18px; margin-top:18px; }
-.pro-cambio h4 { margin:0 0 14px; color:#0b3558; }
+.pro-cambio { background:#fff; border:1px solid #f0eafa; border-radius:14px; padding:18px; margin-top:18px; }
+.pro-cambio h4 { margin:0 0 14px; color:#40324c; }
 .pro-cambio .pro-cambio-valores { grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr); gap:16px; padding:0; background:#fff; margin:0; align-items:stretch; }
-.pro-cambio-valores>span { padding:14px; border-radius:10px; background:#f5f7fa; line-height:1.6; }
-.pro-cambio-valores>span:last-child { background:#f0f6ff; border:1px solid #e4edfa; }
-.pro-cambio-valores strong { display:inline-block; color:#455d79; margin-bottom:8px; }
-.pro-cambio-valores>span:last-child strong { color:#0064d9; }
-.pro-cambio-valores>.pro-cambio-flecha { display:flex; align-items:center; justify-content:center; padding:0; background:transparent; color:#567495; font-size:22px; }
+.pro-cambio-valores>span { padding:14px; border-radius:10px; background:#faf8fd; line-height:1.6; }
+.pro-cambio-valores>span:last-child { background:#faf8fd; border:1px solid #f0eafa; }
+.pro-cambio-valores strong { display:inline-block; color:#655974; margin-bottom:8px; }
+.pro-cambio-valores>span:last-child strong { color:#675098; }
+.pro-cambio-valores>.pro-cambio-flecha { display:flex; align-items:center; justify-content:center; padding:0; background:transparent; color:#655974; font-size:22px; }
 @media(max-width:760px){
   .pro-cambio .pro-cambio-valores { grid-template-columns:minmax(0,1fr); gap:10px; }
   .pro-cambio-valores>.pro-cambio-flecha { transform:rotate(90deg); }
@@ -240,7 +240,7 @@ body.s8-acabado{background:#f4f7fc;color:#173b5c}
 }
 
 .familia-etapas li {
-  color: #476788;
+  color: #655974;
 }
 
 .familia-etapas .interrumpido .familia-paso {
@@ -318,7 +318,7 @@ body.s8-acabado{background:#f4f7fc;color:#173b5c}
 .s8-acabado .chip.vinculacion-positiva { background: #eaf6ee; color: #21633b; }
 .s8-acabado .familia-etapas .interrumpido .familia-paso { background: #fff0f0; color: #a12232; border-color: #a12232; }
 .s8-acabado .familia-etapas .interrumpido small { color: #a12232; }
-.s8-acabado .vinculacion-cierre p, .s8-acabado .vinculacion-linea p { color: #476788; }
+.s8-acabado .vinculacion-cierre p, .s8-acabado .vinculacion-linea p { color: #655974; }
 
 .s8-acabado .familia-seguimiento > header > .familia-emblema-revocado { background: #fff0f0; color: #a12232; }
 .familia-seguimiento .familia-siguiente:has(+ .familia-etapas) { margin-top: 12px; }
@@ -349,17 +349,17 @@ body.s8-acabado{background:#f4f7fc;color:#173b5c}
   right: -50%;
   width: auto;
   height: 3px;
-  background: #c8d9f1;
+  background: #ded5eb;
 }
 .familia-etapas-horizontal small { padding: 0; }
 .familia-seguimiento .familia-siguiente { margin-top: 14px; }
 .familia-seguimiento .familia-siguiente .pro-icono { flex-shrink: 0; }
 .familia-total-inicio, .familia-resultado, .familia-titulo-progreso {
-  border-top: 1px solid #d6e1f0;
+  border-top: 1px solid #ded5eb;
   padding-top: 16px;
 }
 .familia-total-inicio { display: flex; align-items: center; gap: 8px; }
-.familia-total-inicio strong { margin-left: auto; color: #0866f5; }
+.familia-total-inicio strong { margin-left: auto; color: #675098; }
 .familia-actividad-reciente { list-style: none; margin: 12px 0 0; padding: 0; }
 .familia-actividad-reciente li {
   display: flex;
@@ -367,16 +367,16 @@ body.s8-acabado{background:#f4f7fc;color:#173b5c}
   justify-content: space-between;
   gap: 4px 12px;
   padding: 12px 0;
-  border-top: 1px solid #d6e1f0;
+  border-top: 1px solid #ded5eb;
 }
-.familia-actividad-reciente time, .familia-resumen time { color: #476788; font-size: .875rem; }
-.familia-seguimiento.familia-detalle-proceso { padding: 16px 0 0; border: 0; border-top: 1px solid #d6e1f0; border-radius: 0; }
+.familia-actividad-reciente time, .familia-resumen time { color: #655974; font-size: .875rem; }
+.familia-seguimiento.familia-detalle-proceso { padding: 16px 0 0; border: 0; border-top: 1px solid #ded5eb; border-radius: 0; }
 .familia-datos-proceso { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.familia-datos-proceso > div { padding: 14px; border-radius: 12px; background: #f1f5fb; }
-.familia-datos-proceso > div:nth-child(3) { background: #e9f1ff; }
+.familia-datos-proceso > div { padding: 14px; border-radius: 12px; background: #faf8fd; }
+.familia-datos-proceso > div:nth-child(3) { background: #f0eafa; }
 .familia-datos-proceso > div:nth-child(4) { background: #e4f4ee; }
 .familia-datos-proceso dt { display: flex; align-items: center; gap: 8px; }
-.familia-datos-proceso dd { margin: 8px 0 0; font-weight: 650; color: #0866f5; }
+.familia-datos-proceso dd { margin: 8px 0 0; font-weight: 650; color: #675098; }
 .familia-datos-proceso > div:nth-child(even) dd { color: #007b69; }
 .familia-seguimiento .familia-titulo-progreso { margin-top: 20px; }
 .familia-etapas-vertical { list-style: none; margin: 16px 0 24px; padding: 0; }
@@ -391,7 +391,7 @@ body.s8-acabado{background:#f4f7fc;color:#173b5c}
   content: '';
   position: absolute;
   width: 2px;
-  background: #c8d9f1;
+  background: #ded5eb;
   left: 20px;
   top: 31px;
   bottom: -31px;
@@ -408,13 +408,13 @@ body.s8-acabado{background:#f4f7fc;color:#173b5c}
   color: #a46208;
   border-color: #a46208;
 }
-.familia-etapa-tarjeta { padding: 14px; border: 1px solid #ceddf2; border-radius: 12px; }
+.familia-etapa-tarjeta { padding: 14px; border: 1px solid #ded5eb; border-radius: 12px; }
 .familia-etapa-tarjeta header, .familia-actuacion { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; }
 .familia-etapa-tarjeta h3 { margin-bottom: 4px; }
-.familia-etapa-tarjeta time { color: #476788; font-size: .875rem; }
+.familia-etapa-tarjeta time { color: #655974; font-size: .875rem; }
 .familia-etapas-vertical .completado header p { color: #007b69; }
 .familia-etapas-vertical .interrumpido header p { color: #a46208; }
-.familia-actuaciones { margin-top: 8px; padding-top: 8px; border-top: 1px solid #d6e1f0; }
+.familia-actuaciones { margin-top: 8px; padding-top: 8px; border-top: 1px solid #ded5eb; }
 .familia-resultado { display: flex; gap: 12px; align-items: flex-start; }
 @media (max-width: 600px) {
   .familia-inicio-proceso, .familia-etapa-tarjeta { padding: 12px; }
@@ -429,7 +429,7 @@ body.s8-acabado{background:#f4f7fc;color:#173b5c}
   margin-bottom: 14px;
   border: 0;
   border-radius: 18px;
-  background: #e9effb;
+  background: #f0eafa;
 }
 .familia-portal-proceso #contenido > .hero h1 { margin: 0 0 8px; font-size: clamp(1.35rem, 3vw, 1.75rem); }
 .familia-portal-proceso #contenido > .hero p { margin: 0; font-size: .95rem; }
@@ -461,7 +461,7 @@ body.s8-acabado{background:#f4f7fc;color:#173b5c}
 details.vinculacion-familiar > summary { cursor: pointer; list-style: none; position: relative; padding-inline-end: 34px; }
 details.vinculacion-familiar > summary::-webkit-details-marker { display: none; }
 details.vinculacion-familiar:not([open]) > summary { border-bottom: 0; padding-bottom: 0; }
-.familia-flecha { position: absolute; right: 4px; top: 10px; color: #0866f5; font-size: 1.4rem; }
+.familia-flecha { position: absolute; right: 4px; top: 10px; color: #675098; font-size: 1.4rem; }
 details.vinculacion-familiar[open] .familia-flecha { transform: rotate(180deg); }
 .familia-etapas-horizontal strong { overflow-wrap: normal; text-wrap: balance; }
 .profesional .tarjeta.familia-reincorporacion { margin-top: 22px; }
@@ -470,16 +470,16 @@ details.vinculacion-familiar[open] .familia-flecha { transform: rotate(180deg); 
 :is(.familia-reincorporacion, [data-reincorporacion-dialogo]) > header .pro-simbolo { flex-shrink: 0; }
 :is(.familia-reincorporacion, [data-reincorporacion-dialogo]) > header :is(h2,h3,p) { margin: 0; }
 :is(.familia-reincorporacion, [data-reincorporacion-dialogo]) > header p { margin-top: 4px; }
-[data-reincorporacion-dialogo] > header { padding-bottom: 1rem; border-bottom: 1px solid #d6e1f0; }
+[data-reincorporacion-dialogo] > header { padding-bottom: 1rem; border-bottom: 1px solid #ded5eb; }
 .familia-reincorporacion > .reincorporacion-estado {
-  border-top: 1px solid #d6e1f0; padding-top: 1rem; display: flex; align-items: center; gap: .5rem;
+  border-top: 1px solid #ded5eb; padding-top: 1rem; display: flex; align-items: center; gap: .5rem;
 }
 :is(.familia-reincorporacion, [data-reincorporacion-dialogo]) .reincorporacion-pasos {
   list-style: none; margin: .9rem 0; padding: 0;
 }
 .reincorporacion-indicador {
   grid-row: 1 / span 2; display: grid; place-items: center; flex: 0 0 36px;
-  width: 36px; height: 36px; border-radius: 50%; background: #e8f0ff; color: #0866f5;
+  width: 36px; height: 36px; border-radius: 50%; background: #f0eafa; color: #675098;
 }
 .familia-reincorporacion .reincorporacion-pasos > li {
   display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: .2rem .75rem;
@@ -492,11 +492,11 @@ details.vinculacion-familiar[open] .familia-flecha { transform: rotate(180deg); 
 .familia-reincorporacion .completado { color: #08705f; }
 .familia-reincorporacion .pendiente { color: #895e1e; }
 .familia-reincorporacion .no-autorizado { color: #a52e38; }
-.familia-reincorporacion li > strong { color: #153e63; }
+.familia-reincorporacion li > strong { color: #40324c; }
 .completado > .reincorporacion-indicador { background: #e0f1eb; color: #08705f; }
 .pendiente > .reincorporacion-indicador { background: #fff1db; color: #895e1e; }
-.en-espera > .reincorporacion-indicador { background: #edf2f7; color: #59789a; }
-.reincorporacion-aviso { display: flex; gap: .6rem; align-items: center; padding: .8rem; background: #eef4fb; border-radius: .6rem; }
+.en-espera > .reincorporacion-indicador { background: #f0eafa; color: #655974; }
+.reincorporacion-aviso { display: flex; gap: .6rem; align-items: center; padding: .8rem; background: #f0eafa; border-radius: .6rem; }
 .reincorporacion-aviso .pro-icono { flex: 0 0 16px; }
 .familia-siguiente.reincorporacion-aviso > span {
   flex: 1 1 auto; min-width: 0; color: inherit;
@@ -509,7 +509,7 @@ details.vinculacion-familiar[open] .familia-flecha { transform: rotate(180deg); 
 [data-revisar-reincorporacion-dialogo] .pro-motivo > .pro-icono { flex-shrink: 0; }
 
 .vinculacion-familiar > :is(.familia-informacion-asignada, .familia-respuesta, .familia-resultado) {
-  border-top: 1px solid #d6e1f0;
+  border-top: 1px solid #ded5eb;
   padding-top: 18px;
   margin: 0;
 }
@@ -521,7 +521,7 @@ details.vinculacion-familiar[open] .familia-flecha { transform: rotate(180deg); 
 .vinculacion-familiar > .familia-respuesta .pro-acciones { justify-content: flex-end; }
 .vinculacion-familiar > .familia-respuesta .aviso-legal-familia { margin: 12px 0 0; }
 .familia-fecha-etapa { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin-top: 5px; }
-.familia-tiempo-relativo { color: #476788; font-size: .875rem; font-weight: 600; }
+.familia-tiempo-relativo { color: #655974; font-size: .875rem; font-weight: 600; }
 .familia-etapas-vertical .completado .familia-etapa-estado { color: #007b69; }
 .familia-etapas-vertical .interrumpido .familia-etapa-estado { color: #a46208; }
 .familia-etapas-vertical .familia-etapa-rechazada .familia-paso { color: #a12232; border-color: #a12232; background: #fff0f0; }
@@ -545,7 +545,7 @@ details.vinculacion-familiar[open] .familia-flecha { transform: rotate(180deg); 
 .vinculacion-familiar > .familia-respuesta .pro-acciones .boton { margin: 0; }
 .vinculacion-familiar > .familia-respuesta .aviso-legal-familia {
   grid-column: 1 / -1;
-  border-top: 1px solid #d6e1f0;
+  border-top: 1px solid #ded5eb;
   margin: 0;
   padding-top: 14px;
 }
@@ -560,12 +560,12 @@ details.vinculacion-familiar[open] .familia-flecha { transform: rotate(180deg); 
   gap: 10px;
   padding: 14px;
   border-radius: 12px;
-  background: #edf3fc;
-  color: #476788;
+  background: #f0eafa;
+  color: #655974;
 }
 .s8-autorizacion-aviso .pro-icono { flex-shrink: 0; }
 .s8-autorizacion-dialogo form > .pro-acciones {
-  border-top: 1px solid #d6e1f0;
+  border-top: 1px solid #ded5eb;
   padding-top: 16px;
   margin-top: 4px;
 }
@@ -584,7 +584,7 @@ details.vinculacion-familiar[open] .familia-flecha { transform: rotate(180deg); 
 }
 .profesional .vinculacion-autorizacion .detalle-datos.autorizacion-resumen { padding-inline: 0; }
 .vinculacion-autorizacion .detalle-datos.autorizacion-resumen > div { border-bottom: 0; }
-.s8-acabado .visita-panel .visita-cabecera { color: #153952; }
+.s8-acabado .visita-panel .visita-cabecera { color: #40324c; }
 .visita-panel .detalle-datos.visita-detalle > div { border-bottom: 0; }
 
 #seguimiento-reportes .vinculacion-reporte[data-apartado] {
@@ -609,7 +609,7 @@ details.vinculacion-familiar[open] .familia-flecha { transform: rotate(180deg); 
 }
 #seguimiento-reportes .reporte-desplegar .reporte-chevron { margin: 0; }
 #seguimiento-reportes .visita-panel #contenido-visitas {
-  border-top: 1px solid #d6e1f0;
+  border-top: 1px solid #ded5eb;
   padding-top: .85rem;
   margin-top: .85rem;
 }
@@ -631,17 +631,17 @@ details.vinculacion-familiar[open] .familia-flecha { transform: rotate(180deg); 
   gap: 12px;
   padding-bottom: 16px;
   margin-bottom: 16px;
-  border-bottom: 1px solid #d6e1f0;
+  border-bottom: 1px solid #ded5eb;
 }
 .s8-acabado .visita-modal-cabecera h2 { margin: 0; padding: 0; font-size: 1.2rem; }
-.visita-modal-cabecera .pro-simbolo { background: #e6efff; color: #0866f5; }
-.visita-modal-cabecera p { margin: .25rem 0 0; color: #476788; }
+.visita-modal-cabecera .pro-simbolo { background: #f0eafa; color: #675098; }
+.visita-modal-cabecera p { margin: .25rem 0 0; color: #655974; }
 .s8-acabado .visita-modal-cabecera [data-cerrar-visita] { position: static; }
 .visita-fecha-control { display: grid; grid-template-columns: minmax(0, 1fr) 26px; gap: 8px; align-items: center; }
-.visita-calendario { position: relative; display: grid; place-items: center; height: 38px; color: #476788; }
+.visita-calendario { position: relative; display: grid; place-items: center; height: 38px; color: #655974; }
 .visita-calendario input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; }
 .visita-calendario input::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; }
-.visita-calendario:focus-within { outline: 2px solid #1761b6; border-radius: 6px; }
+.visita-calendario:focus-within { outline: 2px solid #675098; border-radius: 6px; }
 .visita-selector-hora { position: relative; min-width: 0; }
 .s8-acabado .visita-selector-hora > input {
   width: 100%; box-sizing: border-box; border-radius: 24px; padding-inline-end: 2rem;
@@ -651,11 +651,11 @@ details.vinculacion-familiar[open] .familia-flecha { transform: rotate(180deg); 
 }
 .visita-selector-hora > ul {
   max-height: 9rem; overflow-y: auto; margin: .25rem 0 0; padding: .25rem;
-  border: 1px solid #d6e1f0; border-radius: .75rem; background: #fff; list-style: none;
+  border: 1px solid #ded5eb; border-radius: .75rem; background: #fff; list-style: none;
 }
 .visita-selector-hora > ul > li { padding: .45rem .65rem; border-radius: .4rem; cursor: pointer; }
-.visita-selector-hora > ul > li:hover,
-.visita-selector-hora > ul > li[aria-selected="true"] { background: #e6efff; color: #153952; }
+.visita-selector-hora > ul > li:not([aria-selected="true"]):hover,
+.visita-selector-hora > ul > li[aria-selected="true"] { background: #f0eafa; color: #40324c; }
 .s8-acabado .visita-dialogo .visita-aviso { display: flex; align-items: center; gap: 8px; }
 .s8-acabado .visita-dialogo .visita-aviso > .pro-icono:first-child,
 .s8-acabado .visita-dialogo .visita-duracion > .pro-icono:first-child {
@@ -686,23 +686,23 @@ details.vinculacion-familiar[open] .familia-flecha { transform: rotate(180deg); 
   align-items: center;
   padding: 14px 18px;
   cursor: pointer;
-  color: #153e63;
+  color: #40324c;
   list-style: none;
 }
 .gestion-familiar-resumen::-webkit-details-marker { display: none; }
 .gestion-familiar-resumen strong { font-size: 1.1rem; }
-.gestion-familiar-resumen small { display: block; margin-top: .2rem; color: #56769b; }
+.gestion-familiar-resumen small { display: block; margin-top: .2rem; color: #655974; }
 .gestion-familiar-resumen .chip { white-space: normal; }
 .gestion-familiar-contenido {
   margin: 0 18px;
   padding: 16px 0;
-  border-top: 1px solid #d6e1f0;
+  border-top: 1px solid #ded5eb;
 }
 .gestion-familiar-contenido h3 { margin: 0 0 .65rem; }
 .gestion-familiar-actuacion { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
 .gestion-familiar-actuacion > p { margin: 0; }
 .gestion-familiar-actuacion > a { margin-inline-start: auto; }
-.gestion-familiar-contenido .historial-gestion { padding-top: 1rem; border-top: 1px solid #d6e1f0; }
+.gestion-familiar-contenido .historial-gestion { padding-top: 1rem; border-top: 1px solid #ded5eb; }
 .gestion-familiar-contenido .historial-gestion > summary { display: flex; justify-content: space-between; list-style: none; }
 .gestion-familiar-contenido .historial-gestion > summary::-webkit-details-marker { display: none; }
 .gestion-familiar-contenido .historial-gestion > summary::after { content: '⌄'; }

@@ -38,9 +38,9 @@ CREATE TRIGGER visitas_domiciliarias_historial_inmutable
     BEFORE UPDATE OR DELETE ON public.visitas_domiciliarias_historial
     FOR EACH ROW EXECUTE FUNCTION public.conservar_historial_seguimientos_vinculacion();
 
-GRANT SELECT, INSERT ON public.visitas_domiciliarias, public.visitas_domiciliarias_historial TO senniaf_app;
-GRANT UPDATE (fecha, inicio, fin, version) ON public.visitas_domiciliarias TO senniaf_app;
-GRANT USAGE, SELECT ON SEQUENCE public.visitas_domiciliarias_id_seq, public.visitas_domiciliarias_historial_id_seq TO senniaf_app;
+GRANT SELECT, INSERT ON public.visitas_domiciliarias, public.visitas_domiciliarias_historial TO chibibond_app;
+GRANT UPDATE (fecha, inicio, fin, version) ON public.visitas_domiciliarias TO chibibond_app;
+GRANT USAGE, SELECT ON SEQUENCE public.visitas_domiciliarias_id_seq, public.visitas_domiciliarias_historial_id_seq TO chibibond_app;
 COMMIT;
 \else
 DO $$ BEGIN RAISE EXCEPTION 'Destino o confirmación incorrectos'; END $$;

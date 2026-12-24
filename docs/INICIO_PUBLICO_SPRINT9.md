@@ -8,7 +8,7 @@ Página nueva en `/inicio.html`, en la rama `mejora/sprint9`. `/` e `index.html`
 
 - `src/main/resources/static/inicio.html`: composición de las referencias, titular original, logo original, portada en dos columnas, tarjeta de iconos conectados y cuatro roles con los textos aprobados. El mensaje sobre criterio profesional aparece una sola vez, en la tarjeta principal.
 - `src/main/resources/static/inicio.css`: estilos propios de la página, contenedor centrado común de hasta 1200 px, tarjetas con altura equilibrada por fila, separación de 24 px y padding de 24 px; en móvil, una columna, separación de 16 px y padding de 20 px. La portada se apila por debajo de 900 px para conservar el espacio del texto y la ilustración.
-- `src/main/resources/static/senniaf.js`: se añade únicamente un adaptador para `index.html#registro`. Al terminar de cargar esa ruta, activa el botón existente que abre el registro y coloca el foco. No se cambia el código previo, los formularios, estilos, validaciones, contraseña, guía digital ni llamadas de autenticación.
+- `src/main/resources/static/sesion.js`: se añade únicamente un adaptador para `index.html#registro`. Al terminar de cargar esa ruta, activa el botón existente que abre el registro y coloca el foco. No se cambia el código previo, los formularios, estilos, validaciones, contraseña, guía digital ni llamadas de autenticación.
 
 Respecto a la segunda referencia, los roles se distribuyen en **dos columnas en escritorio**, según el requisito expreso, y se elimina el aviso inferior que duplicaba el mensaje de criterio profesional. Los títulos de sección y tarjetas usan colores explícitos y legibles. Se conservan la identidad visual y las fuentes del proyecto; no se añaden fuentes externas ni imágenes generadas.
 

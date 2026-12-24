@@ -4,7 +4,7 @@ import datetime,email.utils,hashlib,json,os,pathlib,sys,urllib.parse,urllib.requ
 
 def main():
     p=pathlib.Path(sys.argv[1]).resolve()
-    if p.parent!=pathlib.Path('/var/backups/senniaf') or p.suffix!='.dump' or not p.is_file():raise ValueError('Ruta de respaldo no autorizada')
+    if p.parent!=pathlib.Path('/var/backups/chibibond') or p.suffix!='.dump' or not p.is_file():raise ValueError('Ruta de respaldo no autorizada')
     account=os.environ['AZURE_BACKUP_ACCOUNT'];container=os.environ.get('AZURE_BACKUP_CONTAINER','backups')
     if not account.isalnum() or not container.replace('-','').isalnum():raise ValueError('Configuración de almacenamiento inválida')
     op=urllib.request.build_opener(urllib.request.ProxyHandler({}))

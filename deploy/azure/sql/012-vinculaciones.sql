@@ -43,9 +43,9 @@ WHERE d.decision='ACEPTADA';
 -- No se crean cuentas ni se conceden permisos de borrado o edición del historial.
 DO $$
 BEGIN
-    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname='senniaf_app') THEN
-        GRANT SELECT, INSERT, UPDATE ON public.vinculaciones TO senniaf_app;
-        GRANT USAGE, SELECT ON SEQUENCE public.vinculaciones_id_seq TO senniaf_app;
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname='chibibond_app') THEN
+        GRANT SELECT, INSERT, UPDATE ON public.vinculaciones TO chibibond_app;
+        GRANT USAGE, SELECT ON SEQUENCE public.vinculaciones_id_seq TO chibibond_app;
     END IF;
 END $$;
 COMMIT;

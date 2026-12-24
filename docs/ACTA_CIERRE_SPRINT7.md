@@ -13,17 +13,17 @@ Fecha: 9 de noviembre de 2026, Panamá. Este documento describe el código entre
 
 ## Evidencia y límites
 
-La versión remota consultada corresponde al JAR `senniaf-match-cierre-sprint7-20261109`, SHA256 `33921e268adaafd12c646e45eaef8eea85a0213bcea66c5fd42421b31a77e5c3`. La publicación anterior comprobó arranque, conexión JDBC, servicios y coincidencia de recursos HTTPS. Los respaldos y evidencias detalladas permanecen privados; no se incluyen bases ni narraciones clínicas en Git.
+La versión remota consultada corresponde al JAR `chibibond-cierre-sprint7-20261109`, SHA256 `33921e268adaafd12c646e45eaef8eea85a0213bcea66c5fd42421b31a77e5c3`. La publicación anterior comprobó arranque, conexión JDBC, servicios y coincidencia de recursos HTTPS. Los respaldos y evidencias detalladas permanecen privados; no se incluyen bases ni narraciones clínicas en Git.
 
-La lectura del 9 de noviembre confirmó campos revisados completos en los perfiles académicos existentes y ausencia de las etiquetas genéricas señaladas en el informe psicológico vigente. Los antecedentes se preservaron. Persisten un expediente con responsables sin cuentas correspondientes y sin evaluación, y contexto profesional estructurado aún no rellenado en el informe vigente. No se inventaron registros para completar estas situaciones.
+La lectura del 9 de noviembre confirmó campos revisados completos en los perfiles de prueba existentes y ausencia de las etiquetas genéricas señaladas en el informe psicológico vigente. Los antecedentes se preservaron. Persisten un expediente con responsables sin cuentas correspondientes y sin evaluación, y contexto profesional estructurado aún no rellenado en el informe vigente. No se inventaron registros para completar estas situaciones.
 
 La entrega incluye las mejoras de propuestas aceptadas del commit remoto `b684f775`. Se conservan las pruebas históricas y las añadidas por los compañeros; las ampliaciones propias del Sprint 7 se archivan localmente fuera del repositorio, conforme a la distribución acordada del trabajo de pruebas.
 
-En esta publicación se compila sin ejecutar pruebas. La revisión visual y los recorridos funcionales actuales quedan a cargo del equipo; no se presentan como validados. Los resultados anteriores son históricos y se conservan en el archivo académico local, sin convertirlos en evidencia de la versión actual.
+En esta publicación se compila sin ejecutar pruebas. La revisión visual y los recorridos funcionales actuales quedan a cargo del equipo; no se presentan como validados. Los resultados anteriores son históricos y se conservan en el archivo histórico local, sin convertirlos en evidencia de la versión actual.
 
 ## Documentación
 
-La [guía única de integración y continuidad](GUIA_INTEGRACION_SPRINT7_SENNIAF_MATCH.md) incorpora los criterios del DOCX, acceso desde otro equipo, matriz manual y operación. El cierre final añade el ejemplo psicológico sin guardado automático; los estados de aceptación manual permanecen pendientes.
+La [guía única de integración y continuidad](GUIA_INTEGRACION_SPRINT7_CHIBIBOND.md) incorpora los criterios del DOCX, acceso desde otro equipo, matriz manual y operación. El cierre final añade el ejemplo psicológico sin guardado automático; los estados de aceptación manual permanecen pendientes.
 
 - [Operación y actualización](../deploy/azure/README.md)
 - [Reglas de seguridad e integridad](SPRINT7_CORRECCIONES_F01_F13.md)

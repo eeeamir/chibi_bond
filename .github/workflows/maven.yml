@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   pruebas:
     runs-on: ubuntu-latest
@@ -28,15 +31,19 @@ jobs:
       PGDATABASE: hu19_ci
       PGUSER: postgres
       PGPASSWORD: postgres
-      SENNIAF_PRUEBAS_AISLADAS: SI
+      CHIBIBOND_PRUEBAS_AISLADAS: SI
       HU19_TEST_DB_URL: jdbc:postgresql://127.0.0.1:5432/hu19_ci
-      HU19_TEST_DB_USER: senniaf_app
+      HU19_TEST_DB_USER: chibibond_app
       # Credenciales sintéticas exclusivas del servicio efímero de este job.
       HU19_TEST_DB_PASSWORD: ClaveSoloPruebas-HU19-2026
-      SENNIAF_DEMO_PASSWORD: ClaveSoloPruebas-HU19-2026
+      CHIBIBOND_DEMO_PASSWORD: ClaveSoloPruebas-HU19-2026
     steps:
       - name: Obtener código
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Revisar archivos antes de compilar
+        run: node tools/verificar-publicacion.cjs
       - name: Configurar JDK 17 como en Azure
         uses: actions/setup-java@v4
         with:
@@ -45,29 +52,29 @@ jobs:
           cache: maven
       - name: Comprobar recursos web y compatibilidad del actualizador
         run: |
-          for archivo in comite.js familia.js profesionales.js vinculaciones.js citas.js publico.js; do
+          for archivo in sesion.js chibibond.js comite.js familia.js profesionales.js vinculaciones.js citas.js publico.js; do
             node --check "src/main/resources/static/$archivo"
           done
           bash -n deploy/azure/actualizar.sh src/test/scripts/preparar-postgres-ci.sh
           python3 src/test/scripts/test_compatibilidad_despliegue.py
-          node --test src/test/scripts/test_vistas_sprint9.cjs
+          node --test src/test/scripts/*.cjs
       - name: Preparar esquema y permisos en la base aislada
         run: bash src/test/scripts/preparar-postgres-ci.sh
       - name: Compilar y ejecutar pruebas unitarias e integración
         run: >-
           mvn -B verify -Pe2e
-          -Dsenniaf.commit=${{ github.sha }}
-          -Dsenniaf.branch=${{ github.ref_name }}
-          -Dsenniaf.worktree=limpio
+          -Dchibibond.commit=${{ github.sha }}
+          -Dchibibond.branch=${{ github.ref_name }}
+          -Dchibibond.worktree=limpio
       - name: Identificar el JAR validado
-        run: sha256sum target/senniaf-match-0.1.0.jar > target/senniaf-match.sha256
+        run: sha256sum target/chibibond-0.1.0.jar > target/chibibond.sha256
       - name: Conservar el JAR para el procedimiento manual existente
         uses: actions/upload-artifact@v4
         with:
           name: jar-validado
           path: |
-            target/senniaf-match-0.1.0.jar
-            target/senniaf-match.sha256
+            target/chibibond-0.1.0.jar
+            target/chibibond.sha256
           if-no-files-found: error
       - name: Guardar resultados de pruebas
         if: always()

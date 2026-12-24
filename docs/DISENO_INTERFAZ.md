@@ -1,6 +1,6 @@
-# Adaptación visual de SENNIAF Match
+# Adaptación visual de ChibiBond
 
-Referencia: `DESIGN.md` proporcionado por el equipo, con una estética inspirada en Calendly. Se implementa un lenguaje de diseño propio para el prototipo SENNIAF Match, sin integrar Calendly ni servicios de terceros.
+Referencia: `DESIGN.md` proporcionado por el equipo, con una estética inspirada en Calendly. Se implementa un lenguaje de diseño propio para ChibiBond, sin integrar Calendly ni servicios de terceros.
 
 ## Componentes y colores
 
@@ -33,4 +33,4 @@ Los estilos de cabecera, tarjetas, botones, formularios, validaciones y tablas s
 - Se respeta `prefers-reduced-motion` y se mantiene indicador de foco visible.
 - La tipografía utiliza sustituciones locales si Manrope o Inter no están instaladas.
 
-La tarjeta de la portada describe el flujo; **no muestra expedientes reales ni afirma que SENNIAF haya aprobado casos**. La app continúa siendo un prototipo académico.
+La tarjeta de la portada describe el flujo; **no muestra expedientes reales ni afirma que la autoridad competente haya aprobado casos**. 

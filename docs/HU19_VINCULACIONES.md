@@ -40,13 +40,13 @@ Las pantallas describen únicamente actuaciones registradas. Ni la decisión del
 | `deploy/azure/sql/012-vinculaciones.sql` | Esquema y conversión conservadora de aceptaciones anteriores. |
 | `VinculacionServiceTest`, `VinculacionDecisionTest`, `VinculacionControllerTest` | 21 pruebas de reglas, permisos, historial y conexión con decisiones, además de la suite de integración HTTP/PostgreSQL. |
 
-Las rutas de Java parten de `src/main/java/com/senniaf/match`; las de recursos de `src/main/resources`; las de pruebas de `src/test/java/com/senniaf/match`.
+Las rutas de Java parten de `src/main/java/com/chibibond`; las de recursos de `src/main/resources`; las de pruebas de `src/test/java/com/chibibond`.
 
 ## Base de datos y despliegue
 
 Ejecutar `deploy/azure/sql/012-vinculaciones.sql` con el procedimiento habitual de respaldo y migración, antes de iniciar la nueva versión con `ddl-auto=validate`. Se aplicó exclusivamente a las bases temporales de validación; no a bases existentes del usuario ni remotas.
 
-La migración exige confirmar el destino con `base_autorizada` y `confirmacion=CREAR_VINCULACIONES_SIN_BORRAR`, y crea `vinculaciones`, con claves foráneas a los expedientes y decisión existentes, unicidad de decisión y dos índices únicos parciales que impiden reservas simultáneas de cada participante. Cuando existe la cuenta técnica `senniaf_app`, le concede acceso a la tabla nueva y su secuencia sin permisos de borrado; los permisos de los historiales permanecen intactos. Los bloqueos de los expedientes serializan aceptaciones concurrentes; el bloqueo de la vinculación serializa respuestas y su control de etapa impide cambiarlas después. La versión JPA añade protección frente a escrituras obsoletas.
+La migración exige confirmar el destino con `base_autorizada` y `confirmacion=CREAR_VINCULACIONES_SIN_BORRAR`, y crea `vinculaciones`, con claves foráneas a los expedientes y decisión existentes, unicidad de decisión y dos índices únicos parciales que impiden reservas simultáneas de cada participante. Cuando existe la cuenta técnica `chibibond_app`, le concede acceso a la tabla nueva y su secuencia sin permisos de borrado; los permisos de los historiales permanecen intactos. Los bloqueos de los expedientes serializan aceptaciones concurrentes; el bloqueo de la vinculación serializa respuestas y su control de etapa impide cambiarlas después. La versión JPA añade protección frente a escrituras obsoletas.
 
 Las aceptaciones históricas se incorporan como pendientes de respuesta, conservando la fecha y responsable de su decisión original, sin inventar respuestas ni eventos anteriores. Si existen aceptaciones contradictorias, referencias ausentes o fechas ausentes, la transacción se aborta para revisión institucional. No se borran ni corrigen decisiones automáticamente. El despliegue debe detener la versión anterior antes de aplicar la migración y arrancar la nueva, para evitar decisiones escritas por código anterior durante la conversión.
 
@@ -60,4 +60,4 @@ Consultar [el informe de validación final](HU19_VALIDACION_FINAL.md) para permi
 
 El estado de la vinculación, la reserva, la referencia a la decisión y el historial permanecen independientes de los expedientes. HU11 podrá incorporar actuaciones institucionales referenciadas, estados de interrupción/cierre y liberación expresa de la reserva tras verificar elegibilidad, ampliando el enum y la restricción SQL. El Match ya consulta reservas vigentes en lugar de tratar cada aceptación histórica como una exclusión permanente.
 
-No hay botones funcionales ni endpoints para interrupción/cierre. HU11 deberá definir permisos, respaldo y actuaciones confirmadas; también actualizar la comunicación histórica de disponibilidad del DTO familiar cuando incorpore liberaciones. No se formalizan adopciones desde el prototipo.
+No hay botones funcionales ni endpoints para interrupción/cierre. HU11 deberá definir permisos, respaldo y actuaciones confirmadas; también actualizar la comunicación histórica de disponibilidad del DTO familiar cuando incorpore liberaciones. No se formalizan adopciones desde el sistema.

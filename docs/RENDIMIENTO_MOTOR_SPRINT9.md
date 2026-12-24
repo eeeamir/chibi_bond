@@ -79,7 +79,7 @@ PostgreSQL no está instalado localmente y Docker no tiene integración con esta
 Fuentes conservadas: [resumen.csv](rendimiento-sprint9/resumen.csv), [contadores y diagnóstico](rendimiento-sprint9/diagnostico.json) y [entorno](rendimiento-sprint9/entorno.json). Las 2560 muestras, las 320 cargas de interfaz y el perfil JFR se retiraron en la limpieza; siguen disponibles en el historial `298c292`. El arnés manual reproducible permanece en `tools/rendimiento`; no añade dependencias al producto ni una suite JUnit.
 
 ```bash
-export JAVA_HOME=/home/anyel/.local/share/senniaf-tools/jdk-17.0.21+9
+export JAVA_HOME=/home/anyel/.local/share/chibibond-tools/jdk-17.0.21+9
 export PATH="$JAVA_HOME/bin:$PATH"
 python3 tools/rendimiento/ejecutar.py /tmp/nueva-medicion   --chromium /home/anyel/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell
 python3 tools/rendimiento/resumir.py /tmp/nueva-medicion /tmp/nuevo-resumen

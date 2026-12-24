@@ -6,11 +6,11 @@ Validación: 13–14 de noviembre de 2026. Entorno sintético aislado: Java 17, 
 
 Evidencias reproducibles versionadas:
 
-- [HU19PostgresIT](../src/test/java/com/senniaf/match/HU19PostgresIT.java), [servicio](../src/test/java/com/senniaf/match/service/VinculacionServiceTest.java) y [decisiones](../src/test/java/com/senniaf/match/service/VinculacionDecisionTest.java).
-- [HU11PostgresIT](../src/test/java/com/senniaf/match/HU11PostgresIT.java).
-- [HU12PostgresIT](../src/test/java/com/senniaf/match/HU12PostgresIT.java).
-- [HU14PostgresIT](../src/test/java/com/senniaf/match/HU14PostgresIT.java) y [contador familiar](../src/test/java/com/senniaf/match/service/PerfilFamiliaServiceTest.java).
-- [HU13PostgresIT](../src/test/java/com/senniaf/match/HU13PostgresIT.java), más las suites ISO existentes de funcionalidad, fiabilidad y seguridad.
+- [HU19PostgresIT](../src/test/java/com/chibibond/HU19PostgresIT.java), [servicio](../src/test/java/com/chibibond/service/VinculacionServiceTest.java) y [decisiones](../src/test/java/com/chibibond/service/VinculacionDecisionTest.java).
+- [HU11PostgresIT](../src/test/java/com/chibibond/HU11PostgresIT.java).
+- [HU12PostgresIT](../src/test/java/com/chibibond/HU12PostgresIT.java).
+- [HU14PostgresIT](../src/test/java/com/chibibond/HU14PostgresIT.java) y [contador familiar](../src/test/java/com/chibibond/service/PerfilFamiliaServiceTest.java).
+- [HU13PostgresIT](../src/test/java/com/chibibond/HU13PostgresIT.java), más las suites ISO existentes de funcionalidad, fiabilidad y seguridad.
 
 Los recorridos de navegador, capturas, snapshots y logs de esta sesión están en `target/verificacion-hu19/`, excluido de Git para no publicar datos de prueba ni binarios. Los nombres de evidencia siguientes corresponden a esos archivos; no son registros de producción.
 

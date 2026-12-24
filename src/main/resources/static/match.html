@@ -1,26 +1,30 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<link rel="preload" as="image" href="img/logo.png">
+<link rel="preload" as="image" href="img/chibibond.svg">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SENNIAF Match · Motor de match</title>
-<link rel="stylesheet" href="senniaf.css">
+<title>ChibiBond · Motor de match</title>
+<link rel="preload" href="fonts/Chillax-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="match.css">
 <link rel="stylesheet" href="calendly-theme.css">
 <link rel="stylesheet" href="profesionales.css">
 <link rel="stylesheet" href="sprint8-acabados.css">
+<link rel="icon" type="image/svg+xml" href="img/chibibond-icon.svg">
+<link rel="stylesheet" href="chibibond.css">
+<script defer src="chibibond.js"></script>
 </head>
 <body>
 <header class="topbar"><div class="topbar-in">
-  <a class="topbar-marca" href="#"><img fetchpriority="high" decoding="sync" width="235" height="49" src="img/logo.png" alt="SENNIAF"><span></span></a>
+  <a class="topbar-marca" href="#"><img fetchpriority="high" decoding="sync" width="207" height="51" src="img/chibibond.svg" alt="ChibiBond"><span></span></a>
   <div class="usuario" id="usuario"></div>
 </div></header>
 <section id="avisosPendientes" class="tarjeta avisos-globales" hidden aria-live="polite"></section>
-<main id="contenido"></main>
-<footer class="pie-pagina">© 2026 SENNIAF Match · Proyecto académico</footer>
+<main id="contenido"><div class="cb-carga" role="status"><span>Cargando información…</span><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></div></main>
+<footer class="pie-pagina">© 2026 ChibiBond</footer>
 
-<script src="senniaf.js"></script>
+<script src="sesion.js"></script>
 <script src="profesionales.js"></script>
 <script src="comite.js"></script>
 <script src="vinculaciones.js"></script>

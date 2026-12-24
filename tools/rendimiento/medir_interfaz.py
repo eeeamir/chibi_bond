@@ -68,7 +68,7 @@ def main():
     repo = Path(__file__).resolve().parents[2]
     static = repo/'src/main/resources/static'
     page = (static/'match.html').read_text().split('<script src="vinculaciones.js">')[0]
-    page += "<script>sessionStorage.setItem('senniaf.sesion',JSON.stringify({rol:'COMITE',id:'SINTETICO'}));window.probeReady=true;</script></body></html>"
+    page += "<script>sessionStorage.setItem('chibibond.sesion',JSON.stringify({rol:'COMITE',id:'SINTETICO'}));window.probeReady=true;</script></body></html>"
 
     class Handler(http.server.SimpleHTTPRequestHandler):
         def __init__(self, *a, **kw):
@@ -97,7 +97,7 @@ def main():
     server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), Handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     rows = []
-    with tempfile.TemporaryDirectory(prefix='senniaf-cdp-') as profile:
+    with tempfile.TemporaryDirectory(prefix='chibibond-cdp-') as profile:
         browser = subprocess.Popen([args.chromium, '--headless', '--no-sandbox', '--disable-gpu',
                                     '--remote-debugging-port=0', '--remote-allow-origins=*',
                                     '--user-data-dir='+profile, 'about:blank'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

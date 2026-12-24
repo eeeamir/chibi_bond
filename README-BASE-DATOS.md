@@ -1,8 +1,10 @@
 # PostgreSQL: preparación local y conservación de datos
 
+**Windows** · [Inicio local y conservación de datos](INICIO-LOCAL.md)
+
 ## Bases independientes
 
-Docker Compose utiliza `senniaf_match` y el volumen persistente `senniaf_pgdata`. La demostración de Azure utiliza `senniaf_demo`. Tener las mismas tablas no implica compartir registros; no existe sincronización automática. No importar bases de auditoría como si fueran la base original del equipo.
+Docker Compose utiliza `chibibond` y el volumen persistente `chibibond_pgdata`. La plantilla de Azure utiliza `chibibond_demo`. Tener las mismas tablas no implica compartir registros; no existe sincronización automática. No importar bases de auditoría como si fueran la base original del equipo.
 
 ## Configuración local
 
@@ -13,10 +15,10 @@ Docker Compose utiliza `senniaf_match` y el volumen persistente `senniaf_pgdata`
    set -a
    source .env
    set +a
-   docker compose up -d
+   docker compose up -d --wait
    ```
 
-PostgreSQL se publica solo en `127.0.0.1:5432`. El volumen se conserva entre arranques. Cambiar `DB_PASSWORD` no cambia la contraseña de un volumen ya inicializado: utilizar sus credenciales vigentes y no recrearlo para resolver autenticación.
+PostgreSQL se publica solo en `127.0.0.1:5432`. El volumen se conserva entre arranques. Cambiar `CHIBIBOND_DB_PASSWORD` no cambia la contraseña de un volumen ya inicializado: utilizar sus credenciales vigentes y no recrearlo para resolver autenticación.
 
 ## Esquema
 
@@ -27,14 +29,14 @@ Consulta la secuencia y las confirmaciones en [preparar-postgres-ci.sh](src/test
 Ejemplo de aplicación local sobre una base nueva:
 
 ```bash
-docker compose exec -T postgres psql -U postgres -d senniaf_match -v ON_ERROR_STOP=1 < deploy/azure/sql/001-esquema-inicial.sql
+docker compose exec -T postgres psql -U postgres -d chibibond -v ON_ERROR_STOP=1 < deploy/azure/sql/001-esquema-inicial.sql
 ```
 
 Revisar cada cambio antes de aplicarlo. En una base existente, comprobar el esquema y respaldar primero; no ejecutar el esquema inicial ni restaurar encima. El script `002-permisos.sql` corresponde a la cuenta técnica remota y no debe aplicarse indiscriminadamente al desarrollo local.
 
 ## Cuentas y registro
 
-Las cuentas de demostración están desactivadas por defecto. En una base local sintética pueden habilitarse expresamente con `SENNIAF_DEMO_HABILITADO=true` y `SENNIAF_DEMO_PASSWORD` privada de al menos 16 caracteres y hasta 72 bytes. No se distribuyen contraseñas ni copias de usuarios remotos.
+Las cuentas de demostración están desactivadas por defecto. En una base local sintética pueden habilitarse expresamente con `CHIBIBOND_DEMO_HABILITADO=true` y `CHIBIBOND_DEMO_PASSWORD` privada de al menos 16 caracteres y hasta 72 bytes. No se distribuyen contraseñas ni copias de usuarios remotos.
 
 El registro familiar público y SMTP están cerrados por defecto. Para habilitarlos se requiere configurar remitente y transporte, verificar el envío y mantener los controles de vencimiento, intentos y reenvíos. El código no devuelve códigos de verificación en el entorno remoto.
 
@@ -51,16 +53,16 @@ Antes de iniciar el código que incorpora `especificacion_hogar` y las nuevas op
 La carga `python3 deploy/azure/preparar-demo.py` muestra el destino y los registros existentes sin modificarlos. Para preparar únicamente la demostración ya autorizada de Azure:
 
 ```bash
-python3 deploy/azure/preparar-demo.py --aplicar --confirmar SENNIAF_DEMO_AUTORIZADA --familias-nuevas
+python3 deploy/azure/preparar-demo.py --aplicar --confirmar CHIBIBOND_DEMO_AUTORIZADA --familias-nuevas
 ```
 
 Requiere Python 3 con `bcrypt`, acceso SSH con la clave y el host previamente fijados y permiso `sudo` para PostgreSQL en esa VM. Solicita mediante entrada oculta una clave única para cada cuenta nueva; nunca solicita ni cambia las de cuentas existentes. `--generar-credenciales` está reservado a un consumidor privado en memoria por tubería y entrega solo las credenciales de cuentas efectivamente insertadas: no redirigir su salida a archivos, registros, capturas ni documentación. Las claves se codifican con BCrypt, coste 10 y prefijo `$2a$`, igual al codificador existente.
 
-El destino está fijado a `senniaf_demo`; la operación usa bloqueo y una transacción, crea solo los profesionales que faltan, conserva todos los registros previos y usa referencias estables `DEMO-FUNCIONAL-A/B/C` para no duplicar los tres casos. `--familias-nuevas` autoriza específicamente `DEMO-FAM-002` y `DEMO-FAM-003`, sin reutilizar cuentas de otras personas. La repetición conserva las cuentas y entrevistas ya existentes y no recupera ni restablece sus contraseñas.
+El destino está fijado a `chibibond_demo`; la operación usa bloqueo y una transacción, crea solo los profesionales que faltan, conserva todos los registros previos y usa referencias estables `DEMO-FUNCIONAL-A/B/C` para no duplicar los tres casos. `--familias-nuevas` autoriza específicamente `DEMO-FAM-002` y `DEMO-FAM-003`, sin reutilizar cuentas de otras personas. La repetición conserva las cuentas y entrevistas ya existentes y no recupera ni restablece sus contraseñas.
 
 Esta carga no despliega código, no migra el esquema, no modifica pesos y no crea decisiones del Comité. Mantiene compatibilidad con el JAR anterior: primera infancia se describe mediante las opciones abiertas y el rendimiento no aplicable queda nulo. El código corregido reconoce ese dato y lo presenta o guarda como «No aplica». Las observaciones de las evaluaciones son simuladas y no establecen diagnósticos.
 
-Los nuevos expedientes de la carga reciben trabajo social y psicología según el menor número de casos asignados, sin cambiar responsables anteriores. Para aplicar esa misma asignación a nuevas altas interactivas en un entorno de demostración, configurar expresamente `SENNIAF_DEMO_ASIGNACION_AUTOMATICA=true` al operar la versión corregida. Está desactivada por defecto y no representa una política institucional.
+En el registro interactivo, Trabajo Social selecciona un psicólogo verificado. La asignación automática anterior queda sin efecto. Para expedientes sin responsable, abre Información social y asigna al profesional.
 
 ## Propuesta local de documentos de identidad — pendiente de autorización
 

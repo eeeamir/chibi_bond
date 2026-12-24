@@ -4,12 +4,12 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.senniaf</groupId>
-    <artifactId>senniaf-match</artifactId>
+    <groupId>com.chibibond</groupId>
+    <artifactId>chibibond</artifactId>
     <version>0.1.0</version>
     <packaging>jar</packaging>
-    <name>senniaf-match</name>
-    <description>Prototipo académico de compatibilidad y seguimiento de vinculaciones</description>
+    <name>ChibiBond</name>
+    <description>Gestión de compatibilidad y seguimiento de vinculaciones</description>
 
     <parent>
         <groupId>org.springframework.boot</groupId>
@@ -20,10 +20,10 @@
 
     <properties>
         <java.version>17</java.version>
-        <senniaf.commit>sin-publicar</senniaf.commit>
-        <senniaf.branch>sin-indicar</senniaf.branch>
-        <senniaf.worktree>no-verificado</senniaf.worktree>
-        <senniaf.artifact-name>${project.artifactId}-${project.version}</senniaf.artifact-name>
+        <chibibond.commit>sin-publicar</chibibond.commit>
+        <chibibond.branch>sin-indicar</chibibond.branch>
+        <chibibond.worktree>no-verificado</chibibond.worktree>
+        <chibibond.artifact-name>${project.artifactId}-${project.version}</chibibond.artifact-name>
         <!-- PBI27: parches de seguridad dentro de las mismas líneas compatibles. -->
         <tomcat.version>10.1.61</tomcat.version>
         <jackson-bom.version>2.21.8</jackson-bom.version>
@@ -88,7 +88,7 @@
     </dependencies>
 
     <build>
-        <finalName>${senniaf.artifact-name}</finalName>
+        <finalName>${chibibond.artifact-name}</finalName>
         <plugins>
             <plugin>
                 <groupId>org.springframework.boot</groupId>
@@ -96,9 +96,9 @@
                 <executions><execution>
                     <goals><goal>build-info</goal></goals>
                     <configuration><additionalProperties>
-                        <commit>${senniaf.commit}</commit>
-                        <branch>${senniaf.branch}</branch>
-                        <worktree>${senniaf.worktree}</worktree>
+                        <commit>${chibibond.commit}</commit>
+                        <branch>${chibibond.branch}</branch>
+                        <worktree>${chibibond.worktree}</worktree>
                     </additionalProperties></configuration>
                 </execution></executions>
             </plugin>

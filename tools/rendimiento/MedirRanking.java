@@ -1,10 +1,10 @@
-package com.senniaf.match.service;
+package com.chibibond.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.senniaf.match.controller.ScoringController;
-import com.senniaf.match.model.*;
-import com.senniaf.match.model.enums.*;
-import com.senniaf.match.repository.*;
+import com.chibibond.controller.ScoringController;
+import com.chibibond.model.*;
+import com.chibibond.model.enums.*;
+import com.chibibond.repository.*;
 import java.lang.management.*;
 import java.lang.reflect.*;
 import java.nio.file.*;

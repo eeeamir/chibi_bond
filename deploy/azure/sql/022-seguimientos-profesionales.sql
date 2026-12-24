@@ -46,9 +46,9 @@ CREATE TRIGGER seguimientos_vinculacion_historial_inmutable
     BEFORE UPDATE OR DELETE ON public.seguimientos_vinculacion_historial
     FOR EACH ROW EXECUTE FUNCTION public.conservar_historial_seguimientos_vinculacion();
 
-GRANT SELECT, INSERT ON public.seguimientos_vinculacion, public.seguimientos_vinculacion_historial TO senniaf_app;
-GRANT UPDATE (fecha_atencion, etapa, contenido, version) ON public.seguimientos_vinculacion TO senniaf_app;
-GRANT USAGE, SELECT ON SEQUENCE public.seguimientos_vinculacion_id_seq, public.seguimientos_vinculacion_historial_id_seq TO senniaf_app;
+GRANT SELECT, INSERT ON public.seguimientos_vinculacion, public.seguimientos_vinculacion_historial TO chibibond_app;
+GRANT UPDATE (fecha_atencion, etapa, contenido, version) ON public.seguimientos_vinculacion TO chibibond_app;
+GRANT USAGE, SELECT ON SEQUENCE public.seguimientos_vinculacion_id_seq, public.seguimientos_vinculacion_historial_id_seq TO chibibond_app;
 
 COMMIT;
 \else

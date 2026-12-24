@@ -42,11 +42,11 @@ CREATE INDEX citas_historial_por_cita ON public.citas_historial(cita_id,id);
 CREATE FUNCTION public.conservar_historial_citas() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN RAISE EXCEPTION 'El historial de citas es inmutable' USING ERRCODE='23514'; END $$;
 CREATE TRIGGER citas_historial_inmutable BEFORE UPDATE OR DELETE ON public.citas_historial FOR EACH ROW EXECUTE FUNCTION public.conservar_historial_citas();
-GRANT SELECT,INSERT,UPDATE ON public.citas_vinculacion TO senniaf_app;
-GRANT SELECT,INSERT ON public.citas_historial TO senniaf_app;
-GRANT USAGE,SELECT ON SEQUENCE public.citas_vinculacion_id_seq,public.citas_historial_id_seq TO senniaf_app;
-REVOKE DELETE ON public.citas_vinculacion FROM senniaf_app;
-REVOKE UPDATE,DELETE ON public.citas_historial FROM senniaf_app;
+GRANT SELECT,INSERT,UPDATE ON public.citas_vinculacion TO chibibond_app;
+GRANT SELECT,INSERT ON public.citas_historial TO chibibond_app;
+GRANT USAGE,SELECT ON SEQUENCE public.citas_vinculacion_id_seq,public.citas_historial_id_seq TO chibibond_app;
+REVOKE DELETE ON public.citas_vinculacion FROM chibibond_app;
+REVOKE UPDATE,DELETE ON public.citas_historial FROM chibibond_app;
 COMMIT;
 \else
 DO $$ BEGIN RAISE EXCEPTION 'Destino o confirmación incorrectos; no se modificó el esquema'; END $$;

@@ -1,75 +1,91 @@
-# SENNIAF Match
+<p align="center">
+  <img src="src/main/resources/static/img/chibibond.svg" alt="ChibiBond" width="310">
+</p>
+<p align="center"><strong>Pasito a pasito, creamos vínculos.</strong></p>
 
-Prototipo académico para estudiar la compatibilidad entre expedientes infantiles y familiares y dar seguimiento a una vinculación. El Comité revisa la evidencia, documenta sus decisiones y mantiene el historial del caso.
+ChibiBond reúne el trabajo de las familias, los equipos profesionales y el Comité de Asignación Familiar durante el proceso de adopción. Cada participante puede consultar qué ha ocurrido, qué sigue y qué acciones le corresponden.
 
-**Usar exclusivamente datos ficticios.** Este proyecto universitario no es un sistema oficial de SENNIAF. El puntaje orienta la revisión humana y no determina una adopción.
+El motor de compatibilidad ayuda al Comité a comparar expedientes y revisar la evidencia. **El Comité toma y justifica las decisiones.** La plataforma registra el seguimiento y el resultado comunicado por la autoridad competente.
 
-[Seguridad](SECURITY.md) · [Guía de pruebas](docs/INFORME_Y_GUIA_PRUEBAS_SPRINT10.md) · [Motor de compatibilidad](docs/MATRIZ_COMPATIBILIDAD_SPRINT9.md) · [Base de datos](README-BASE-DATOS.md) · [Operación en Azure](deploy/azure/README.md)
+[Inicio local](INICIO-LOCAL.md) · [Base de datos](README-BASE-DATOS.md) · [Criterios de compatibilidad](docs/MATRIZ_COMPATIBILIDAD_SPRINT9.md) · [Guía de pruebas](docs/INFORME_Y_GUIA_PRUEBAS_SPRINT10.md)
 
-## Recorrido de un caso
+## Cómo avanza un caso
 
-| Participante | Acciones principales |
+| Participante | Responsabilidades |
 | --- | --- |
-| Trabajo social | Registra expedientes, actualiza los casos a su cargo y solicita cambios de disponibilidad. |
-| Psicología | Consulta casos asignados y conserva versiones de las evaluaciones y del acompañamiento. |
-| Comité | Revisa la compatibilidad, justifica decisiones, ajusta ponderaciones y gestiona vinculaciones, cierres y solicitudes de reincorporación. |
-| Familia | Completa entrevistas y reevaluaciones, responde a propuestas y consulta el progreso de su vinculación. |
+| Trabajo Social | Registra el perfil infantil, asigna al profesional de Psicología y coordina citas y visitas. |
+| Psicología | Evalúa los casos asignados, actualiza sus informes y documenta el acompañamiento. |
+| Familia adoptante | Completa la entrevista, responde a las propuestas y consulta sus citas e historial. |
+| Comité | Revisa la compatibilidad, documenta decisiones y gestiona autorizaciones, cierres y reincorporaciones. |
 
-Una propuesta aceptada abre la etapa de acompañamiento. El Comité confirma la autorización y el servidor registra el inicio de convivencia en la misma actuación. Las fichas históricas pueden conservar una autorización sin fecha de inicio. Las citas, los seguimientos profesionales y las visitas domiciliarias documentan el proceso. Una interrupción, su revisión y el cierre son eventos distintos.
+### Antes de una propuesta
 
-### Cómo se interpreta la compatibilidad
+El perfil infantil debe estar completo y contar con una **evaluación vigente del profesional de Psicología asignado** para entrar al motor de compatibilidad. En los expedientes anteriores que aún carecen de asignación, Trabajo Social puede completarla desde el detalle del caso.
 
-El motor combina campos estructurados y reglas de texto en español. Por ejemplo, «puedo acompañar el tratamiento» y «puedo hacerlo si recibo apoyo» expresan capacidades distintas. El análisis conserva evidencia y señala incertidumbres para su revisión. Una coincidencia textual por sí sola no constituye un diagnóstico.
+El motor compara información estructurada y respuestas escritas en español. Por ejemplo, distingue entre poder acompañar un tratamiento y poder hacerlo si se recibe apoyo. El Comité puede revisar la evidencia y las dudas que requieren seguimiento.
 
-- [Cobertura lingüística y límites](docs/COBERTURA_LINGUISTICA_SPRINT9.md)
-- [Ponderaciones programadas y pares excluidos](docs/HU13_PROGRAMACION_Y_RECHAZOS.md)
-- [Citas](docs/CITAS_SPRINT9.md) y [seguimiento temporal](docs/SEGUIMIENTO_TEMPORAL_SPRINT10.md)
+### Durante la vinculación
+
+La línea de tiempo muestra cuatro etapas. Los iconos y las huellas conectan cada paso y las etiquetas indican el estado y la fecha correspondiente.
+
+1. **Propuesta del Comité.** La familia recibe una propuesta y puede consultarla.
+2. **Respuesta familiar.** La familia acepta o rechaza la propuesta.
+3. **Acompañamiento e interrelación.** Tras la aceptación, los profesionales registran el seguimiento y coordinan encuentros.
+4. **Convivencia preadoptiva.** El Comité registra la autorización y el equipo documenta las visitas domiciliarias.
+
+### Cierre y reincorporación
+
+El historial distingue el rechazo de una propuesta, la interrupción de la convivencia y la revocación de una asignación. Tras una interrupción o revocación, el Comité revisa por separado la disponibilidad del expediente infantil y del familiar.
+
+Al finalizar una adopción, el expediente infantil sale del motor. La familia conserva el historial del proceso y deja de tener acceso a la ficha infantil. Si desea participar de nuevo, puede solicitar su reincorporación.
+
+## Interfaz
+
+ChibiBond utiliza una identidad visual común en las vistas de los cuatro roles. La línea de tiempo cambia de horizontal a vertical según el espacio disponible. Durante la carga aparecen marcadores de contenido y los botones se bloquean mientras se procesa un envío. Los diálogos de confirmación atenúan el fondo y la interfaz respeta la preferencia de movimiento reducido.
+
+La aplicación sirve la tipografía **Chillax** desde el servidor local. Para usarla desde un clon del repositorio, descarga [Chillax de Fontshare](https://www.fontshare.com/fonts/chillax) y coloca `Fonts/WEB/fonts/Chillax-Variable.woff2` en `src/main/resources/static/fonts/` antes de compilar. Git excluye el archivo de fuente. Si falta, la interfaz usa una fuente del sistema. Consulta la [licencia](docs/Chillax-FFL.txt) antes de distribuirla.
+
+## Inicio rápido en Windows
+
+Utiliza JDK 17, Maven y Docker Desktop con contenedores Linux. Comprueba que los puertos 5432 y 8080 estén disponibles. La primera ejecución requiere conexión para descargar dependencias y la imagen de PostgreSQL 16.
+
+Desde PowerShell, en la carpeta que contiene `pom.xml`, ejecuta lo siguiente para iniciar un entorno con datos ficticios.
+
+```powershell
+.\Iniciar-ChibiBond.ps1 -CuentasPrueba
+```
+
+Abre [ChibiBond en tu equipo](http://127.0.0.1:8080/) cuando Spring Boot termine de arrancar. El script crea un archivo privado `.env` si todavía no existe.
+
+| Cuenta de prueba | Identificador |
+| --- | --- |
+| Trabajo Social | `TS-001` |
+| Psicología | `PS-014` |
+| Comité | `CM-001` |
+| Familia | Selecciona **Registrarse** y utiliza datos ficticios. |
+
+Las cuentas profesionales nuevas usan la contraseña de `CHIBIBOND_DEMO_PASSWORD`. Cambiar esta variable conserva las contraseñas de las cuentas existentes. En modo de prueba, el código de verificación familiar aparece en pantalla.
+
+Para detener la aplicación, pulsa Ctrl+C y ejecuta `docker compose stop`. Si ya tienes una base de datos local, consulta la [guía de inicio](INICIO-LOCAL.md) antes de cambiar de instalación.
 
 ## Arquitectura y seguridad
 
-La interfaz HTML, CSS y JavaScript consume una API de Spring Boot con Java 17. Los controladores reciben las solicitudes, los servicios aplican las reglas del proceso y PostgreSQL conserva expedientes, sesiones e historial.
+La interfaz en HTML, CSS y JavaScript consume una API de Spring Boot con Java 17. PostgreSQL conserva los expedientes, las sesiones y el historial.
 
-| Control | Implementación y alcance |
+- El servidor identifica al usuario mediante su sesión y comprueba los permisos por rol y asignación.
+- Las contraseñas se protegen con BCrypt. El servidor guarda un resumen del token de sesión y aplica una caducidad de ocho horas.
+- Las solicitudes de escritura de la API incluyen controles de origen. El servidor limita los intentos de autenticación y aplica una política de seguridad de contenido.
+
+**Usa únicamente datos ficticios en las pruebas.** Mantén fuera de Git las credenciales, los respaldos y los informes privados. El modo de demostración es exclusivo del entorno local. Revisa la [guía de operación](deploy/azure/README.md) antes de configurar un servidor remoto.
+
+## Pruebas
+
+| Comando | Qué comprueba |
 | --- | --- |
-| Identidad y acceso | [SesionFiltro](src/main/java/com/senniaf/match/security/SesionFiltro.java) obtiene la identidad desde la sesión del servidor. El acceso al expediente depende del rol y la asignación. |
-| Solicitudes HTTP | [ProteccionHttpFiltro](src/main/java/com/senniaf/match/security/ProteccionHttpFiltro.java) verifica el origen de escrituras de la API, limita intentos y establece CSP, protección contra marcos y restricciones de caché. |
-| Configuración | El [perfil predeterminado](src/main/resources/application.properties) desactiva el registro público y los modos de demostración. Las respuestas de error omiten trazas y detalles internos. |
-| Trazabilidad | Las versiones de evaluaciones y los registros de decisiones permiten reconstruir el historial sin sustituir la evidencia anterior. |
+| `mvn test` | Reglas del proceso, acceso y servicios de Java. |
+| `node --test src/test/scripts/*.cjs` | Vistas, estados, envíos repetidos y controles de publicación. |
+| `python src/test/scripts/test_compatibilidad_despliegue.py` | Compatibilidad de los recursos y scripts de despliegue. |
+| `powershell -NoProfile -File .\Verificar-Postgres.ps1` | Integración con PostgreSQL 16 en un contenedor temporal independiente. |
+| `node tools/verificar-publicacion.cjs` | Rutas privadas o generadas incluidas en el índice de Git. |
 
-Mantén fuera de Git los archivos de entorno, credenciales, sesiones, respaldos y datos personales. Para informar de un problema de seguridad, comparte una reproducción mínima con datos sintéticos por un canal privado con el equipo. Estos controles no certifican la idoneidad para tratar datos reales.
-
-## Ejecución local
-
-Necesitas JDK 17, Maven y PostgreSQL 16. Puedes iniciar PostgreSQL con Docker Compose. Desde la raíz del repositorio, en Bash, crea la configuración si aún no existe.
-
-```bash
-cp -n .env.example .env
-```
-
-Edita `.env` con credenciales locales y comprueba el destino antes de continuar. Si ya tienes PostgreSQL, omite el último comando del bloque.
-
-```bash
-set -a
-source .env
-set +a
-docker compose up -d
-```
-
-**Prepara el esquema antes de ejecutar la aplicación.** Hibernate valida las tablas al iniciar. Una base vacía requiere el esquema inicial y las migraciones. Consulta la [guía de PostgreSQL](README-BASE-DATOS.md) y el [orden de preparación de una base aislada](src/test/scripts/preparar-postgres-ci.sh) hasta 027. El script de CI crea roles de ensayo y solo se debe ejecutar en un servidor desechable. Si la base ya existe, verifica el respaldo y aplica únicamente los cambios pendientes.
-
-```bash
-mvn spring-boot:run
-```
-
-Abre [localhost:8080](http://localhost:8080/). Para acceder con cuentas ficticias, sigue la sección de cuentas de la guía de PostgreSQL.
-
-## Pruebas y despliegue
-
-| Comando desde la raíz | Alcance |
-| --- | --- |
-| `mvn test` | Pruebas de Maven sin activar el perfil de integración. |
-| `node --test src/test/scripts/test_vistas_sprint9.cjs` | Progreso familiar, fechas, rechazo e interrupciones. |
-| `python3 src/test/scripts/test_compatibilidad_despliegue.py` | Compatibilidad del actualizador sin conectarse a Azure. |
-| `mvn -B verify -Pe2e` | Integración con PostgreSQL aislado y las variables del [flujo de CI](.github/workflows/maven.yml). |
-
-[GitHub Actions](.github/workflows/maven.yml) prepara una base temporal y conserva el JAR y los informes. La publicación en Azure es manual. Los [resultados del Sprint 10](src/test/sprint10-pruebas/RESULTADO-SP10.md) y las [evidencias de despliegue](docs/DESPLIEGUE_CONSOLIDADO_SPRINT9.md) corresponden a versiones concretas. Consulta la ejecución de CI del commit que vayas a utilizar.
+Las pruebas de interfaz requieren Node.js y las de despliegue requieren Python 3. El [flujo de GitHub Actions](.github/workflows/maven.yml) prepara una base aislada y ejecuta la verificación de Maven con el perfil `e2e`.

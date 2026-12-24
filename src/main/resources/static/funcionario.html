@@ -1,22 +1,26 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<link rel="preload" as="image" href="img/logo.png"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SENNIAF Match · Inicio</title>
-<link rel="stylesheet" href="senniaf.css"><link rel="stylesheet" href="funcionario.css"><link rel="stylesheet" href="calendly-theme.css"><link rel="stylesheet" href="profesionales.css"></head>
-<body><header class="topbar"><div class="topbar-in"><a class="topbar-marca" href="funcionario.html"><img fetchpriority="high" decoding="sync" width="235" height="49" src="img/logo.png" alt="SENNIAF Match"><span></span></a><div class="usuario" id="usuario"></div></div></header>
-<main id="inicioProfesional"><div id="estadoInicio" role="status"></div></main><footer class="pie-pagina">© 2026 SENNIAF Match · Proyecto académico</footer>
-<script src="senniaf.js"></script><script src="profesionales.js"></script><script>
+<link rel="preload" as="image" href="img/chibibond.svg"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ChibiBond · Inicio</title>
+<link rel="preload" href="fonts/Chillax-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="funcionario.css"><link rel="stylesheet" href="calendly-theme.css"><link rel="stylesheet" href="profesionales.css"><link rel="icon" type="image/svg+xml" href="img/chibibond-icon.svg">
+<link rel="stylesheet" href="chibibond.css">
+<script defer src="chibibond.js"></script>
+</head>
+<body><header class="topbar"><div class="topbar-in"><a class="topbar-marca" href="funcionario.html"><img fetchpriority="high" decoding="sync" width="207" height="51" src="img/chibibond.svg" alt="ChibiBond"><span></span></a><div class="usuario" id="usuario"></div></div></header>
+<main id="inicioProfesional"><div id="estadoInicio" role="status"></div></main><footer class="pie-pagina">© 2026 ChibiBond</footer>
+<script src="sesion.js"></script><script src="profesionales.js"></script><script>
 const sesion=Sesion.requerir(['TRABAJADOR_SOCIAL','PSICOLOGO']);
 if(sesion){
   Profesionales.iniciar(sesion,'inicio');const social=sesion.rol==='TRABAJADOR_SOCIAL',icono=nombre=>Profesionales.icono(nombre);
   document.getElementById('inicioProfesional').innerHTML=Profesionales.encabezado('Te damos la bienvenida',social?'Consulta los expedientes a tu cargo o registra un nuevo perfil infantil.':'Consulta tus expedientes asignados y continúa con las evaluaciones psicológicas.',social?'personas':'psicologia')+`
     <div class="pro-dashboard"><section class="tarjeta pro-modulo"><span class="pro-simbolo">${icono('carpeta')}</span><h2>Mis expedientes</h2><p>${social?'Consulta y actualiza los perfiles infantiles a tu cargo.':'Revisa los casos que tienes asignados y abre sus evaluaciones.'}</p><a class="boton" href="perfiles.html">Ver expedientes ${icono('flecha')}</a></section>
     <section class="tarjeta pro-modulo ${social?'verde':'violeta'}"><span class="pro-simbolo">${icono(social?'nuevo':'psicologia')}</span><h2>${social?'Registrar perfil':'Información psicológica'}</h2><p>${social?'Completa la información de un niño, niña o adolescente.':'Registra una evaluación desde el expediente correspondiente.'}</p><a class="boton ${social?'verde':''}" href="${social?'perfil.html':'perfiles.html'}">${social?'Registrar perfil':'Abrir un expediente'} ${icono('flecha')}</a></section></div>
-    <section id="expedientesRecientes" hidden><h2 class="pro-subtitulo">Acceso rápido</h2><div class="tarjeta"><div class="pro-fila-titulo"><div><h2>Expedientes recientes</h2><p>Accede directamente a un expediente.</p></div><a class="boton secundario chico" href="perfiles.html">Ver todos ${icono('flecha')}</a></div><div id="listaRecientes"></div></div></section><p id="estadoInicio" role="status"></p>`;
-  const flash=sessionStorage.getItem('senniaf.flash');if(flash){document.getElementById('estadoInicio').textContent=flash;sessionStorage.removeItem('senniaf.flash');}
+    <div class="cb-carga" role="status"><span>Cargando expedientes recientes…</span><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></div><section id="expedientesRecientes" hidden><h2 class="pro-subtitulo">Acceso rápido</h2><div class="tarjeta"><div class="pro-fila-titulo"><div><h2>Expedientes recientes</h2><p>Accede directamente a un expediente.</p></div><a class="boton secundario chico" href="perfiles.html">Ver todos ${icono('flecha')}</a></div><div id="listaRecientes"></div></div></section><p id="estadoInicio" role="status"></p>`;
+  sessionStorage.removeItem('chibibond.flash');
   fetch('/api/ninos',{headers:Sesion.encabezados()}).then(async r=>{if(!r.ok)throw new Error('No se pudieron cargar los expedientes recientes.');return r.json();}).then(datos=>{
     const recientes=[...datos].sort((a,b)=>String(b.fechaRegistro||'').localeCompare(String(a.fechaRegistro||''))).slice(0,3);if(!recientes.length)return;
     document.getElementById('expedientesRecientes').hidden=false;document.getElementById('listaRecientes').innerHTML=recientes.map(p=>`<article class="pro-reciente"><span class="pro-simbolo">${icono('carpeta')}</span><div><strong>${limpiarHtml(p.codigoCaso)}</strong><p>${social?'Información del expediente':'Información psicológica'}</p></div><a class="boton secundario chico" href="perfiles.html?caso=${encodeURIComponent(p.codigoCaso)}${social?'':'#panelEvaluaciones'}">Abrir ${icono('flecha')}</a></article>`).join('');
-  }).catch(e=>document.getElementById('estadoInicio').textContent=e.message);
+  }).catch(e=>document.getElementById('estadoInicio').textContent=e.message).finally(()=>document.querySelector('#inicioProfesional .cb-carga')?.remove());
 }
 </script></body></html>

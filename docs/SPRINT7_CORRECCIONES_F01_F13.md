@@ -1,6 +1,6 @@
 # Sprint 7 — reglas de seguridad e integridad
 
-Resumen vigente del código. Los informes detallados y evidencias de trabajo se conservan en el archivo académico privado. Esta publicación no ejecutó pruebas de seguridad ni afirma una nueva certificación.
+Resumen vigente del código. Los informes detallados y evidencias de trabajo se conservan en el archivo histórico privado. Esta publicación no ejecutó pruebas de seguridad ni afirma una nueva certificación.
 
 | Hallazgo | Control conservado |
 | --- | --- |

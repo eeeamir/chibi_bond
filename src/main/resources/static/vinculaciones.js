@@ -84,7 +84,7 @@ const Vinculaciones = {
       etiqueta = 'Propuesta rechazada';
       icono = 'cerrar';
     }
-    if (familiar && v.estado === 'CERRADA' && v.interrupcionRegistrada) {
+    if (familiar && v.estado === 'CERRADA' && v.interrupcionRegistrada && !resultado) {
       etiqueta = 'Vinculación cerrada';
       icono = 'informacion';
       clase = 'retirado';
@@ -103,8 +103,8 @@ const Vinculaciones = {
     if (!lista.length) {
       return `
         <section class="tarjeta">
-          <h2>${Profesionales.icono('vinculacion')}Mi vinculación</h2>
-          <p>Por ahora no tienes vinculaciones registradas.</p>
+          <h2>${Profesionales.icono('vinculacion')}Sin propuestas por ahora</h2>
+          <p>Cuando el Comité registre una propuesta, podrás consultarla y responder aquí.</p>
         </section>`;
     }
     const vigente = this.seleccionarVinculacion(lista);
@@ -192,7 +192,8 @@ const Vinculaciones = {
       v.respuestaFamiliar === 'RECHAZADA';
     const aceptada =
       v.estado === 'RESPUESTA_ACEPTADA' ||
-      v.respuestaFamiliar === 'ACEPTADA' || revocada;
+      v.respuestaFamiliar === 'ACEPTADA' || revocada ||
+      (!rechazada && v.resultadoCierre === 'ADOPCION_FORMALIZADA' && Boolean(v.fechaRespuesta));
     const cerrada = v.estado === 'CERRADA';
     const inicioPendiente = this.inicioPendiente(autorizacion?.fechaInicioConvivencia);
     const iniciada = Boolean(autorizacion?.fechaInicioConvivencia) && !inicioPendiente;
@@ -211,7 +212,7 @@ const Vinculaciones = {
     if (autorizacion) {
       actual = 3;
       estado = 'Convivencia preadoptiva';
-      mensaje = 'Se registró una autorización preadoptiva emitida por SENNIAF.';
+      mensaje = 'Se registró una autorización preadoptiva emitida por la autoridad competente.';
       accion = 'El equipo responsable coordinará el inicio de convivencia.';
     }
     if (iniciada) {
@@ -308,6 +309,8 @@ const Vinculaciones = {
         autorizacion?.inicioRegistradoEl || autorizacion?.registradaEl][indice];
       return { titulo, clase, texto, detalle, fechaHecho, fecha };
     });
+    const inicioConjunto = Boolean(autorizacion?.inicioRegistradoEl && autorizacion.fechaInicioConvivencia
+      && autorizacion.inicioRegistradoEl === autorizacion.registradaEl);
     const eventos = [
       { titulo: 'Propuesta registrada', fecha: v.fechaCreacion },
       {
@@ -323,10 +326,10 @@ const Vinculaciones = {
         fecha: aceptada ? v.fechaRespuesta : null,
       },
       {
-        titulo: 'Autorización preadoptiva registrada',
+        titulo: inicioConjunto ? 'Autorización e inicio de convivencia registrados' : 'Autorización preadoptiva registrada',
         fecha: autorizacion?.registradaEl,
-        detalle: autorizacion?.fechaEmision
-          ? 'Fecha de emisión: ' + this.fechaCivil(autorizacion.fechaEmision) : '',
+        detalle: [autorizacion?.fechaEmision && 'Fecha de emisión: ' + this.fechaCivil(autorizacion.fechaEmision),
+          inicioConjunto && 'Inicio de convivencia: ' + this.fechaCivil(autorizacion.fechaInicioConvivencia)].filter(Boolean).join(' · '),
       },
       {
         titulo: 'Inicio de convivencia registrado',
@@ -412,9 +415,18 @@ const Vinculaciones = {
     const dias = (Date.parse(civil(Date.now())) - Date.parse(civil(valor))) / 86400000;
     return Number.isFinite(dias) && dias >= 0 ? `<span class="familia-tiempo-relativo">${dias === 0 ? 'Hoy' : 'Hace ' + new Intl.NumberFormat('es-PA').format(dias) + (dias === 1 ? ' día' : ' días')}</span>` : '';
   },
+  iconosEtapas: [
+    '<rect x="5" y="5" width="18" height="22" rx="3"/><rect x="10" y="2" width="8" height="6" rx="2" fill="var(--fondo-etapa)"/><path d="m10 17 3 3 6-7"/>',
+    '<path d="M7 23 3 26l1-7A11 10 0 1 1 7 23Z"/><path d="m9 14 3 3 7-7"/>',
+    '<circle cx="10" cy="8" r="4"/><circle cx="21" cy="12" r="3"/><path d="M2 24v-2a8 8 0 0 1 16 0v2M19 18q7-1 7 6"/>',
+    '<path d="m2 13 12-10 12 10M5 11v13h18V11M11 24v-8h6v8"/>'
+  ],
+  iconoEtapa(indice) {
+    return `<svg class="cb-icono-etapa" viewBox="0 0 28 28" width="28" height="28" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round">${this.iconosEtapas[indice]}</svg>`;
+  },
   indicadorEtapa(etapa, indice) {
-    const icono = etapa.texto === 'Rechazada' ? 'cerrar' : {interrumpido: 'advertencia', completado: 'comprobar'}[etapa.clase];
-    return `<span class="familia-paso" aria-hidden="true">${icono ? Profesionales.icono(icono) : indice + 1}</span>`;
+    const estado = etapa.texto === 'Rechazada' ? 'rechazada' : etapa.clase;
+    return `<span class="cb-paso" data-etapa="${indice+1}" data-paso="${estado}" aria-hidden="true">${this.iconoEtapa(indice)}</span>`;
   },
   inicioFamiliar(v, estado, mensaje, disponible, enlace) {
     const progreso = this.obtenerProgreso(v);
@@ -432,9 +444,12 @@ const Vinculaciones = {
       ${v?.estadoDisponibilidadFamiliar === 'PENDIENTE_REVISION'
         ? `<p class="familia-siguiente">${Profesionales.icono('informacion')}${limpiarHtml(progreso.accion)}</p>` : ''}
       <ol class="familia-etapas familia-etapas-horizontal">
-        ${etapas.map((etapa, indice) => `<li class="${etapa.clase}" ${etapa.clase === 'actual' ? 'aria-current="step"' : ''}>
+        ${etapas.map((etapa, indice) => {
+          const fecha = this.fechaVisibleEtapa(v, etapa, indice);
+          return `<li class="${etapa.clase}" ${etapa.clase === 'actual' ? 'aria-current="step"' : ''}>
           ${this.indicadorEtapa(etapa, indice)}<strong>${tituloHorizontal(etapa.titulo)}</strong><small>${etapa.texto}</small>
-          ${etapa.fecha ? `<time>${this.fechaCivil(etapa.fecha)}</time>` : ''}</li>`).join('')}
+          ${fecha ? `<time>${this.fechaCivil(fecha)}</time>` : ''}</li>`;
+        }).join('')}
       </ol>
       ${enlace ? `<a class="boton secundario chico" href="${enlace[0]}">${enlace[1]}</a>` : ''}
       ${v?.tiempos?.vinculacion != null ? `<p class="familia-total-inicio">${Profesionales.icono('reloj')}
@@ -534,7 +549,7 @@ const Vinculaciones = {
     document.body.classList.add('s8-acabado');
     Profesionales.iniciar(s, 'vinculaciones');
     const c = document.getElementById('contenido');
-    c.innerHTML = '<p role="status">Cargando vinculaciones…</p>';
+    c.innerHTML = '<div class="cb-carga" role="status"><span>Cargando vinculaciones…</span><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></div>';
     try {
       const parametros = new URLSearchParams(location.search);
       const id = parametros.get('id');
@@ -556,7 +571,11 @@ const Vinculaciones = {
       const form = document.getElementById('filtroVinculaciones');
       let consulta = 0;
       const cargar = async () => {
+        const buscar = form.querySelector('[type=submit]');
+        if (buscar.disabled) return;
+        buscar.disabled = true;
         const actual = ++consulta, lista = document.getElementById('listaVinculaciones');
+        lista.innerHTML = '<div class="cb-carga" role="status"><span>Cargando información…</span><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></div>';
         try {
           const datos = await this.api('/api/vinculaciones?' + new URLSearchParams(new FormData(form)));
           if (actual !== consulta) return;
@@ -568,7 +587,7 @@ const Vinculaciones = {
           </article>`).join('') : `<section class="tarjeta"><h2>${Profesionales.icono('informacion')}Sin vinculaciones</h2><p>No hay vinculaciones para esta consulta.</p></section>`;
         } catch (e) {
           if (actual === consulta) lista.innerHTML = `<section class="tarjeta"><p role="alert">${Profesionales.icono('advertencia')}${limpiarHtml(e.message)}</p></section>`;
-        }
+        } finally { buscar.disabled = false; }
       };
       form.onsubmit = e => { e.preventDefault(); Profesionales.marcarGuardado(form); cargar(); };
       await cargar();
@@ -598,7 +617,7 @@ const Vinculaciones = {
       <div class="vinculacion-panel" role="tabpanel" id="seguimiento-proceso" aria-labelledby="tab-seguimiento-proceso" hidden>
         ${this.proceso(v)}${this.panelAutorizacion(v)}${this.panelCierre(v,sesion.rol)}
       </div>
-      <div class="vinculacion-panel" role="tabpanel" id="seguimiento-reportes" aria-labelledby="tab-seguimiento-reportes" hidden><p role="status">Cargando seguimientos profesionales…</p></div>
+      <div class="vinculacion-panel" role="tabpanel" id="seguimiento-reportes" aria-labelledby="tab-seguimiento-reportes" hidden><div class="cb-carga" role="status"><span>Cargando seguimientos profesionales…</span><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></div></div>
       ${mostrarIncidencias ? `<div class="vinculacion-panel" role="tabpanel" id="seguimiento-incidencias" aria-labelledby="tab-seguimiento-incidencias" hidden>
          ${panelAsignacion}
         ${this.panelInterrupcion(v)|| (panelAsignacion ? '' : `<section class="tarjeta vinculacion-vacio"><span class="vinculacion-emblema durazno">${Profesionales.icono('advertencia')}</span><h2>Sin incidencias registradas</h2><p>No hay una interrupción de convivencia registrada en esta vinculación.</p></section>`)}
@@ -667,13 +686,16 @@ const Vinculaciones = {
     botones.forEach((b,i)=>{b.onclick=()=>mostrar(b.dataset.seguimiento);b.onkeydown=e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const j=e.key==='Home'?0:e.key==='End'?botones.length-1:(i+(e.key==='ArrowRight'?1:-1)+botones.length)%botones.length;botones[j].focus();mostrar(botones[j].dataset.seguimiento);};});
     mostrar(botones.some(b=>b.dataset.seguimiento===activo)?activo:'proceso');
   },
+  fechaVisibleEtapa(v, etapa, indice) {
+    if (indice === 3 && v?.interrupcionRegistrada)
+      return v.seguimientoFamiliar?.interrupcionRegistradaEl || v.interrupcion?.fechaRegistro || etapa.fecha;
+    if (indice === 2 && v?.resultadoCierre === 'REVOCACION_ASIGNACION')
+      return v.cierre?.registradoEl || v.seguimientoFamiliar?.cierreRegistradoEl || etapa.fecha;
+    return etapa.fecha;
+  },
   progresoVertical(v, progreso = this.obtenerProgreso(v)) {
-    return `<ol class="familia-etapas-vertical">${progreso.etapas.map((etapa, indice) => {
-      const fecha = indice === 3 && v.interrupcionRegistrada
-        ? v.seguimientoFamiliar?.interrupcionRegistradaEl || etapa.fecha
-        : indice === 2 && v.resultadoCierre === 'REVOCACION_ASIGNACION'
-          ? v.cierre?.registradoEl || v.seguimientoFamiliar?.cierreRegistradoEl || etapa.fecha
-          : etapa.fecha;
+    const filas = progreso.etapas.map((etapa, indice) => {
+      const fecha = this.fechaVisibleEtapa(v, etapa, indice);
       return `<li class="${etapa.clase}${etapa.texto === 'Rechazada' ? ' familia-etapa-rechazada' : ''}" ${etapa.clase === 'actual' ? 'aria-current="step"' : ''}>
         ${this.indicadorEtapa(etapa, indice)}
         <div class="familia-etapa-tarjeta">
@@ -681,7 +703,8 @@ const Vinculaciones = {
           ${fecha ? `<div class="familia-fecha-etapa"><time>${limpiarHtml(this.fechaHora(fecha))}</time>${this.haceDias(fecha)}</div>` : ''}
         </div>
       </li>`;
-    }).join('')}</ol>`;
+    });
+    return `<ol class="familia-etapas-vertical" reversed aria-label="Etapas de la vinculación, desde la última hasta la primera">${filas.reverse().join('')}</ol>`;
   },
   proceso(v) {
     return `<section class="tarjeta">
@@ -788,7 +811,7 @@ const Vinculaciones = {
   lineaTiempo(eventos) {
     if (!eventos.length) return '<p>No hay movimientos adicionales registrados.</p>';
     return `<ol class="vinculacion-linea">${eventos.map(evento => `<li>
-      <span class="vinculacion-punto" aria-hidden="true"><i></i></span>
+      <span class="vinculacion-punto" aria-hidden="true">${Profesionales.icono('reloj')}</span>
       <h3>${limpiarHtml(evento.titulo || Profesionales.etiqueta(evento.accion))}</h3>
       <span class="vinculacion-conector" aria-hidden="true"></span>
       <div class="vinculacion-evento">${evento.seguimientoId || evento.visitaId
@@ -868,6 +891,7 @@ const Vinculaciones = {
           </div>
         </article>`;
       }).join('')}</div></section>${!adopcion && pendientes ? `<aside class="vinculacion-proximo"><h3>${Profesionales.icono('flecha')}Próximo paso</h3><p>Corresponde revisar la disponibilidad ${pendientes}.</p></aside>` : ''}` : ''}
+      ${v.impedimentoAdopcion ? `<p class="mensaje aviso">${limpiarHtml(v.impedimentoAdopcion)}</p>` : ''}
       ${v.puedeCerrar ? `<button class="boton secundario" data-cierre>${Profesionales.icono('informe')}Registrar cierre institucional</button>` : ''}
       <p class="ayuda">Este registro no sustituye la actuación de la autoridad competente ni formaliza una adopción.</p></section>`;
   },
@@ -889,6 +913,8 @@ const Vinculaciones = {
     document.body.append(d);
     let guardando=false;
     const form=d.querySelector('form'), campo=form.elements.motivo;
+    const errorCierre=d.querySelector('[data-error]');
+    form.addEventListener('input',()=>{errorCierre.textContent='';});
     CamposFormulario.iniciar(form);
     const sugerir=Profesionales.sugerenciasDecision(campo);
     form.querySelectorAll('[name=resultado]').forEach(control=>control.addEventListener('change',()=>{
@@ -915,7 +941,10 @@ const Vinculaciones = {
     d.querySelector('[data-cancelar]').onclick=()=>{if(!guardando)d.close();};
     form.onsubmit=async e=>{e.preventDefault();if(guardando)return;
       if(!form.querySelector('[name=resultado]:checked') || campo.value.trim().length<10 || !form.elements.confirmacionAutoridad.checked) {
-        d.querySelector('[data-error]').textContent='Selecciona el resultado, escribe un fundamento de al menos 10 caracteres y confirma el respaldo institucional.';return;
+        errorCierre.textContent=!form.querySelector('[name=resultado]:checked')?'Selecciona el resultado de la vinculación.'
+          : campo.value.trim().length<10?'Escribe un fundamento de al menos 10 caracteres.'
+          :'Confirma el respaldo de la autoridad competente antes de registrar el cierre.';
+        return;
       }
       guardando=true;form.querySelectorAll('button').forEach(b=>b.disabled=true);
       try{const datos=Object.fromEntries(new FormData(form));datos.confirmacionAutoridad=form.elements.confirmacionAutoridad.checked;const actualizado=await this.api(`/api/vinculaciones/${v.id}/cierre`,{method:'POST',body:JSON.stringify(datos)});Profesionales.marcarGuardado(form);d.close();await this.detalle(c,v.id,sesion,actualizado);c.insertAdjacentHTML('afterbegin','<p class="mensaje exito" role="status">El cierre institucional quedó registrado.</p>');}
@@ -963,7 +992,7 @@ const Vinculaciones = {
           ${!mismaActuacion && autorizacion.fechaInicioConvivencia ? `
             <div><dt>Inicio efectivo registrado</dt><dd>${limpiarHtml(this.fechaCivil(autorizacion.fechaInicioConvivencia))}</dd></div>` : ''}
         </dl>` : `
-        <p>Registra la autorización emitida por SENNIAF para iniciar la convivencia preadoptiva.</p>
+        <p>Registra la autorización emitida por la autoridad competente para iniciar la convivencia preadoptiva.</p>
         <button type="button" class="boton" data-autorizacion>
           ${Profesionales.icono('informe')}Registrar autorización preadoptiva
         </button>`}
@@ -975,11 +1004,11 @@ const Vinculaciones = {
     d.setAttribute('aria-labelledby', 'tituloAutorizacion');
     d.innerHTML = `<div class="pro-modal-cabecera"><span class="pro-simbolo">${Profesionales.icono('informe')}</span>
       <h2 id="tituloAutorizacion">Registrar autorización de convivencia preadoptiva</h2></div>
-      <p>Confirma que SENNIAF ha autorizado el inicio de la convivencia preadoptiva.</p>
+      <p>Confirma que la autoridad competente ha autorizado el inicio de la convivencia preadoptiva.</p>
       <form>
         <p class="s8-autorizacion-aviso">${Profesionales.icono('informacion')}<span>Al confirmar, se registrará automáticamente la fecha y hora de inicio de la convivencia preadoptiva.</span></p>
         <label class="pro-confirmacion-check"><input name="confirmacion" type="checkbox" required>
-          <span>Confirmo que SENNIAF ha emitido la autorización correspondiente.</span></label>
+          <span>Confirmo que la autoridad competente ha emitido la autorización correspondiente.</span></label>
         <p data-error role="alert"></p>
         <div class="pro-acciones"><button type="button" class="boton secundario" data-cancelar>Cancelar</button>
           <button type="submit" class="boton">Revisar y confirmar</button></div>

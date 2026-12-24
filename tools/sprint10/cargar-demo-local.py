@@ -13,7 +13,7 @@ import bcrypt
 RAIZ = Path(__file__).resolve().parents[2]
 GENERADOR = runpy.run_path(str(RAIZ / 'deploy/azure/preparar-demo.py'))
 USUARIO = 'DEMO-FAM-004'
-CORREO = 'demo-fam-004@demo.senniaf.invalid'
+CORREO = 'demo-fam-004@demo.chibibond.invalid'
 REFERENCIA = 'DEMO-FUNCIONAL-SPRINT10'
 
 

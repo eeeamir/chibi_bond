@@ -1,6 +1,6 @@
 # Integración local del Sprint 10
 
-La comprobación se hizo en PostgreSQL 18.6, base `senniaf_sprint10_local`, puerto local 55432. La base se preparó de forma aislada con el esquema hasta 021 y tres parejas de expedientes de referencia del catálogo ficticio. El destino de desarrollo predeterminado en el puerto 5432 estaba inactivo.
+La comprobación se hizo en PostgreSQL 18.6, base `chibibond_sprint10_local`, puerto local 55432. La base se preparó de forma aislada con el esquema hasta 021 y tres parejas de expedientes de referencia del catálogo ficticio. El destino de desarrollo predeterminado en el puerto 5432 estaba inactivo.
 
 ## Migrar otro entorno local autorizado
 
@@ -22,7 +22,7 @@ La carga ficticia usa una transacción y claves de identificación estables. Sol
 
 ```bash
 python3 tools/sprint10/cargar-demo-local.py --socket /ruta/al/socket \
-  --puerto 55432 --base senniaf_sprint10_local --administrador usuario_local
+  --puerto 55432 --base chibibond_sprint10_local --administrador usuario_local
 ```
 
 En la instancia aislada, la carga devolvió `FAM-004` y `NNA-004` en dos ejecuciones. Las huellas de las filas anteriores de expedientes, cuentas e informes coincidieron tras la carga. El niño ficticio se incorporó con epilepsia documentada y coordinación entre hogar, escuela y salud en sus antecedentes. Para el diseño del caso se consultó la orientación general sobre coordinación y planes individuales. [Guía de los CDC sobre epilepsia en la escuela](https://www.cdc.gov/epilepsy/php/guidance-for-schools/index.html)

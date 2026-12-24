@@ -29,10 +29,10 @@ CREATE TABLE public.incidencias_asignacion (
 );
 CREATE UNIQUE INDEX incidencias_asignacion_bloqueo ON public.incidencias_asignacion(vinculacion_id)
     WHERE procede_revocacion IS DISTINCT FROM false;
-GRANT SELECT, INSERT ON public.incidencias_asignacion TO senniaf_app;
+GRANT SELECT, INSERT ON public.incidencias_asignacion TO chibibond_app;
 GRANT UPDATE (procede_revocacion, fundamento_revision, revisado_por, fecha_revision)
-    ON public.incidencias_asignacion TO senniaf_app;
-GRANT USAGE, SELECT ON SEQUENCE public.incidencias_asignacion_id_seq TO senniaf_app;
+    ON public.incidencias_asignacion TO chibibond_app;
+GRANT USAGE, SELECT ON SEQUENCE public.incidencias_asignacion_id_seq TO chibibond_app;
 COMMIT;
 \else
 DO $$ BEGIN RAISE EXCEPTION 'Destino o confirmación incorrectos.'; END $$;

@@ -27,8 +27,8 @@ El cierre no libera automáticamente ambos expedientes: el Comité revisa por se
 
 ## Componentes principales
 
-- Backend en `src/main/java/com/senniaf/match/`: `ScoringService`, `AnalizadorTextoCompatibilidad`, `VinculacionService`, `CitaService`, `HorarioCitas`, controladores, entidades y repositorios correspondientes.
-- Web en `src/main/resources/static/`: `inicio.html`, `conocer-sistema.html`, `publico.js`, `inicio.css`, `comite.js`, `senniaf.js`, `familia.js`, `profesionales.js`, `vinculaciones.js` y `citas.html/css/js`.
+- Backend en `src/main/java/com/chibibond/`: `ScoringService`, `AnalizadorTextoCompatibilidad`, `VinculacionService`, `CitaService`, `HorarioCitas`, controladores, entidades y repositorios correspondientes.
+- Web en `src/main/resources/static/`: `inicio.html`, `conocer-sistema.html`, `publico.js`, `inicio.css`, `comite.js`, `sesion.js`, `familia.js`, `profesionales.js`, `vinculaciones.js` y `citas.html/css/js`.
 - Configuración: `application-citas-demo.properties`, configuración externa y `.env.example`; nunca publicar credenciales reales.
 - Operación: `deploy/azure/README.md`, `actualizar.sh`, `verificar-compatibilidad.py`, respaldo y SQL versionado.
 

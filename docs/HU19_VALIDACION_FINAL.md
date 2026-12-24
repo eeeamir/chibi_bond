@@ -13,7 +13,7 @@ HU19 quedó verificada localmente en esta revisión. La auditoría posterior exi
 - Iconos del catálogo SVG existente: relación, familia, consulta, confirmación, cancelación, información e historial. Se corrigió el trazado defectuoso del icono de cancelación observado en el navegador y se diferenció visualmente el estado pendiente.
 - Historial consultado por referencia JSON estructurada, admitiendo espacios, campos opcionales y entradas antiguas sin JSON. El navegador recibe el resumen autorizado, sin tener que interpretar la auditoría interna. Fechas con zona de origen, siguiendo la convención existente.
 - La interfaz del Comité consulta la reserva actual para bloquear una propuesta, en lugar de interpretar cualquier aceptación histórica como una exclusión permanente. No se implementaron cierres ni liberaciones automáticas.
-- Migración con confirmación explícita del destino, bloqueo de escrituras durante la conversión, permisos para la cuenta técnica existente `senniaf_app` y error verificable al rechazar el destino. Se conserva la transacción completa ante conflictos históricos.
+- Migración con confirmación explícita del destino, bloqueo de escrituras durante la conversión, permisos para la cuenta técnica existente `chibibond_app` y error verificable al rechazar el destino. Se conserva la transacción completa ante conflictos históricos.
 
 ## Permisos comprobados
 
@@ -80,7 +80,7 @@ Antes de las correcciones se reprodujeron los mismos **37 fallos y 4 errores** e
 Resultado final de la ejecución conjunta: **242 pruebas, 0 fallos, 0 errores, 0 omitidas**:
 
 - 234 pruebas unitarias/controladores, incluyendo las 20 pruebas originales de HU19, una nueva de historial y dos nuevos casos de evidencia del scoring.
-- 8 pruebas de integración PostgreSQL/HTTP en `HU19PostgresIT`, repetidas además con la cuenta técnica restringida `senniaf_app`.
+- 8 pruebas de integración PostgreSQL/HTTP en `HU19PostgresIT`, repetidas además con la cuenta técnica restringida `chibibond_app`.
 - Comprobación de sintaxis de `comite.js`, `familia.js`, `profesionales.js` y `vinculaciones.js` correcta; `git diff --check` correcto.
 
 Comandos reproducibles, después de preparar expresamente el esquema en una base desechable propiedad de `hu19_test`:
@@ -93,7 +93,7 @@ HU19_TEST_DB_URL=jdbc:postgresql://127.0.0.1:55419/hu19_validacion \
 
 # Repetición con la cuenta técnica, después de 002 y 012 en la base aislada:
 HU19_TEST_DB_URL=jdbc:postgresql://127.0.0.1:55419/hu19_permissions \
-HU19_TEST_DB_USER=senniaf_app \
+HU19_TEST_DB_USER=chibibond_app \
   mvn -B -Dtest=HU19PostgresIT test
 ```
 
@@ -103,13 +103,13 @@ La prueba de integración solo se habilita con esa variable y un destino local c
 
 | Archivos | Motivo |
 | --- | --- |
-| `src/main/java/com/senniaf/match/service/VinculacionService.java` | Historial estructurado, fechas y mensajes familiares. |
+| `src/main/java/com/chibibond/service/VinculacionService.java` | Historial estructurado, fechas y mensajes familiares. |
 | `deploy/azure/sql/012-vinculaciones.sql` | Destino confirmado, bloqueo transaccional y permisos de la cuenta técnica existente. |
 | `src/main/resources/static/vinculaciones.js` | Texto, iconos, errores, confirmaciones, enlaces autorizados y filtros. |
 | `src/main/resources/static/profesionales.js`, `profesionales.css` | Catálogo SVG, icono corregido, contador independiente y estados. |
 | `src/main/resources/static/familia.js`, `comite.js` | Terminología y consulta de la reserva actual. |
-| `src/test/java/com/senniaf/match/HU19PostgresIT.java` | Integración real, permisos, persistencia, rechazo y concurrencia. |
-| `src/test/java/com/senniaf/match/service/VinculacionServiceTest.java` | Historial con JSON válido independiente de espacios y entradas antiguas. |
+| `src/test/java/com/chibibond/HU19PostgresIT.java` | Integración real, permisos, persistencia, rechazo y concurrencia. |
+| `src/test/java/com/chibibond/service/VinculacionServiceTest.java` | Historial con JSON válido independiente de espacios y entradas antiguas. |
 | `PerfilNinoControllerTest`, `ScoringFuncionalIsoTest`, `NinosAccesoIsoTest`, `PerfilFamiliaServiceTest`, `PerfilNinoServiceTest`, `ScoringReevaluacionServiceTest` | Corregir los contratos y mocks históricos detallados arriba. |
 | `docs/HU19_VINCULACIONES.md`, `docs/HU19_VALIDACION_FINAL.md`, `README-BASE-DATOS.md` | Evidencia, límites y pasos de despliegue actualizados. |
 

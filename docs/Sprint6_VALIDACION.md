@@ -1,6 +1,6 @@
 # Sprint 6 - Validación integral y evidencias
 
-Guía para el prototipo académico. Los códigos HTTP son **resultados esperados**; deben confirmarse sobre una instalación real y acompañarse de capturas anonimizadas.
+Guía para el sistema. Los códigos HTTP son **resultados esperados**; deben confirmarse sobre una instalación real y acompañarse de capturas anonimizadas.
 
 ## Ejecutar las pruebas
 

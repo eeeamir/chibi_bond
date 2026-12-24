@@ -12,11 +12,11 @@ No se cambió de rama ni se modificaron datos, credenciales, servicios, red o bi
 
 ## Git y ramas
 
-- Repositorio: `eeeamir/senniaf_match`, con `origin` coincidente. Rama de trabajo encontrada: `sprint7-desarrollo`, asociada a `origin/sprint7-desarrollo`.
+- Repositorio: `eeeamir/chibibond`, con `origin` coincidente. Rama de trabajo encontrada: `sprint7-desarrollo`, asociada a `origin/sprint7-desarrollo`.
 - Después de `git fetch origin`, tanto esta rama como `main` coinciden en `67db4fac8ee168362675d35fd71a1cd056088d21`: inicialmente 0 commits adelantados y 0 atrasados. No se encontró otra rama remota de Sprint 8. No se presume una política de equipo diferente de esos hechos.
 - Los archivos iniciales sin commit corresponden a HU19 y las correcciones de pruebas de las dos revisiones anteriores. Se conservaron; no se hizo reset, cambio de rama, rebase, merge ni limpieza del trabajo ajeno.
 - El workflow remoto actual se activa para push/PR de `main`; **no despliega**. No existe una rama que publique automáticamente en Azure. La ampliación local mantiene el mismo archivo y añade validación de la rama de trabajo, sin crear un pipeline paralelo.
-- Última ejecución remota observada: [42343316471](https://github.com/eeeamir/senniaf_match/actions/runs/42343316471), satisfactoria para `b684f775`, 7 de noviembre. Entre las 13 ejecuciones consultadas no aparece una para `67db4fa`; esa ejecución anterior no certifica HU19 ni el árbol actual. No se lanzó ni repitió un workflow remoto.
+- Última ejecución remota observada: 42343316471, satisfactoria para `b684f775`, 7 de noviembre. Entre las 13 ejecuciones consultadas no aparece una para `67db4fa`; esa ejecución anterior no certifica HU19 ni el árbol actual. No se lanzó ni repitió un workflow remoto.
 
 ## Arquitectura y configuración
 
@@ -26,7 +26,7 @@ Azure mantiene Java 17.0.21 y PostgreSQL 16.15 en la misma VM, detrás de Nginx/
 
 ## Base persistente y respaldo
 
-La base real es `senniaf_demo`; su almacenamiento está en `/var/lib/postgresql/16/main`, en el disco ext4 persistente de la VM. Backend, PostgreSQL y Nginx estaban activos. El temporizador de respaldo también estaba activo.
+La base real es `chibibond_demo`; su almacenamiento está en `/var/lib/postgresql/16/main`, en el disco ext4 persistente de la VM. Backend, PostgreSQL y Nginx estaban activos. El temporizador de respaldo también estaba activo.
 
 Resultados de lectura:
 
@@ -44,7 +44,7 @@ No se aplicó 012 a esta base. Antes de hacerlo se necesita un respaldo **nuevo*
 
 Se prepararon PostgreSQL **16.15** y Java **17.0.21** aislados, sin sustituir instalaciones ni modificar bases existentes. Las herramientas, evidencias y artefactos están excluidos de Git bajo `target/verificacion-hu19`; el directorio de datos temporal de PostgreSQL usa el sistema de archivos Linux porque la carpeta del proyecto en Windows no admite los permisos que exige PostgreSQL. Es estado desechable de pruebas, no configuración ni almacenamiento final del producto.
 
-El mismo script que usará el workflow prepara 001 y las ampliaciones 005–012, confirma el destino y conserva los permisos limitados de `senniaf_app`. Rechaza bases que no sean locales con prefijo `hu19_`, bases con tablas existentes y ausencia de confirmación explícita. No puede apuntarse a `senniaf_demo` mediante el procedimiento documentado.
+El mismo script que usará el workflow prepara 001 y las ampliaciones 005–012, confirma el destino y conserva los permisos limitados de `chibibond_app`. Rechaza bases que no sean locales con prefijo `hu19_`, bases con tablas existentes y ausencia de confirmación explícita. No puede apuntarse a `chibibond_demo` mediante el procedimiento documentado.
 
 - `mvn -B verify -Pe2e`, Java 17/PostgreSQL 16.15/cuenta técnica: **234 pruebas unitarias y 18 de integración, 252 en total, sin fallos ni errores ni omitidas**.
 - Las 8 pruebas de HU19 vuelven a comprobar aceptación única, reserva, respuesta persistente, rechazo sin penalización, propiedad familiar, profesionales asignados, cabeceras manipuladas y cuatro carreras de concurrencia.
@@ -59,7 +59,7 @@ Los registros locales están en `target/verificacion-hu19`; no se incluyen bases
 
 ## Despliegue y recuperación
 
-El procedimiento real es copiar un JAR aprobado y ejecutar `/usr/local/lib/senniaf/actualizar.sh`: SHA-256, bloqueo de actualización, respaldo, enlace de versión, reinicio de systemd y comprobación HTTP. No aplica migraciones ni recibe código de GitHub automáticamente. El frontend se entrega con el backend.
+El procedimiento real es copiar un JAR aprobado y ejecutar `/usr/local/lib/chibibond/actualizar.sh`: SHA-256, bloqueo de actualización, respaldo, enlace de versión, reinicio de systemd y comprobación HTTP. No aplica migraciones ni recibe código de GitHub automáticamente. El frontend se entrega con el backend.
 
 El JAR remoto activo tiene SHA-256 `7a06feedf3165f746d69cb12afec861d3b0c2ebecd4dd4b83c6728d58c35e033`; no contiene HU19 ni metadatos de commit. Cuatro recursos estáticos coinciden con `67db4fa`, pero **el commit exacto del binario no puede certificarse** con esa coincidencia. La raíz pública devuelve HTTP 200 y la ruta nueva HTTP 404. No se probaron respuestas familiares de HU19 en el sistema público porque el módulo no está desplegado; tampoco se crearon registros de prueba allí.
 
@@ -78,9 +78,9 @@ El actualizador y auxiliar nuevos **no se instalaron en Azure**. Su instalación
 | --- | --- |
 | `.github/workflows/maven.yml` | Adaptar el mismo CI al esquema y pruebas actuales; validación de la rama de trabajo. |
 | `src/test/scripts/preparar-postgres-ci.sh` | Preparación restringida de una base aislada con permisos técnicos. |
-| `src/test/java/com/senniaf/match/HU19PostgresIT.java` | Admitir contraseña de la cuenta de pruebas como en CI. |
-| `src/test/java/com/senniaf/match/Sprint6E2EIT.java` | Condicionar la suite histórica a una base aislada, corregir auditoría y añadir evaluación versionada. |
-| `src/test/java/com/senniaf/match/service/PerfilNinoServiceTest.java` | Precisar un comentario de validación; sin cambio de regla. |
+| `src/test/java/com/chibibond/HU19PostgresIT.java` | Admitir contraseña de la cuenta de pruebas como en CI. |
+| `src/test/java/com/chibibond/Sprint6E2EIT.java` | Condicionar la suite histórica a una base aislada, corregir auditoría y añadir evaluación versionada. |
+| `src/test/java/com/chibibond/service/PerfilNinoServiceTest.java` | Precisar un comentario de validación; sin cambio de regla. |
 | `pom.xml` | Metadatos de procedencia mediante el plugin Spring Boot ya existente. |
 | `deploy/azure/actualizar.sh`, `verificar-compatibilidad.py` | Evitar publicación/recuperación de JAR incompatible con 012. |
 | `src/test/scripts/test_compatibilidad_despliegue.py` | Seis casos del control de publicación y recuperación. |

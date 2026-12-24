@@ -21,10 +21,10 @@ CREATE TABLE public.interrupciones_convivencia (
        OR (revision_justificacion IS NOT NULL AND length(btrim(revision_justificacion)) BETWEEN 10 AND 2000 AND revisado_por IS NOT NULL AND fecha_revision IS NOT NULL))
 );
 DO $$ BEGIN
-    IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='senniaf_app') THEN
-        GRANT SELECT,INSERT ON public.interrupciones_convivencia TO senniaf_app;
-        GRANT UPDATE(revision_justificacion,revisado_por,fecha_revision,version) ON public.interrupciones_convivencia TO senniaf_app;
-        GRANT USAGE,SELECT ON SEQUENCE public.interrupciones_convivencia_id_seq TO senniaf_app;
+    IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='chibibond_app') THEN
+        GRANT SELECT,INSERT ON public.interrupciones_convivencia TO chibibond_app;
+        GRANT UPDATE(revision_justificacion,revisado_por,fecha_revision,version) ON public.interrupciones_convivencia TO chibibond_app;
+        GRANT USAGE,SELECT ON SEQUENCE public.interrupciones_convivencia_id_seq TO chibibond_app;
     END IF;
 END $$;
 COMMIT;

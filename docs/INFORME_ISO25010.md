@@ -1,4 +1,4 @@
-# Informe de evidencias ISO/IEC 25010 — SENNIAF Match Sprint 7
+# Informe de evidencias ISO/IEC 25010 — ChibiBond Sprint 7
 
 ## Resumen ejecutivo
 

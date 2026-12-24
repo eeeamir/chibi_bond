@@ -229,8 +229,13 @@ const VisitasDomiciliarias = {
       return {hora, texto: this.hora(hora)};
     });
     const antesDelLimite = hora => this.fechaInterna(fecha.value) !== hoy || hora <= this.ahora().hora;
-    this.enlazarHora(inicio, opciones, antesDelLimite);
-    this.enlazarHora(fin, opciones, hora => hora > leerHora(inicio) && antesDelLimite(hora));
+    const minimo = datos.horaMinima?.slice(0,5);
+    const anterior = (dia, hora) => minimo && dia === datos.fechaMinima && hora < minimo;
+    if (minimo) form.querySelector('.visita-aviso span').textContent =
+      'La convivencia comenzó el ' + Vinculaciones.fechaCivil(datos.fechaMinima) + ' a las ' + this.hora(minimo).replace(/\.$/, '') + '. Registra solo visitas ya finalizadas.';
+    this.enlazarHora(inicio, opciones, hora => !anterior(this.fechaInterna(fecha.value),hora)
+      && (this.fechaInterna(fecha.value) !== hoy || hora < this.ahora().hora));
+    this.enlazarHora(fin, opciones, hora => hora > (leerHora(inicio) || (this.fechaInterna(fecha.value) === datos.fechaMinima && minimo) || '00:00') && antesDelLimite(hora));
     const output = form.querySelector('output');
     const actualizar = () => {
       const horaInicio = leerHora(inicio), horaFin = leerHora(fin);
@@ -291,6 +296,7 @@ const VisitasDomiciliarias = {
       if (dia > ahora.fecha) return mostrarError(fecha, 'No puedes registrar una visita en una fecha futura.');
       if (dia < datos.fechaMinima) return mostrarError(fecha, 'La visita no puede ser anterior al inicio de la convivencia.');
       if (!horaInicio) return mostrarError(inicio, 'Indica una hora válida de inicio en formato hh:mm.');
+      if (anterior(dia,horaInicio)) return mostrarError(inicio, 'La visita debe comenzar a partir de las ' + this.hora(minimo).replace(/\.$/, '') + '.');
       if (!horaFin) return mostrarError(fin, 'Indica una hora válida de finalización en formato hh:mm.');
       if (horaFin <= horaInicio) return mostrarError(fin, 'La hora de finalización debe ser posterior a la hora de inicio.');
       if (dia === ahora.fecha && horaFin > ahora.hora) {

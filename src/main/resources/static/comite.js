@@ -6,7 +6,7 @@ const Comite = {
     this.sesion=s;this.vista=parametros.get('vista')||(parametros.get('caso')?'compatibilidad':'inicio');this.codigo=parametros.get('caso');this.familia=parametros.get('familia');this.contenido=document.getElementById('contenido');
     document.body.classList.toggle('s8-acabado',this.vista!=='inicio');
     Profesionales.iniciar(s,this.vista);document.getElementById('avisosPendientes').hidden=true;
-    this.contenido.innerHTML='<p role="status">Cargando información…</p>';
+    this.contenido.innerHTML='<div class="cb-carga" role="status"><span>Cargando información…</span><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></div>';
     try {
       if(this.vista==='solicitudes'){await this.solicitudes();return;}
       if(this.vista==='criterios'){await this.criterios();return;}
@@ -40,7 +40,7 @@ const Comite = {
     this.contenido.innerHTML=Profesionales.encabezado('Panel del Comité','Revisa la compatibilidad y gestiona las solicitudes recibidas.','personas')+`
       <div class="pro-dashboard"><section class="tarjeta pro-modulo"><span class="pro-simbolo">${this.icono('salud')}</span><h2>Compatibilidad</h2><p>Consulta los expedientes y las familias propuestas.</p><a class="boton" href="match.html?vista=compatibilidad">Ver compatibilidad ${this.icono('flecha')}</a></section>
       <section class="tarjeta pro-modulo violeta"><span class="pro-simbolo">${this.icono('solicitudes')}</span><h2>Solicitudes</h2><p>Revisa las peticiones de desactivación o reactivación.</p><a class="boton" href="match.html?vista=solicitudes">Ver solicitudes ${this.icono('flecha')}</a></section></div>
-      <section class="tarjeta"><h2>Expedientes para analizar</h2><p>Abre un caso para consultar sus familias propuestas.</p>${this.casos.length?this.casos.map(c=>`<article class="pro-reciente"><span class="pro-simbolo">${this.icono('carpeta')}</span><div><strong>${limpiarHtml(c.codigo)}</strong><p>Comparar expedientes</p></div><a class="boton secundario chico" href="${this.vinculo(c.codigo)}">Ver compatibilidad ${this.icono('flecha')}</a></article>`).join(''):'<p>No hay expedientes disponibles para analizar.</p>'}</section>`;
+      <section class="tarjeta"><h2>Expedientes para analizar</h2><p>Solo aparecen expedientes completos con evaluación psicológica del profesional asignado.</p>${this.casos.length?this.casos.map(c=>`<article class="pro-reciente"><span class="pro-simbolo">${this.icono('carpeta')}</span><div><strong>${limpiarHtml(c.codigo)}</strong><p>Comparar expedientes</p></div><a class="boton secundario chico" href="${this.vinculo(c.codigo)}">Ver compatibilidad ${this.icono('flecha')}</a></article>`).join(''):'<p>No hay expedientes disponibles para analizar.</p>'}</section>`;
   },
   compatibilidad(){
     const seleccionado=this.codigo?this.casos.filter(c=>c.codigo===this.codigo):this.casos;
@@ -53,7 +53,7 @@ const Comite = {
       const casos=seleccionado.filter(c=>c.codigo.toLocaleLowerCase('es').includes(busca));
       document.getElementById('propuestasComite').innerHTML=casos.length?casos.map(c=>`<section class="tarjeta pro-compatibilidad-caso"><div class="pro-reciente"><span class="pro-simbolo">${this.icono('carpeta')}</span><div><span class="pro-capsula">Expediente infantil</span><h2>${limpiarHtml(c.codigo)}</h2><p>Familias propuestas para análisis</p></div></div>
         ${c.familias.length?[...c.familias].sort((a,b)=>orden*(a.puntaje-b.puntaje)).map(f=>`<article class="pro-compatibilidad-familia"><div class="pro-fila-titulo"><div><span class="pro-capsula">Familia propuesta</span><h3>${limpiarHtml(f.codigo)}</h3><span class="chip">${this.estadoInformacion(f)}</span></div><div class="pro-puntaje">${this.puntaje(f,"/")}${f.maximoAplicable>0?'<p class="ayuda">Puntos acreditados</p>':''}</div></div>${Profesionales.avisoInterrupcion(f.antecedenteInterrupcion)}${this.medidor(f)}<div class="pro-propuesta-pie"><p>${Object.entries(f.f).slice(0,2).map(([k,v])=>limpiarHtml(FACTORES[k]?.n||k)+': '+(f.estadosFactores?.[k]==='NO_APLICA'?'No aplica':v[0]+' puntos')).join(' · ')}</p><a class="boton" href="${this.vinculo(c.codigo,f.codigo)}">Ver análisis completo ${this.icono('flecha')}</a></div></article>`).join(''):`<p>${c.propuestaAceptada?'Este expediente ya tiene una propuesta aceptada. Consulta su historial.':'No hay familias disponibles para este expediente.'}</p><a href="perfiles.html?caso=${encodeURIComponent(c.codigo)}#panelAuditoria">Consultar historial</a>`}
-        </section>`).join(''):'<div class="tarjeta"><p>No hay expedientes disponibles con ese código.</p></div>';
+        </section>`).join(''):(busca || this.codigo ? '<div class="tarjeta"><p>No hay expedientes disponibles con ese código.</p></div>' : '<div class="tarjeta"><p>No hay expedientes disponibles para analizar.</p></div>');
     };document.getElementById('buscarCompatibilidad').addEventListener('input',pintar);document.getElementById('ordenCompatibilidad').addEventListener('change',pintar);pintar();
   },
   async analisis(){

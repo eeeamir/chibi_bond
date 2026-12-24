@@ -1,17 +1,21 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<link rel="preload" as="image" href="img/logo.png">
+<link rel="preload" as="image" href="img/chibibond.svg">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>SENNIAF Match · Registro de perfil</title>
+<title>ChibiBond · Registro de perfil</title>
 
-<link rel="stylesheet" href="senniaf.css">
+<link rel="preload" href="fonts/Chillax-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="perfil.css">
 <link rel="stylesheet" href="calendly-theme.css">
 <link rel="stylesheet" href="profesionales.css">
 <link rel="stylesheet" href="sprint8-acabados.css">
+<link rel="icon" type="image/svg+xml" href="img/chibibond-icon.svg">
+<link rel="stylesheet" href="chibibond.css">
+<script defer src="chibibond.js"></script>
 </head>
 
 
@@ -19,7 +23,7 @@
 
 
 <header class="topbar"><div class="topbar-in">
-  <a class="topbar-marca" href="#"><img fetchpriority="high" decoding="sync" width="235" height="49" src="img/logo.png" alt="SENNIAF"><span></span></a>
+  <a class="topbar-marca" href="#"><img fetchpriority="high" decoding="sync" width="207" height="51" src="img/chibibond.svg" alt="ChibiBond"><span></span></a>
   <div class="usuario" id="usuario"></div>
 </div></header>
 
@@ -39,7 +43,7 @@
     <h1>¿Con qué rol vas a ingresar?</h1>
 
     <p>
-      SENNIAF Match muestra una pantalla distinta según el rol: la
+      ChibiBond muestra una pantalla distinta según el rol: la
       familia completa su propia entrevista y nunca ve perfiles de
       niños o niñas; el trabajador social y el psicólogo solo ven el
       registro del niño o niña.
@@ -163,6 +167,14 @@
       <h2>
         Datos generales y escolaridad
       </h2>
+      <div id="campoPsicologo" class="campo">
+        <label for="psicologoAsignado">Psicólogo responsable <span class="req">*</span></label>
+        <select id="psicologoAsignado" name="psicologoAsignado" required aria-describedby="ayudaPsicologo">
+          <option value="">Selecciona un psicólogo</option>
+        </select>
+        <div class="ayuda" id="ayudaPsicologo" role="status"></div>
+        <button id="recargarPsicologos" type="button" class="boton secundario chico" hidden>Reintentar</button>
+      </div>
 
       <div class="fila">
 
@@ -1094,7 +1106,7 @@
      PIE DE PÁGINA
      ===================================================== -->
 
-<footer class="pie-pagina">© 2026 SENNIAF Match · Proyecto académico</footer>
+<footer class="pie-pagina">© 2026 ChibiBond</footer>
 
 
 
@@ -1102,7 +1114,7 @@
      JAVASCRIPT
      ===================================================== -->
 
-<script src="senniaf.js"></script>
+<script src="sesion.js"></script>
 <script src="profesionales.js"></script>
 <script src="formulario-reglas.js"></script>
 <script src="ejemplos-demo.js"></script>
@@ -1248,9 +1260,10 @@ async function cargarEjemploInfantil() {
   if(!Profesionales.formulariosBase.has(formulario))Profesionales.marcarGuardado(formulario);
   const ejemplo=await EjemplosDemo.siguiente('nino');
   const profesional=document.getElementById('idFuncionario').value;
+  const asignado=document.getElementById('psicologoAsignado').value;
   const contexto=document.getElementById('contextoCultural');
   const antecedente=contexto.value;
-  formulario.reset();document.getElementById('idFuncionario').value=profesional;
+  formulario.reset();document.getElementById('psicologoAsignado').value=asignado;document.getElementById('idFuncionario').value=profesional;
   delete document.getElementById('edad').dataset.historicaSinMeses;document.getElementById('ayudaEdadHistorica').hidden=true;
   EjemplosDemo.aplicar(formulario,ejemplo);
   if(contexto.readOnly)contexto.value=antecedente;
@@ -1274,15 +1287,18 @@ document.getElementById('btnEjemplo').addEventListener('click',()=>{
 formulario.addEventListener('submit', async (evento) => {
 
   evento.preventDefault();
+  if(btnRegistrar.disabled)return;
   ReglasPerfil.refrescarNino();
 
   resultado.className = 'resultado';
   resultado.textContent = '';
 
+  let redirigiendo = false;
   btnRegistrar.disabled = true;
   btnRegistrar.textContent = 'Registrando…';
 
   const cuerpo = {
+    psicologoAsignado: document.getElementById('psicologoAsignado').value || undefined,
     edad: document.getElementById('edad').value === '' ? null : Number(document.getElementById('edad').value),
     unidadEdad: document.getElementById('unidadEdad').value,
     nivelEscolar: document.getElementById('nivelEscolar').value,
@@ -1349,7 +1365,7 @@ formulario.addEventListener('submit', async (evento) => {
         (datos.perfilCompleto ? '' : ' · El perfil quedó marcado como incompleto.') +
         '<br><small>Volviendo a Mis expedientes…</small>';
 
-      if (!editarCodigo) sessionStorage.setItem('senniaf.flash', datos.mensaje);
+      redirigiendo = true;
       setTimeout(() => {
         location.href = 'perfiles.html';
       }, 1600);
@@ -1385,9 +1401,10 @@ formulario.addEventListener('submit', async (evento) => {
       'Revisa tu conexión e inténtalo de nuevo.';
 
   } finally {
-
-    btnRegistrar.disabled = false;
-    btnRegistrar.textContent = 'Guardar perfil';
+    if (!redirigiendo) {
+      btnRegistrar.disabled = false;
+      btnRegistrar.textContent = 'Guardar perfil';
+    }
 
   }
 
@@ -1440,6 +1457,7 @@ formularioFamilia.addEventListener('submit', async (evento) => {
   resultadoFamilia.className = 'resultado';
   resultadoFamilia.textContent = '';
 
+  let redirigiendo = false;
   btnRegistrarFamilia.disabled = true;
   btnRegistrarFamilia.textContent = 'Enviando…';
 
@@ -1507,6 +1525,7 @@ formularioFamilia.addEventListener('submit', async (evento) => {
         <span class="codigo">${datos.codigoCaso}</span>` +
         (datos.perfilCompleto ? '' : ' · el perfil quedó marcado como incompleto.') +
         '<br><small>Abriendo tu seguimiento…</small>';
+      redirigiendo = true;
       setTimeout(() => { location.href = idReincorporacion ? destinoEdicionFamilia : 'match.html'; }, 1600);
 
     } else if (respuesta.status === 403) {
@@ -1538,9 +1557,10 @@ formularioFamilia.addEventListener('submit', async (evento) => {
       'Revisa tu conexión e inténtalo de nuevo.';
 
   } finally {
-
-    btnRegistrarFamilia.disabled = false;
-    btnRegistrarFamilia.textContent = textoEnviarFamilia;
+    if (!redirigiendo) {
+      btnRegistrarFamilia.disabled = false;
+      btnRegistrarFamilia.textContent = textoEnviarFamilia;
+    }
 
   }
 
@@ -1570,6 +1590,9 @@ if (sesion) {
       document.getElementById('volverSeguimientoFamilia').hidden = false;
       btnRegistrarFamilia.textContent = textoEnviarFamilia;
       btnRegistrarFamilia.disabled = true;
+      formularioFamilia.insertAdjacentHTML('beforebegin', '<div class="cb-carga" role="status"><span>Cargando información…</span><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></div>');
+      const carga = formularioFamilia.previousElementSibling;
+      formularioFamilia.inert = true;
       fetch('/api/familias/mi-perfil/detalle', { headers: Sesion.encabezados() })
         .then(r => { if (!r.ok) throw new Error('No encontramos tu entrevista'); return r.json(); })
         .then(p => {
@@ -1588,7 +1611,7 @@ if (sesion) {
         }).catch(e => {
           resultadoFamilia.className = 'resultado error';
           resultadoFamilia.textContent = 'No se pudo recuperar tu entrevista: ' + e.message;
-        });
+        }).finally(()=>{carga.remove(); formularioFamilia.inert=false;});
     } else Sesion.destinoFamilia(sesion).then((d) => { if (d === 'match.html') location.replace(d); });
   } else {
     document.getElementById('etiquetaRolNino').textContent = NOMBRES_ROL[sesion.rol];
@@ -1597,12 +1620,25 @@ if (sesion) {
     f.value = sesion.id;
     f.readOnly = true;
     const editarCodigo = new URLSearchParams(location.search).get('editar');
+    const selectorPsicologo = document.getElementById('psicologoAsignado');
+    if (editarCodigo) {
+      selectorPsicologo.disabled = true;
+      document.getElementById('campoPsicologo').hidden = true;
+    } else {
+      Profesionales.cargarPsicologos(selectorPsicologo,document.getElementById('ayudaPsicologo'),document.getElementById('recargarPsicologos'));
+    }
     if (editarCodigo) document.getElementById('contextoCultural').readOnly=true;
     if (editarCodigo) document.getElementById('ayudaIdentidadCultural').textContent='Este antecedente se conserva sin cambios. Edita los cinco campos de Identidad y continuidad cultural en este mismo formulario.';
     if (editarCodigo) document.getElementById('cancelarEdicionNino').href = `perfiles.html?caso=${encodeURIComponent(editarCodigo)}#panelDetalle`;
-    if (editarCodigo) fetch(`/api/ninos/${encodeURIComponent(editarCodigo)}`, { headers: Sesion.encabezados() })
+    if (editarCodigo) {
+      btnRegistrar.disabled = true;
+      formulario.insertAdjacentHTML('beforebegin', '<div class="cb-carga" role="status"><span>Cargando expediente…</span><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></div>');
+      const carga = formulario.previousElementSibling;
+      formulario.inert = true;
+      fetch(`/api/ninos/${encodeURIComponent(editarCodigo)}`, { headers: Sesion.encabezados() })
       .then(r => { if (!r.ok) throw new Error('No se puede editar ese caso'); return r.json(); })
       .then(p => {
+        if (p.cierrePorAdopcion) return location.replace('perfiles.html?caso='+encodeURIComponent(editarCodigo)+'#panelDetalle');
         ['edad','unidadEdad','nivelEscolar','gradoEscolar','rendimientoAcademico','habilidadesDetalle',
           'gustosDetalle','personalidadDetalle','tieneHermanos','cantidadHermanos','hermanosDetalle',
           'idiomaComunicacion','costumbresTradiciones','vinculosCulturales','opinionCultural','recomendacionesCulturales','contextoCultural','alergiasDetalle','intoleranciaLactosa','condicionesSaludDetalle','necesidadesApoyo'].forEach(k => {
@@ -1620,7 +1656,9 @@ if (sesion) {
 
         btnRegistrar.textContent = 'Guardar correcciones';
         Profesionales.marcarGuardado(formulario);
-      }).catch(e => { resultado.textContent = e.message; });
+        btnRegistrar.disabled = false;
+      }).catch(e => { resultado.textContent = e.message; }).finally(()=>{carga.remove(); formulario.inert=false;});
+    }
   }
 
   Sesion.pintarCabecera(sesion);

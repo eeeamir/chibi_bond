@@ -21,7 +21,7 @@ class CompatibilidadDespliegueTest(unittest.TestCase):
         with zipfile.ZipFile(self.anterior, "w") as jar:
             jar.writestr("META-INF/MANIFEST.MF", "Manifest-Version: 1.0\n")
         with zipfile.ZipFile(self.actual, "w") as jar:
-            jar.writestr("BOOT-INF/classes/com/senniaf/match/model/Vinculacion.class", b"fixture")
+            jar.writestr("BOOT-INF/classes/com/chibibond/model/Vinculacion.class", b"fixture")
 
     def test_version_anterior_con_esquema_anterior(self):
         self.assertTrue(modulo.compatible(self.anterior, "f")[0])
@@ -44,7 +44,7 @@ class CompatibilidadDespliegueTest(unittest.TestCase):
 
     def test_hu11_requiere_migracion_013(self):
         with zipfile.ZipFile(self.actual,"a") as jar:
-            jar.writestr("BOOT-INF/classes/com/senniaf/match/model/InterrupcionConvivencia.class",b"fixture")
+            jar.writestr("BOOT-INF/classes/com/chibibond/model/InterrupcionConvivencia.class",b"fixture")
         self.assertFalse(modulo.compatible(self.actual,"t","f")[0])
         self.assertTrue(modulo.compatible(self.actual,"t","t")[0])
 
@@ -53,19 +53,19 @@ class CompatibilidadDespliegueTest(unittest.TestCase):
 
     def test_cierre_requiere_014_y_no_recupera_jar_sin_cierre(self):
         with zipfile.ZipFile(self.actual,"a") as jar:
-            jar.writestr("BOOT-INF/classes/com/senniaf/match/model/InterrupcionConvivencia.class",b"fixture")
-            jar.writestr("BOOT-INF/classes/com/senniaf/match/dto/CierreInstitucionalRequest.class",b"fixture")
+            jar.writestr("BOOT-INF/classes/com/chibibond/model/InterrupcionConvivencia.class",b"fixture")
+            jar.writestr("BOOT-INF/classes/com/chibibond/dto/CierreInstitucionalRequest.class",b"fixture")
         self.assertFalse(modulo.compatible(self.actual,"t","t","f")[0])
         self.assertTrue(modulo.compatible(self.actual,"t","t","t")[0])
         self.assertFalse(modulo.compatible(self.anterior,"t","t","t")[0])
 
     def test_refuerzos_exigen_015_y_rechazan_recuperacion_anterior(self):
         with zipfile.ZipFile(self.actual,"a") as jar:
-            jar.writestr("BOOT-INF/classes/com/senniaf/match/model/InterrupcionConvivencia.class",b"fixture")
-            jar.writestr("BOOT-INF/classes/com/senniaf/match/dto/CierreInstitucionalRequest.class",b"fixture")
+            jar.writestr("BOOT-INF/classes/com/chibibond/model/InterrupcionConvivencia.class",b"fixture")
+            jar.writestr("BOOT-INF/classes/com/chibibond/dto/CierreInstitucionalRequest.class",b"fixture")
         self.assertFalse(modulo.compatible(self.actual,"t","t","t","t")[0])
         with zipfile.ZipFile(self.actual,"a") as jar:
-            jar.writestr("BOOT-INF/classes/com/senniaf/match/service/PesosProgramadosService.class",b"fixture")
+            jar.writestr("BOOT-INF/classes/com/chibibond/service/PesosProgramadosService.class",b"fixture")
         self.assertFalse(modulo.compatible(self.actual,"t","t","t","f")[0])
         self.assertTrue(modulo.compatible(self.actual,"t","t","t","t")[0])
         self.assertFalse(modulo.compatible(self.actual,"t","t","t","incompleto")[0])
@@ -73,7 +73,7 @@ class CompatibilidadDespliegueTest(unittest.TestCase):
 
     def test_citas_requieren_020_confirmada(self):
         with zipfile.ZipFile(self.actual, "a") as jar:
-            jar.writestr("BOOT-INF/classes/com/senniaf/match/model/CitaVinculacion.class", b"fixture")
+            jar.writestr("BOOT-INF/classes/com/chibibond/model/CitaVinculacion.class", b"fixture")
         self.assertFalse(modulo.compatible(self.actual, "t")[0])
         self.assertTrue(modulo.compatible(self.actual, "t", esquema_citas="t")[0])
 
@@ -85,7 +85,7 @@ class CompatibilidadDespliegueTest(unittest.TestCase):
 
     def test_reingreso_requiere_021_y_codigo_compatible(self):
         with zipfile.ZipFile(self.anterior, "a") as jar:
-            jar.writestr("META-INF/senniaf-reingreso-revisado.properties", "esquema=021")
+            jar.writestr("META-INF/chibibond-reingreso-revisado.properties", "esquema=021")
         self.assertFalse(modulo.compatible(self.anterior, "f")[0])
         self.assertTrue(modulo.compatible(self.anterior, "f", esquema_reingreso="t")[0])
 
