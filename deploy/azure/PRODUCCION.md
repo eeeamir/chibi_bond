@@ -6,6 +6,12 @@
 2. En Settings → Code security comprueba Dependabot alerts, security updates, secret scanning, push protection, private vulnerability reporting y CodeQL. Revisa las alertas antes de publicar. La configuración de Dependabot solicita actualizaciones semanales de Maven y Actions.
 3. Después de integrar, exige que la ejecución de main termine bien. Descarga jar-validado de esa ejecución y verifica la suma del JAR. Registra commit, hash y responsable.
 
+## Ensayo temporal en GitHub Actions
+
+Abre Actions, selecciona la ejecución del commit y revisa el paso de preproducción del trabajo pruebas. El ejecutor usa datos sintéticos de hu19_ci. Genera una copia en formato personalizado, la restaura en hu19_restore y compara el recuento de cada tabla pública. Arranca el JAR con el perfil remoto sobre la copia y comprueba la página de entrada, las cabeceras de seguridad y la respuesta 401 de la API sin sesión.
+
+El proceso solo escucha en el equipo del ejecutor. El registro, el correo y las cuentas demo permanecen desactivados. El servicio temporal desaparece al finalizar el trabajo. Los datos, el respaldo y el registro de arranque se mantienen fuera de los artefactos. Este ensayo no cubre DNS, TLS externo, correo, almacenamiento externo ni recuperación de la VM.
+
 ## Servidor y base
 
 1. Ensaya primero en un servidor separado con datos ficticios. Mantén el acceso público denegado. Usa PostgreSQL local con socket en /var/run/postgresql y el mismo puerto que la URL de Spring. Separa las bases, usuarios y credenciales de cada entorno.
