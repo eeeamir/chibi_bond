@@ -1,9 +1,9 @@
 [Unit]
-Description=Copia PostgreSQL ficticio ChibiBond a Blob privado
+Description=Copia PostgreSQL ChibiBond a Blob privado
 After=postgresql.service network-online.target
 [Service]
 Type=oneshot
-ExecStart=/usr/local/lib/chibibond/respaldo.sh
+ExecStart=/bin/bash /usr/local/lib/chibibond/respaldo.sh
 User=root
 UMask=0077
 NoNewPrivileges=true
