@@ -12,9 +12,7 @@ test('Las nueve páginas comparten la identidad visual y los controles', () => {
     const html = read(page);
     assert.match(html, /href="chibibond.css"/);
     assert.match(html, /src="chibibond.js"/);
-    for (const [, source] of html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)) {
-      new vm.Script(source, {filename: page});
-    }
+    // La sintaxis de los scripts se comprueba con HTMLParser en test_preproduccion.py.
   }
 });
 

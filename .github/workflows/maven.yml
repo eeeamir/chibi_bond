@@ -57,6 +57,7 @@ jobs:
           done
           for script in deploy/azure/*.sh src/test/scripts/preparar-postgres-ci.sh; do bash -n "$script"; done
           python3 -B src/test/scripts/test_destino_pg.py
+          python3 -B src/test/scripts/test_preproduccion.py
           python3 src/test/scripts/test_compatibilidad_despliegue.py
           node --test src/test/scripts/*.cjs
       - name: Preparar esquema y permisos en la base aislada
@@ -67,6 +68,11 @@ jobs:
           -Dchibibond.commit=${{ github.sha }}
           -Dchibibond.branch=${{ github.ref_name }}
           -Dchibibond.worktree=limpio
+      - name: Preproducción temporal y restauración en PostgreSQL 16
+        timeout-minutes: 5
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
+        run: bash deploy/preproduccion.sh
       - name: Identificar el JAR validado
         run: sha256sum target/chibibond-0.1.0.jar > target/chibibond.sha256
       - name: Conservar el JAR para el procedimiento manual existente

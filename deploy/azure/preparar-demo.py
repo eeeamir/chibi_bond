@@ -3,25 +3,22 @@
 
 Vista previa (solo lectura): python3 deploy/azure/preparar-demo.py
 Aplicar: python3 deploy/azure/preparar-demo.py --aplicar --confirmar CHIBIBOND_DEMO_AUTORIZADA --familias-nuevas
-Las claves se solicitan con getpass. Para un consumidor privado en memoria, añadir
---generar-credenciales: devuelve las claves nuevas por stdout SOLO si es una tubería.
-Nunca redirigir esa salida a archivos, registros ni evidencias del repositorio.
+Las claves se solicitan por terminal y nunca se incluyen en el resumen.
 Requiere Python bcrypt; usa BCrypt $2a$, coste 10, igual a SecurityConfig.
 """
 import argparse
 import getpass
 import json
 import re
-import secrets
+import warnings
 import subprocess
 import sys
 from pathlib import Path
 
 BASE = 'chibibond_demo'
-SSH = ['ssh', '-i', '/home/anyel/.local/state/chibibond-azure-pbi27/ssh_ed25519',
-       '-o', 'UserKnownHostsFile=/home/anyel/.local/state/chibibond-azure-pbi27/known_hosts',
-       '-o', 'StrictHostKeyChecking=yes', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=10',
-       'chibibondops@20.94.242.158']
+# El operador configura el alias y la identidad en ~/.ssh/config.
+SSH = ['ssh', '-o', 'StrictHostKeyChecking=yes', '-o', 'BatchMode=yes',
+       '-o', 'ConnectTimeout=10', 'chibibond-demo']
 TABLAS = ['usuarios', 'perfiles_nino', 'perfiles_familia', 'decisiones_comite',
           'solicitudes_estado_caso', 'evaluaciones_psicologicas', 'auditoria_casos', 'pesos_scoring',
           'nino_habilidades', 'nino_gustos', 'nino_personalidad', 'nino_alergias',
@@ -191,7 +188,6 @@ def main():
     parser.add_argument('--aplicar', action='store_true')
     parser.add_argument('--confirmar')
     parser.add_argument('--familias-nuevas', action='store_true', help='Autorización expresa de las dos cuentas familiares adicionales')
-    parser.add_argument('--generar-credenciales', action='store_true', help='Entrega privada por tubería; nunca guardar la salida')
     args = parser.parse_args()
     estado = json.loads(psql(resumen()))
     if estado['base'] != BASE:
@@ -201,8 +197,10 @@ def main():
         return
     if args.confirmar != 'CHIBIBOND_DEMO_AUTORIZADA':
         raise ValueError('Se requiere --confirmar CHIBIBOND_DEMO_AUTORIZADA; no se modificó la base')
-    if args.generar_credenciales and sys.stdout.isatty():
-        raise ValueError('La salida de credenciales exige un consumidor privado por tubería')
+    if not sys.stdin.isatty():
+        raise ValueError('Usa una terminal interactiva para las claves de demostración')
+    warnings.simplefilter('error', getpass.GetPassWarning)
+    usadas = set()
     import bcrypt
     nuevas = []
     existentes = {u['identificador']: u for u in estado['usuarios']}
@@ -228,13 +226,14 @@ def main():
     for tabla in TABLAS:
         sentencias.append(f"INSERT INTO _antes SELECT {sql(tabla)},md5(to_jsonb(t)::text),count(*) FROM {tabla} t GROUP BY md5(to_jsonb(t)::text);")
     for identificador, rol, solo_si_falta in requeridas:
-        clave = secrets.token_urlsafe(24) if args.generar_credenciales else getpass.getpass(f'Clave nueva de {identificador} (16–72 bytes): ')
+        clave = getpass.getpass(f'Clave nueva de {identificador} (16–72 bytes): ')
         if not 16 <= len(clave.encode('utf-8')) <= 72:
             raise ValueError('La clave debe tener entre 16 y 72 bytes')
-        if any(c['password'] == clave for c in nuevas):
+        if clave in usadas:
             raise ValueError('Las claves nuevas deben ser únicas')
         hash_clave = bcrypt.hashpw(clave.encode('utf-8'), bcrypt.gensalt(rounds=10, prefix=b'2a')).decode('ascii')
-        nuevas.append(dict(identificador=identificador, rol=rol, password=clave))
+        usadas.add(clave)
+        nuevas.append(dict(identificador=identificador, rol=rol))
         sentencias.append(cuenta(identificador, rol, hash_clave, solo_si_falta))
     catalogo = json.loads((Path(__file__).resolve().parents[2]/'src/main/resources/static/escenarios-demo.json').read_text())
     for i, letra in enumerate('ABC'):
@@ -252,8 +251,7 @@ def main():
     objetos = [json.loads(linea) for linea in salida if linea.startswith('{')]
     creadas = set(objetos[-2]['creadas'])
     resultado = objetos[-1]
-    resultado['credencialesNuevas'] = [c if args.generar_credenciales else {k:v for k,v in c.items() if k!='password'}
-                                     for c in nuevas if c['identificador'] in creadas]
+    resultado['cuentasNuevas'] = [c for c in nuevas if c['identificador'] in creadas]
     resultado['filasAnterioresPreservadas'] = True
     print(json.dumps(resultado, ensure_ascii=False))
 
